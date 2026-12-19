@@ -41,3 +41,11 @@
 - [ ] Visit SubUrban Threads in Residential (`[E]`): buy an outfit and verify player tint & reputation boost.
 - [ ] Drive a stolen vehicle to Industrial Docks Chop Shop (`[E]`): verify vehicle is sold for cash & reputation.
 - [ ] Visit Downtown or Residential Lockup Garage (`[E]`): store up to 3 vehicles and retrieve one onto the garage pad.
+
+## Milestone 6: UI, Audio, and Save
+- [ ] Launch the game: verify Main Menu (`New Game`, `Continue` disabled when no save, `Settings`, `Credits`).
+- [ ] Verify full HUD layout: HP & stamina bars top-left, wanted stars + mission text top-center, cash & clock/day top-right, rotatable 160×160 minimap bottom-left (zoom with `M`), weapon & ammo bottom-right.
+- [ ] Open Settings: adjust Master/Music/SFX volume sliders, toggle Screen Shake, toggle Colorblind Wanted Indicator (verify `[HEAT X/5]` badge shows), change UI text scale, and rebind a key.
+- [ ] Verify audio starts only after first click/key: hear surface-varied footsteps, gunshots, car engine pitch shifting with speed, nearby police sirens, and mission stingers.
+- [ ] Press `Escape` -> `Save Game`, reload browser tab, and click `Continue`: verify position, cash, weapons, garage, reputation, and time of day restore cleanly.
+- [ ] Corrupt `localStorage.topdown_crime_city_save_v1` manually in DevTools and click `Continue`: verify toast warning displays and game starts fresh without crashing.

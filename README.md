@@ -4,6 +4,12 @@ A playable top-down 2D crime sandbox game built with TypeScript (strict mode), P
 
 ## Changelog
 
+### Milestone 6: UI, Audio, and Save
+- Built full HUD (`GameHud`) with top-left HP/Stamina/Medkits, top-center Wanted Stars (with colorblind mode) and Mission Objective, top-right Cash/Clock/Day, bottom-right Weapon/Ammo/Vehicle speed, and bottom-left rotatable/zoomable 160×160 `Minimap` (`M`).
+- Added `MenuController`: Main Menu (`New Game`, `Continue`, `Settings`, `Credits`), Pause Menu (`Escape`), Settings screen (Master/Music/SFX sliders, Screen Shake, Colorblind Wanted toggle, UI Text Scale, and live Key Rebinding).
+- Implemented `AudioSystem` + `PhaserAudioAdapter` honoring browser autoplay policy, playing surface-pitched footsteps, gunshots, speed-pitched car engine loops, proximity sirens, district ambient music, UI clicks, and mission stingers.
+- Implemented `SaveManager` and versioned `SaveSchema` (`v1 -> v2` migration, manual save, mission/garage/5-minute autosave, and corrupt-save recovery).
+
 ### Milestone 5: Economy and Missions
 - Added `data/shops.json` (Ammu-Nation weapons/ammo/medkits, SubUrban Threads outfits, Pay & Spray repair/respray) and `EconomySystem` (cash, 0–100 reputation, district/vehicle unlock progression, Chop Shop vehicle sales, Courier & Taxi side jobs).
 - Added `PickupSystem` (pooled cash, medkit, ammo, and weapon drops).

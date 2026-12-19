@@ -27,3 +27,7 @@ This log documents default decisions made throughout implementation so progress 
 ## Milestone 5: Economy and Missions
 15. **Reputation-Driven Unlocks:** Reputation (`0..100`) gates contacts/missions (`m1`..`m8`) as well as district unlocks (`downtown`/`residential` at 0, `industrial` at 15, `harbor` at 35) and vehicle tiers, without blocking free-roam exploration with artificial barriers.
 16. **Facility Interaction Context Priority:** Pressing `E` near a drive-in facility (`shop_repair`, `garage`, `chop_shop`) while driving activates that facility instead of exiting the vehicle; on foot near a shop door (`shop_weapons`, `shop_clothing`), `E` opens the shop panel. `J` toggles the Contacts & Missions modal.
+
+## Milestone 6: UI, Audio, and Save
+17. **Save Versioning & Migration:** Saves persist under `topdown_crime_city_save_v1` at `schemaVersion: 2`, with an explicit `v1 -> v2` migrator in `SaveSchema.ts` and separate settings storage under `topdown_crime_city_settings_v1` so volume, accessibility, and key bindings persist independently of active saves.
+18. **Browser Autoplay-Compliant Audio:** Web Audio and district ambient synth loops stay silent until the first user `pointerdown` or `keydown` unlocks the audio context, using preloaded WAV files + `AudioAdapter` decoupling so systems remain unit-testable in Node.

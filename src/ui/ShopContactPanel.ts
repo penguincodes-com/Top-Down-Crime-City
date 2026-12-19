@@ -305,6 +305,8 @@ export class ShopContactPanel {
         player.vx = 0;
         player.vy = 0;
         traffic.pool.release(curVeh);
+        bus.emit("audio:play", { key: "pickup" });
+        bus.emit("save:requested", { reason: "garage" });
         bus.emit("ui:toast", {
           text: "Vehicle stored in garage!",
           tone: "success",
@@ -329,6 +331,7 @@ export class ShopContactPanel {
           );
           if (spawned) {
             spawned.hp = item.hp;
+            bus.emit("save:requested", { reason: "garage" });
             bus.emit("ui:toast", {
               text: `Retrieved ${getVehicleSpec(item.kind).label}!`,
               tone: "success",
