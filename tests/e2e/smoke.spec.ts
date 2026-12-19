@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 3 smoke test: city streams, player moves, steals & drives car, and fires weapon with zero errors", async ({
+test("Milestone 4 smoke test: city streams, player moves, triggers wanted level, steals & drives car with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -114,6 +114,22 @@ test("Milestone 3 smoke test: city streams, player moves, steals & drives car, a
   await page.keyboard.up("KeyW");
   await page.keyboard.press("KeyE");
   await page.waitForTimeout(80);
+
+  // Trigger a witnessed crime by spawning an officer nearby and firing, verify wanted stars rise
+  const stars = await page.evaluate(() => {
+    const p = window.__GAME_DEBUG__!.getPlayer();
+    const pol = window.__GAME_DEBUG__!.getPolice();
+    const cop = pol.spawnFootOfficer(p.x + 96, p.y, "police");
+    if (cop) cop.facingAngle = Math.PI;
+    return p.wantedStars;
+  });
+  expect(stars).toBeGreaterThanOrEqual(0);
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(120);
+  const starsAfterShot = await page.evaluate(
+    () => window.__GAME_DEBUG__!.getPlayer().wantedStars,
+  );
+  expect(starsAfterShot).toBeGreaterThanOrEqual(1);
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

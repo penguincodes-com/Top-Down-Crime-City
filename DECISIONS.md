@@ -19,3 +19,7 @@ This log documents default decisions made throughout implementation so progress 
 ## Milestone 3: Vehicles and Combat
 11. **Disambiguated Interact vs Weapon Switch Keys:** The brief's table lists `E` for both entering/exiting vehicles and weapon cycling (`Q and E or mouse wheel`). To avoid unintentionally exiting a moving car while switching guns or missing a steal prompt, `E` is dedicated to context interact (enter/exit vehicle, doors, shops), while `Q` and the mouse wheel cycle weapons (`R` reloads, `H` uses a medkit).
 12. **Arcade Vehicle Hull Collision:** Player-driven vehicles resolve tilemap collision against a compact circular/square hull (`0.48 * min(width, height)`) so vehicles never snag on tile corners while turning, with momentum-scaled drift blending controlled by `driftFactor` in `data/vehicles.json`.
+
+## Milestone 4: Wanted System and Police
+13. **Wanted Cooldown Formula:** Out-of-sight decay resets whenever any officer, cruiser, or helicopter sees the player; each star decrements after `20 + 10 * (stars - 1)` consecutive seconds out of police sight.
+14. **Arrest & Hospital Respawn:** Upon arrest (0 HP or knocked down/cornered by police while wanted), `wantedStars * $150` fine is deducted first, remaining cash is halved (50%), wanted level clears, and the player respawns at the nearest hospital or police precinct door.

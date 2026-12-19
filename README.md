@@ -4,6 +4,11 @@ A playable top-down 2D crime sandbox game built with TypeScript (strict mode), P
 
 ## Changelog
 
+### Milestone 4: Wanted System and Police
+- Implemented data-driven `WantedSystem` (`data/balance.json`): 0–5 stars triggered only when crimes are witnessed within 10 tiles (7 tiles at night) with unobstructed wall line of sight, out-of-sight star decay (`20s + 10s * (stars - 1)`), and arrest/hospital respawn with fines and 50% cash penalty.
+- Implemented `PoliceSystem`: pooled officers (max 20) with `patrol`, `search`, `pursue`, and `return` FSM states, 90° FOV cone + wall raycast LOS, star-tiered police cruisers, intersection roadblocks (3+ stars), overhead tracking helicopter + tire-puncturing spike strips (4+ stars), and heavy-armor SWAT units + SWAT vans (5 stars).
+- Added unit tests for wanted/police logic and an integration test verifying officer crime-witnessing escalation.
+
 ### Milestone 3: Vehicles and Combat
 - Added `data/vehicles.json` (compact, sedan, sports, van, motorcycle, police cruiser, SWAT van, helicopter) and `data/weapons.json` (melee, pistol, SMG, shotgun, throwable).
 - Implemented `VehicleSystem`: enter/exit with `E` within 1.5 tiles, safe vs high-speed exit damage (> 5 km/h), arcade throttle/steering/speed-turn/drift/braking physics, vehicle/wall/pedestrian collisions, 0 HP smoke & disabled engine, car-theft civilian chase/flee reactions, and 3-slot `GarageStorage`.

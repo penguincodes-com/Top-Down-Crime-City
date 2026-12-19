@@ -1,6 +1,7 @@
 import type { EventBus } from "../core/EventBus.ts";
 import type { InputSnapshot } from "../core/InputManager.ts";
 import type { PedestrianState } from "../entities/PedestrianState.ts";
+import type { RoadblockState } from "../entities/PoliceState.ts";
 import type { PlayerState, VehicleKind } from "../entities/types.ts";
 import type { VehicleState } from "../entities/VehicleState.ts";
 import { clamp, distance, TILE_SIZE } from "../utils/math.ts";
@@ -142,6 +143,7 @@ export function updatePlayerVehicle(
   cfg: VehicleConfig,
   dt: number,
   weatherSpeedMultiplier = 1,
+  roadblocks: readonly RoadblockState[] = [],
 ): VehicleState | null {
   if (player.vehicleId === null) return null;
   const v = findVehicleById(traffic.pool.active, player.vehicleId);
@@ -150,8 +152,12 @@ export function updatePlayerVehicle(
     return null;
   }
 
+  if (v.tireBlownTimer > 0) {
+    v.tireBlownTimer = Math.max(0, v.tireBlownTimer - dt);
+  }
+  const tireMultiplier = v.tireBlownTimer > 0 ? 0.48 : 1;
   const spec = getVehicleSpec(v.kind);
-  const topSpeed = spec.topSpeedPx * weatherSpeedMultiplier;
+  const topSpeed = spec.topSpeedPx * weatherSpeedMultiplier * tireMultiplier;
 
   if (v.hp <= 0) {
     // Disabled engine coasts to stop and emits smoke
@@ -201,7 +207,9 @@ export function updatePlayerVehicle(
     const targetVy = Math.sin(v.angle) * v.speed;
     const effectiveDrift = handbrake
       ? Math.min(0.92, spec.driftFactor + 0.35)
-      : spec.driftFactor;
+      : v.tireBlownTimer > 0
+        ? Math.max(spec.driftFactor, 0.85)
+        : spec.driftFactor;
     const grip = clamp((1 - effectiveDrift * 0.85) * 14 * dt, 0.05, 1);
     v.vx += (targetVx - v.vx) * grip;
     v.vy += (targetVy - v.vy) * grip;
@@ -232,6 +240,24 @@ export function updatePlayerVehicle(
     traffic.notifyCrashNear(v.x, v.y);
   } else if (moved.hitX || moved.hitY) {
     v.speed *= 0.7;
+  }
+
+  // Roadblock barrier collisions
+  for (const rb of roadblocks) {
+    const dRb = distance(v.x, v.y, rb.x, rb.y);
+    if (dRb < hullHalf + 18) {
+      const dx = v.x - rb.x;
+      const dy = v.y - rb.y;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      v.x = rb.x + (dx / len) * (hullHalf + 18);
+      v.y = rb.y + (dy / len) * (hullHalf + 18);
+      if (preSpeed > 120) {
+        v.hp = Math.max(0, v.hp - 10);
+      }
+      v.speed *= 0.25;
+      v.vx *= 0.25;
+      v.vy *= 0.25;
+    }
   }
 
   // Vehicle-vs-Vehicle collisions

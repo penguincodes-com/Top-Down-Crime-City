@@ -1,6 +1,11 @@
 import Phaser from "phaser";
 import type { PedestrianState } from "../entities/PedestrianState.ts";
 import type {
+  PoliceState,
+  RoadblockState,
+  SpikeStripState,
+} from "../entities/PoliceState.ts";
+import type {
   EffectParticle,
   ProjectileState,
 } from "../entities/ProjectileState.ts";
@@ -11,14 +16,20 @@ import { getVehicleSpec } from "../systems/TrafficSystem.ts";
 export class EntityRenderer {
   private readonly scene: Phaser.Scene;
   private playerSprite: Phaser.GameObjects.Sprite | null = null;
+  private rotorSprite: Phaser.GameObjects.Sprite | null = null;
   private readonly pedPool: Phaser.GameObjects.Sprite[] = [];
+  private readonly policePool: Phaser.GameObjects.Sprite[] = [];
   private readonly vehPool: Phaser.GameObjects.Sprite[] = [];
   private readonly projPool: Phaser.GameObjects.Sprite[] = [];
   private readonly fxPool: Phaser.GameObjects.Sprite[] = [];
+  private readonly spikePool: Phaser.GameObjects.Sprite[] = [];
+  private readonly roadblockPool: Phaser.GameObjects.Rectangle[] = [];
   private activePedSprites = 0;
+  private activePoliceSprites = 0;
   private activeVehSprites = 0;
   private activeProjSprites = 0;
   private activeFxSprites = 0;
+  private rotorSpin = 0;
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
@@ -29,11 +40,17 @@ export class EntityRenderer {
     maxVehicles = 40,
     maxProjectiles = 64,
     maxFx = 96,
+    maxPolice = 20,
   ): void {
     for (let i = 0; i < maxPeds; i++) {
       const s = this.scene.add.sprite(0, 0, "atlas", "civ0_down_idle_0");
       s.setDepth(8).setVisible(false);
       this.pedPool.push(s);
+    }
+    for (let i = 0; i < maxPolice; i++) {
+      const s = this.scene.add.sprite(0, 0, "atlas", "police_down_idle_0");
+      s.setDepth(9).setVisible(false);
+      this.policePool.push(s);
     }
     for (let i = 0; i < maxVehicles; i++) {
       const s = this.scene.add.sprite(0, 0, "atlas", "vehicle_sedan");
@@ -50,6 +67,20 @@ export class EntityRenderer {
       s.setDepth(15).setVisible(false);
       this.fxPool.push(s);
     }
+    for (let i = 0; i < 6; i++) {
+      const s = this.scene.add.sprite(0, 0, "atlas", "spike_strip");
+      s.setDepth(5).setVisible(false);
+      this.spikePool.push(s);
+    }
+    for (let i = 0; i < 8; i++) {
+      const r = this.scene.add.rectangle(0, 0, 28, 12, 0xe47024, 1);
+      r.setStrokeStyle(2, 0xf2f2f2).setDepth(7).setVisible(false);
+      this.roadblockPool.push(r);
+    }
+    this.rotorSprite = this.scene.add
+      .sprite(0, 0, "atlas", "helicopter_rotor")
+      .setDepth(31)
+      .setVisible(false);
   }
 
   initPlayer(player: PlayerState): void {
@@ -120,8 +151,60 @@ export class EntityRenderer {
     this.activePedSprites = idx;
   }
 
-  syncVehicles(vehicles: ReadonlySet<VehicleState>): void {
+  syncPolice(
+    officers: ReadonlySet<PoliceState>,
+    roadblocks: readonly RoadblockState[],
+    spikeStrips: readonly SpikeStripState[],
+  ): void {
     let idx = 0;
+    for (const cop of officers) {
+      if (idx >= this.policePool.length) break;
+      const sprite = this.policePool[idx++]!;
+      sprite.setPosition(cop.x, cop.y);
+      sprite.setVisible(true);
+      const moving = Math.hypot(cop.vx, cop.vy) > 4;
+      let pose = "idle_0";
+      if (cop.fireCooldown > 0.25 && cop.aiState === "pursue") {
+        pose = "attack_0";
+      } else if (moving) {
+        const cycle = Math.floor(cop.animTimer) % 4;
+        pose = cycle === 0 ? "walk_0" : cycle === 2 ? "walk_1" : "idle_0";
+      }
+      const frameName = `${cop.variant}_${cop.facing}_${pose}`;
+      if (sprite.frame.name !== frameName) {
+        sprite.setFrame(frameName);
+      }
+    }
+    for (let i = idx; i < this.policePool.length; i++) {
+      this.policePool[i]!.setVisible(false);
+    }
+    this.activePoliceSprites = idx;
+
+    for (let i = 0; i < this.roadblockPool.length; i++) {
+      const r = this.roadblockPool[i]!;
+      const rb = roadblocks[i];
+      if (rb) {
+        r.setPosition(rb.x, rb.y).setVisible(true);
+      } else {
+        r.setVisible(false);
+      }
+    }
+
+    for (let i = 0; i < this.spikePool.length; i++) {
+      const s = this.spikePool[i]!;
+      const st = spikeStrips[i];
+      if (st) {
+        s.setPosition(st.x, st.y).setRotation(st.angle).setVisible(true);
+        s.setAlpha(st.triggered ? 0.45 : 1);
+      } else {
+        s.setVisible(false);
+      }
+    }
+  }
+
+  syncVehicles(vehicles: ReadonlySet<VehicleState>, dt = 1 / 60): void {
+    let idx = 0;
+    let heliVeh: VehicleState | null = null;
     for (const veh of vehicles) {
       if (idx >= this.vehPool.length) break;
       const sprite = this.vehPool[idx++]!;
@@ -130,6 +213,9 @@ export class EntityRenderer {
       sprite.setRotation(veh.angle);
       sprite.setVisible(true);
       sprite.setDepth(veh.kind === "helicopter" ? 30 : 9);
+      if (veh.kind === "helicopter") {
+        heliVeh = veh;
+      }
       if (veh.hp <= 0) {
         sprite.setTint(0x666666);
       } else {
@@ -143,6 +229,18 @@ export class EntityRenderer {
       this.vehPool[i]!.setVisible(false);
     }
     this.activeVehSprites = idx;
+
+    if (this.rotorSprite) {
+      if (heliVeh) {
+        this.rotorSpin = (this.rotorSpin + dt * 20) % (Math.PI * 2);
+        this.rotorSprite
+          .setPosition(heliVeh.x, heliVeh.y)
+          .setRotation(this.rotorSpin)
+          .setVisible(true);
+      } else {
+        this.rotorSprite.setVisible(false);
+      }
+    }
   }
 
   syncProjectilesAndEffects(
@@ -186,6 +284,7 @@ export class EntityRenderer {
     const anySprites =
       (this.playerSprite?.visible ? 1 : 0) +
       this.activePedSprites +
+      this.activePoliceSprites +
       this.activeVehSprites +
       this.activeProjSprites +
       this.activeFxSprites;
@@ -194,14 +293,22 @@ export class EntityRenderer {
 
   destroy(): void {
     this.playerSprite?.destroy();
+    this.rotorSprite?.destroy();
     this.playerSprite = null;
+    this.rotorSprite = null;
     for (const s of this.pedPool) s.destroy();
+    for (const s of this.policePool) s.destroy();
     for (const s of this.vehPool) s.destroy();
     for (const s of this.projPool) s.destroy();
     for (const s of this.fxPool) s.destroy();
+    for (const s of this.spikePool) s.destroy();
+    for (const r of this.roadblockPool) r.destroy();
     this.pedPool.length = 0;
+    this.policePool.length = 0;
     this.vehPool.length = 0;
     this.projPool.length = 0;
     this.fxPool.length = 0;
+    this.spikePool.length = 0;
+    this.roadblockPool.length = 0;
   }
 }

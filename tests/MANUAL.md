@@ -25,3 +25,11 @@
 - [ ] Crash a car repeatedly until 0 HP: confirm smoke puffs emit and engine will not start.
 - [ ] Hit pedestrians at speed: confirm they get knocked down and recover after ~3 seconds.
 - [ ] Switch between Fists/Bat and 9mm Pistol (`Q` or mouse wheel), aim with mouse or facing, attack/shoot (`Space` or left click), reload (`R`), and heal with medkit (`H`).
+
+## Milestone 4: Wanted System and Police
+- [ ] Fire a pistol or steal a car with no witnesses within 10 tiles (or blocked by walls): confirm wanted stars do NOT rise.
+- [ ] Commit a crime in view of a civilian or police officer within 10 tiles (7 tiles at night): confirm wanted stars increase and HUD shows stars.
+- [ ] Escalate from 1 star to 5 stars: verify cruisers appear (2/4/6), roadblocks spawn at 3 stars, helicopter + spike strips appear at 4 stars, and SWAT vans + heavy armor officers + multiple roadblocks spawn at 5 stars.
+- [ ] Drive over a spike strip: verify tires puncture (reduced speed and heavy drift).
+- [ ] Break line of sight with all police and hide out of sight: verify wanted stars decay after 20s + 10s per extra star.
+- [ ] Get knocked down or drop to 0 HP near pursuing officers: verify arrest fine + 50% cash loss, wanted cleared, and respawn at nearest hospital or precinct.

@@ -14,6 +14,7 @@ import { CombatSystem, getWeaponSpec } from "../systems/CombatSystem.ts";
 import { DayNightSystem } from "../systems/DayNightSystem.ts";
 import { updatePlayerOnFoot } from "../systems/MovementSystem.ts";
 import { PedestrianSystem } from "../systems/PedestrianSystem.ts";
+import { PoliceSystem } from "../systems/PoliceSystem.ts";
 import { TrafficLightSystem } from "../systems/TrafficLightSystem.ts";
 import { TrafficSystem } from "../systems/TrafficSystem.ts";
 import {
@@ -22,6 +23,7 @@ import {
   tryEnterOrExitVehicle,
   updatePlayerVehicle,
 } from "../systems/VehicleSystem.ts";
+import { WantedSystem } from "../systems/WantedSystem.ts";
 import { DebugOverlay } from "../ui/DebugOverlay.ts";
 import { ChunkStreamer } from "../world/ChunkStreamer.ts";
 import type { CityMetadata } from "../world/CityMeta.ts";
@@ -43,6 +45,8 @@ declare global {
       setTimeHours: (hours: number) => void;
       getTraffic: () => TrafficSystem;
       getCombat: () => CombatSystem;
+      getPolice: () => PoliceSystem;
+      getWanted: () => WantedSystem;
     };
   }
 }
@@ -63,6 +67,8 @@ export class GameScene extends Phaser.Scene {
   private pedestrianSystem!: PedestrianSystem;
   private trafficSystem!: TrafficSystem;
   private combatSystem!: CombatSystem;
+  private policeSystem!: PoliceSystem;
+  private wantedSystem!: WantedSystem;
   private player!: PlayerState;
   private debugOverlay: DebugOverlay | null = null;
   private hudStrip: HTMLDivElement | null = null;
@@ -117,6 +123,24 @@ export class GameScene extends Phaser.Scene {
       this.worldGrid,
     );
     this.combatSystem = new CombatSystem();
+    this.policeSystem = new PoliceSystem();
+    this.wantedSystem = new WantedSystem(balanceData.wanted);
+
+    this.eventsBus.on("crime:committed", (evt) => {
+      if (!evt.perpetratorIsPlayer) return;
+      const vis = this.dayNight.getState().visibilityMultiplier;
+      this.wantedSystem.reportCrime(
+        evt.type,
+        evt.x,
+        evt.y,
+        this.player,
+        this.worldGrid,
+        this.pedestrianSystem.pool.active,
+        this.policeSystem.officers.active,
+        vis,
+        this.eventsBus,
+      );
+    });
 
     const spawnObj = this.worldGrid.spawns.find(
       (s) => s.name === "player_spawn",
@@ -134,6 +158,7 @@ export class GameScene extends Phaser.Scene {
       this.trafficSystem.maxVehicles,
       this.combatSystem.maxProjectiles,
       96,
+      this.policeSystem.maxOfficers,
     );
     this.entityRenderer.initPlayer(this.player);
     this.lightingRenderer.init();
@@ -170,6 +195,8 @@ export class GameScene extends Phaser.Scene {
       setTimeHours: (h: number) => this.dayNight.setTime(h),
       getTraffic: () => this.trafficSystem,
       getCombat: () => this.combatSystem,
+      getPolice: () => this.policeSystem,
+      getWanted: () => this.wantedSystem,
     };
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -248,6 +275,8 @@ export class GameScene extends Phaser.Scene {
             stepInput,
             balanceData.vehicles,
             dt,
+            1,
+            this.policeSystem.roadblocks,
           );
         } else {
           updatePlayerOnFoot(
@@ -259,6 +288,7 @@ export class GameScene extends Phaser.Scene {
           );
         }
 
+        const policeTargets = this.policeSystem.getCombatTargets();
         this.combatSystem.updatePlayerCombat(
           this.player,
           stepInput,
@@ -266,7 +296,7 @@ export class GameScene extends Phaser.Scene {
           aimWorldY,
           this.pedestrianSystem,
           this.eventsBus,
-          [],
+          policeTargets,
           dt,
         );
         this.combatSystem.updateProjectilesAndEffects(
@@ -275,12 +305,13 @@ export class GameScene extends Phaser.Scene {
           this.player,
           this.pedestrianSystem,
           this.trafficSystem,
-          [],
+          policeTargets,
           this.eventsBus,
         );
 
         this.trafficLights.update(dt);
         this.dayNight.update(dt);
+        const vis = this.dayNight.getState().visibilityMultiplier;
         this.pedestrianSystem.update(
           dt,
           this.worldGrid,
@@ -304,6 +335,37 @@ export class GameScene extends Phaser.Scene {
           cam.height,
           this.player.vehicleId,
         );
+
+        const policeRes = this.policeSystem.update(
+          dt,
+          this.worldGrid,
+          this.player,
+          this.trafficSystem,
+          this.combatSystem,
+          CITY_META.intersections,
+          vis,
+          camCenterX,
+          camCenterY,
+          cam.width,
+          cam.height,
+          this.eventsBus,
+        );
+        this.wantedSystem.update(
+          dt,
+          this.player,
+          policeRes.spottedByPolice,
+          this.eventsBus,
+        );
+
+        if (policeRes.shouldArrestPlayer || this.player.hp <= 0) {
+          this.wantedSystem.arrestOrHospitalizePlayer(
+            this.player,
+            CITY_META.buildings,
+            this.eventsBus,
+            policeRes.shouldArrestPlayer,
+          );
+          this.policeSystem.clearWantedAssets(this.trafficSystem);
+        }
 
         // Consume one-shot edge triggers after the first fixed simulation step
         stepInput.attackPressed = false;
@@ -337,7 +399,15 @@ export class GameScene extends Phaser.Scene {
     );
     this.entityRenderer.syncPlayer(this.player);
     this.entityRenderer.syncPedestrians(this.pedestrianSystem.pool.active);
-    this.entityRenderer.syncVehicles(this.trafficSystem.pool.active);
+    this.entityRenderer.syncPolice(
+      this.policeSystem.officers.active,
+      this.policeSystem.roadblocks,
+      this.policeSystem.spikeStrips,
+    );
+    this.entityRenderer.syncVehicles(
+      this.trafficSystem.pool.active,
+      deltaMs / 1000,
+    );
     this.entityRenderer.syncProjectilesAndEffects(
       this.combatSystem.projectiles.active,
       this.combatSystem.effects,
@@ -362,7 +432,7 @@ export class GameScene extends Phaser.Scene {
       activeChunks: this.worldRenderer.getActiveSlotCount(),
       pedestrians: this.pedestrianSystem.pool.activeCount,
       vehicles: this.trafficSystem.pool.activeCount,
-      police: 0,
+      police: this.policeSystem.officers.activeCount,
       projectiles: this.combatSystem.projectiles.activeCount,
       lights: this.lightingRenderer.getActiveLightCount(),
     });
@@ -404,7 +474,11 @@ export class GameScene extends Phaser.Scene {
     const vehText = veh
       ? ` | Car ${Math.round(pxPerSecToKmh(veh.speed))} km/h (HP ${Math.round(veh.hp)})`
       : "";
+    const starsText =
+      this.player.wantedStars > 0
+        ? ` | ${"★".repeat(this.player.wantedStars)}${"☆".repeat(5 - this.player.wantedStars)}`
+        : "";
     const pauseTag = this.paused ? " | PAUSED" : "";
-    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stam ${Math.round(this.player.stamina)} | ${weaponLabel}${ammoText}${vehText} | ${district.toUpperCase()} | Day ${day} ${timeStr} (${phase})${pauseTag}`;
+    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stam ${Math.round(this.player.stamina)} | $${this.player.cash}${starsText} | ${weaponLabel}${ammoText}${vehText} | ${district.toUpperCase()} | Day ${day} ${timeStr} (${phase})${pauseTag}`;
   }
 }
