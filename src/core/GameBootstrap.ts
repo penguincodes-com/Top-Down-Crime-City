@@ -1,22 +1,11 @@
-import Phaser from "phaser";
-import { GameScene } from "./GameScene.ts";
+import { GameScene3D } from "./GameScene.ts";
 
-export function startGame(parentId = "game-container"): Phaser.Game {
-  const config: Phaser.Types.Core.GameConfig = {
-    type: Phaser.AUTO,
-    parent: parentId,
-    width: 1280,
-    height: 720,
-    backgroundColor: "#12141a",
-    pixelArt: true,
-    antialias: false,
-    roundPixels: true,
-    scale: {
-      mode: Phaser.Scale.FIT,
-      autoCenter: Phaser.Scale.CENTER_BOTH,
-    },
-    scene: [GameScene],
-  };
-
-  return new Phaser.Game(config);
+export function startGame(parentId = "game-container"): GameScene3D {
+  const container = document.getElementById(parentId);
+  if (!container) {
+    throw new Error(`Missing mount container '#${parentId}'`);
+  }
+  const game = new GameScene3D(container);
+  game.start();
+  return game;
 }

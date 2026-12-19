@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     toggleDebug: [...DEFAULT_KEY_BINDINGS.toggleDebug],
     toggleMapZoom: [...DEFAULT_KEY_BINDINGS.toggleMapZoom],
     openMissions: [...DEFAULT_KEY_BINDINGS.openMissions],
+    cycleCamera: [...DEFAULT_KEY_BINDINGS.cycleCamera],
   },
 };
 

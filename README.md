@@ -1,13 +1,13 @@
-# Top-Down Crime City
+# Top-Down Crime City (3D Open World)
 
-A fast, playable **2D top-down crime sandbox** built with **TypeScript (strict mode)**, **Phaser 3**, **Tiled JSON** maps, and **Vite**. Designed to run smoothly in both desktop and mobile browsers with **no GPU requirement**, targeting 60 FPS on mid-range laptops and 30+ FPS on mid-range mobile devices.
+A fast, playable **3D elevated-view crime sandbox** built with **TypeScript (strict mode)**, **Three.js WebGL**, and **Vite**. Explore a **512 × 512 tile (1,024-chunk)** four-district city on foot or by vehicle while running smoothly at **60 FPS** on desktop and **30+ FPS** on mobile browsers.
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-- **Node.js** 20+ and **npm** (tested with Node `v26.13.1` and npm `11.20.0`)
+- **Node.js** 20+ and **npm** (verified with Node `v26.13.1` and npm `11.20.0`)
 
 ### Run Locally
 ```bash
@@ -26,37 +26,38 @@ npm run preview
 
 ## How to Play
 
-1. **Explore the City:** Roam freely across four connected districts — **Downtown**, **Residential**, **Industrial**, and **Harbor** — on foot or by stealing vehicles.
-2. **Earn Cash & Reputation:**
-   - Open **Contacts & Missions (`J`)** to accept any of the **8 story missions** or launch quick **Courier** and **Taxi** side jobs.
+1. **Explore the Expansive 3D City:** Roam across a **512 × 512 tile (`16,384 × 16,384` unit)** open world spanning four distinct 3D districts — **Downtown** (multi-story skyscraper skyline & Grand Central Park), **Residential** (gabled houses & neighborhood parks), **Industrial** (warehouses & colorful shipping container yards), and **Harbor** (ocean bay, wooden piers, gantry cranes, and bridges).
+2. **Switch Camera Views Anytime (`V`):** Cycle between **Chase** (elevated 3D follow cam that zooms out smoothly at high speed), **Low** (street-level action angle), and **Tactical** (high overhead view).
+3. **Earn Cash & Reputation:**
+   - Open **Contacts & Missions (`J`)** to play **8 multi-step story missions** or run timed **Courier** and **Taxi** side jobs.
    - Steal cars and deliver them to the **Docks Chop Shop** in Industrial for cash and reputation.
-   - Higher **Reputation (0–100)** unlocks advanced missions, vehicles, and districts.
-3. **Gear Up & Customize:**
-   - Visit **Ammu-Nation** (`shop_weapons`) for pistols, SMGs, shotguns, grenades, ammo, and medkits.
-   - Visit **SubUrban Threads** (`shop_clothing`) for outfits that also boost reputation.
-   - Pull into **Pay & Spray** (`shop_repair`) to repair damage or respray your car to shake up to 2 wanted stars.
-   - Store up to **3 vehicles** in your **Lockup Garages** (`garage`).
-4. **Watch the Heat (0–5 Wanted Stars):**
-   - Crimes only raise your wanted level if **witnessed within 10 tiles** (shrinking to **7 tiles at night**) with an unobstructed line of sight.
-   - Police escalate from foot patrols and cruisers to **intersection roadblocks (3★)**, **overhead helicopters & tire-puncturing spike strips (4★)**, and **SWAT vans with heavy armor officers (5★)**.
-   - Break police line of sight and stay hidden (`20s` + `10s` per extra star) to clear your wanted level, or respawn at the nearest hospital/precinct if busted (with a fine and 50% cash penalty).
-5. **Save Anytime:** Progress autosaves on mission completion, garage use, and every 5 minutes of play, or manually via **Pause (`Escape`) → Save Game**.
+   - **Reputation (0–100)** unlocks advanced missions, vehicle tiers, and districts.
+4. **Gear Up & Customize:**
+   - **Ammu-Nation** (`shop_weapons`): buy Pistol, Micro SMG, Pump Shotgun, Frag Grenades, ammo, and medkits.
+   - **SubUrban Threads** (`shop_clothing`): buy outfits that customize your character color and boost reputation.
+   - **Pay & Spray** (`shop_repair`): repair damaged vehicles or respray to clear up to 2 wanted stars.
+   - **Lockup Garages** (`garage`): store up to **3 vehicles** and retrieve them later.
+5. **Evade the Police (0–5 Wanted Stars):**
+   - Crimes escalate wanted stars only when **witnessed within 10 tiles** (shrinking to **7 tiles at night**) with unobstructed line of sight.
+   - Police scale up to **roadblocks (3★)**, an **overhead tracking helicopter & tire-puncturing spike strips (4★)**, and **SWAT vans with heavy armor officers (5★)**.
+   - Break line of sight (`20s` + `10s` per extra star) to lose heat, or respawn at the nearest hospital/precinct if busted.
+6. **Save Anytime:** Autosaves trigger on mission completion, garage interaction, and every 5 minutes of play, plus manual saving from **Pause (`Escape`)**.
 
 ---
 
 ## Controls
 
-Touch controls appear automatically on touch-capable devices and hide immediately if keyboard input is detected.
+Touch controls appear automatically on touch-capable devices and hide immediately when keyboard input is detected.
 
 | Action | Desktop (Keyboard / Mouse) | Mobile (Touch) |
 |---|---|---|
 | Move / Steer | `WASD` or Arrow Keys | Left virtual joystick |
 | Sprint | Hold `Shift` | Double-tap virtual joystick |
-| Attack / Shoot / Handbrake | `Space` or Left Click (aim with mouse) | `FIRE` button |
+| Attack / Shoot / Handbrake | `Space` or Left Click (3D ground raycast aim) | `FIRE` button |
 | Switch Weapon | `Q` or Mouse Wheel | `WPN` button |
 | Enter / Exit Vehicle & Interact | `E` | `CAR / E` button |
-| Reload Weapon | `R` | — |
-| Use Medkit (+50 HP) | `H` | — |
+| Cycle 3D Camera Angle | `V` | HUD `Cam (V)` button |
+| Reload / Use Medkit | `R` (Reload) / `H` (Medkit) | — |
 | Contacts & Missions | `J` | HUD `Missions (J)` button |
 | Pause Menu | `Escape` | HUD `Pause (Esc)` button |
 | Minimap Zoom | `M` or Mouse Wheel over Minimap | Pinch zoom on Minimap |
@@ -66,47 +67,41 @@ Touch controls appear automatically on touch-capable devices and hide immediatel
 
 ## City Districts & Landmarks
 
-| District | Quadrant | Character & Key Landmarks | Unlock Rep |
+| District | Quadrant | 3D Environment & Landmarks | Unlock Rep |
 |---|---|---|---|
-| **Downtown** | North-West | Dense skyscrapers, heavy traffic & police; *Ammu-Nation*, *Central Precinct*, *Mercy Hospital*, *Lockup Garage* | `0` |
-| **Residential** | North-East | Houses, neighborhood parks, quiet streets; *SubUrban Threads*, *Residential Garage* | `0` |
-| **Industrial** | South-West | Warehouses, cargo yards, fenced depots; *Docks Chop Shop*, *Pay & Spray Industrial* | `15` |
-| **Harbor** | South-East | Boat-free bay shoreline, wooden piers, cranes, walkable/driveable bridges; *Harbor Auto Repair* | `35` |
+| **Downtown** | North-West | 5–14 story lit-window skyscrapers, Grand Central Park; *Ammu-Nation*, *Central Precinct*, *Mercy & Midtown Hospitals*, *Lockup Garage* | `0` |
+| **Residential** | North-East | 1–2 story gabled-roof houses, tree parks; *SubUrban Threads*, *Residential Garage*, *Northside Clinic* | `0` |
+| **Industrial** | South-West | Corrugated warehouses, stacked shipping containers, fences; *Docks Chop Shop*, *Pay & Spray*, *Southside Precinct* | `15` |
+| **Harbor** | South-East | Harbor bay water, wooden piers, 6-story gantry cranes, bay bridges; *Harbor Auto Repair*, *Harbor Lockup Garage* | `35` |
 
 ---
 
-## Core Systems & Features
+## Architecture & Optimization
 
-- **Chunk-Streamed Tiled World:** A `208 × 208` tile city (`32 × 32` px tiles) exported to Tiled JSON (`maps/city.json`) and streamed in `16 × 16` chunks (`ChunkStreamer`) using a fixed pool of Phaser tilemap slots.
-- **Day/Night Cycle & Weather:** A full 24-hour cycle every 12 real minutes (`DayNightSystem`) with full-screen color tinting, up to 40 additive night radial lights, 30% reduced night visibility range, and pooled rain weather (`WeatherRenderer`, ≤300 particles) that slightly lowers vehicle speed.
-- **Living Traffic & Pedestrians:** Object-pooled civilians (up to 120) walk sidewalks, wait at crosswalks, and flee gunfire or wanted players. Pooled traffic (up to 40) follows right-hand lanes, obeys `8s / 2s / 8s` traffic lights, maintains a 2-tile following distance, and slows near pedestrians or crashes.
-- **Arcade Vehicles & Combat:** 8 data-driven vehicles (`compact`, `sedan`, `sports`, `van`, `motorcycle`, plus NPC-only `cruiser`, `swat_van`, and `helicopter`) with speed-scaled steering, drift, and 0 HP engine smoke. 5 weapon slots (`melee`, `pistol`, `smg`, `shotgun`, `throwable`) plus medkits.
-- **Full HUD, Audio & Accessibility:** Health/stamina bars, wanted stars (with an optional high-contrast colorblind badge), rotatable `160 × 160` minimap, off-screen waypoint indicator, volume sliders, screen-shake toggle, UI text scaling, key rebinding, and autoplay-compliant Web Audio SFX & per-district ambient music.
-- **Versioned Persistence:** `localStorage` saves (`v1 → v2` schema migration) with graceful recovery if save data is missing or corrupted.
-
----
-
-## Project Architecture
-
-Gameplay logic lives strictly in pure TypeScript modules and communicates via an `EventBus` and plain data state—never importing Phaser display objects inside `/src/systems`, `/src/entities`, `/src/missions`, `/src/save`, or `/src/utils`.
+Simulation logic lives strictly in pure TypeScript modules and communicates through `EventBus` and plain state objects—completely decoupled from Three.js rendering:
 
 ```text
-├── assets/          # Generated CC0 pixel tileset, packed sprite atlas, and WAV SFX
-├── data/            # Data-driven JSON configs (balance, vehicles, weapons, shops, missions, city_meta)
-├── maps/            # Tiled JSON maps (test_map.json, city.json)
-├── scripts/         # Asset/map generator (generate-assets.mjs) and E2E test runner (run-e2e.mjs)
+├── assets/          # Synthesized CC0 WAV sound effects & reference 2D sprite/tileset sheets
+├── data/            # Data-driven JSON (balance, vehicles, weapons, shops, missions)
+├── maps/            # Reference Tiled JSON maps
+├── scripts/         # Asset generator (generate-assets.mjs) & E2E runner (run-e2e.mjs)
 ├── src/
-│   ├── core/        # Bootstrap, Phaser GameScene, FixedLoop (60 Hz), EventBus, InputManager, Profiler
-│   ├── entities/    # Plain state definitions (Player, Pedestrian, Vehicle, Police, Projectile)
-│   ├── missions/    # Mission schema types and finite-state MissionRunner
-│   ├── render/      # Phaser-only rendering (chunks, entities, lights, weather, WebAudio adapter)
+│   ├── core/        # Three.js GameScene3D, GameBootstrap, FixedLoop (60 Hz), EventBus, InputManager, Profiler
+│   ├── entities/    # Pure entity state definitions (Player, Pedestrian, Vehicle, Police, Projectile)
+│   ├── missions/    # Mission types and finite-state MissionRunner
+│   ├── render/      # Three.js 3D renderers (WorldRenderer3D, EntityRenderer3D, LightingWeatherRenderer3D, ProceduralTextures3D, WebAudioAdapter)
 │   ├── save/        # localStorage persistence, schema versioning, v1 -> v2 migration
-│   ├── systems/     # Pure simulation systems (movement, collision, A*, traffic, combat, wanted, police, economy)
+│   ├── systems/     # Pure simulation systems (movement, collision, A*, traffic, combat, wanted, police, economy, audio)
 │   ├── ui/          # Responsive DOM HUD, rotatable canvas Minimap, menus, shops, touch controls, debug overlay
 │   ├── utils/       # Math helpers, seeded Mulberry32 PRNG, ObjectPool, logger
-│   └── world/       # WorldGrid, ChunkStreamer, WeatherSystem, CityMeta types
+│   └── world/       # 512x512 CityGenerator, WorldGrid, ChunkStreamer, WeatherSystem
 └── tests/           # Vitest unit/integration tests, Playwright E2E tests, and MANUAL.md checklist
 ```
+
+### How It Stays Fast in 3D
+- **16×16 Chunk Streaming:** Out of `1,024` total chunks (`512 × 512` tiles), only ~`42` chunks around the camera live in GPU slots (`WorldRenderer3D`).
+- **Global `InstancedMesh` Batching:** Buildings, roofs, trees, containers, cranes, lamps, traffic lights, 120 pedestrians, police, 40 vehicles, projectiles, smoke, pickups, night glow pools, and 300 rain streaks are rendered via pooled `InstancedMesh` draw calls—keeping total WebGL draw calls around **50** (including shadow map pass).
+- **Dynamic Quality Scaling:** Device pixel ratio is capped at `1.5`, fog hides distant geometry seamlessly, and coarse-pointer mobile devices automatically skip real-time shadow maps.
 
 ---
 
@@ -116,29 +111,26 @@ Gameplay logic lives strictly in pure TypeScript modules and communicates via an
 |---|---|
 | `npm run dev` | Start Vite dev server at `http://127.0.0.1:4173` |
 | `npm run build` | Run TypeScript typecheck (`tsc --noEmit`) and build production bundle to `dist/` |
-| `npm run preview` | Serve the production `dist/` build locally |
-| `npm test` | Run all Vitest unit and integration tests (`34` tests across `7` suites) |
+| `npm run preview` | Preview the built `dist/` bundle locally |
+| `npm test` | Run all Vitest unit and integration tests (`35` tests across `7` suites) |
 | `npm run test:e2e` | Build `dist/` and run Playwright E2E suites (desktop `1280×720` & mobile `360×780`) |
 | `npm run lint` | Run ESLint across `src/` and `tests/` |
-| `npm run format` / `npm run format:check` | Format or verify Prettier style |
-| `npm run generate:assets` | Regenerate all PNGs, WAVs, and Tiled JSON maps from `scripts/generate-assets.mjs` |
-
-For manual QA scenarios across desktop and mobile viewports, see [tests/MANUAL.md](./tests/MANUAL.md).
+| `npm run format` / `npm run format:check` | Format or verify Prettier formatting |
 
 ---
 
-## Performance Snapshot
+## Measured Performance Snapshot
 
-Measured in headless Chromium during the E2E suite under night lighting and active rain (`120` pedestrians, `18` vehicles, `3` police, `12` additive lights):
+Measured in headless Chromium under night lighting and active rain (`120` pedestrians, `18` vehicles, `3` police, `15` additive night lights, `42` active chunks):
 
 | Metric | Target | Measured |
 |---|---|---|
-| Frame Rate / Simulation CPU | 60 FPS (< 16 ms) | **60 FPS** (`16.67 ms` vsync, **`0.49 ms` sim CPU**) |
-| Draw Calls | < 150 | **~29 estimated** |
-| JS Heap Memory | < 300 MB | **19.4 MB** |
-| Production Bundle (`dist/`) | < 8 MB | **~1.97 MB** (`389.60 kB` gzipped JS) |
+| Frame Rate / Simulation CPU | 60 FPS (< 16 ms) | **60 FPS** (`16.66 ms` vsync, **`0.49 ms` sim CPU**) |
+| WebGL Draw Calls | < 150 | **50 actual calls** |
+| JS Heap Memory | < 300 MB | **11.8 MB** |
+| Production Bundle (`dist/`) | < 8 MB | **~1.03 MB** (`695.28 kB` JS / `182.35 kB` gzipped) |
 
-See [PERFORMANCE.md](./PERFORMANCE.md) for optimization details.
+See [PERFORMANCE.md](./PERFORMANCE.md) for the full breakdown.
 
 ---
 
@@ -147,25 +139,4 @@ See [PERFORMANCE.md](./PERFORMANCE.md) for optimization details.
 - **Design Decisions:** [DECISIONS.md](./DECISIONS.md)
 - **Performance Report:** [PERFORMANCE.md](./PERFORMANCE.md)
 - **Manual QA Checklist:** [tests/MANUAL.md](./tests/MANUAL.md)
-- **Asset Credits:** All tilesets, character/vehicle sprite atlases, synthesized sound effects, and Tiled JSON maps are original **CC0 1.0 Universal** project assets generated deterministically by [scripts/generate-assets.mjs](./scripts/generate-assets.mjs). See [ASSETS.md](./ASSETS.md) for the full asset inventory.
-
----
-
-## Known Limitations
-
-- **Browser Coverage:** Automated E2E tests ran in Chromium (Desktop Chrome and emulated `360×780` touch viewport). Firefox and Safari were not executed in this automated Windows environment; the project uses standard Web APIs (Phaser 3, Canvas 2D, Web Audio, `localStorage`).
-- **Physical Mobile Devices:** Mobile touch controls and responsive portrait/landscape scaling were verified via Playwright device emulation rather than physical Android hardware.
-- **City Grid Layout:** Streets follow a uniform 16-tile arterial grid to align cleanly with `16×16` chunk streaming and guaranteed lane/sidewalk connectivity.
-
-<details>
-<summary><strong>Milestone Changelog (Milestones 1–7)</strong></summary>
-
-- **Milestone 7 — Polish, Mobile & Docs:** Auto-switching virtual touch joystick (double-tap sprint) and action buttons, minimap pinch-zoom, pooled rain weather (≤300 particles), responsive `360×780` & `1280×720` layouts, `PERFORMANCE.md`, and final documentation.
-- **Milestone 6 — HUD, Audio & Save:** Full HUD, rotatable/zoomable `160×160` minimap, Main/Pause/Settings/Credits menus, live key rebinding, colorblind wanted mode, Web Audio SFX & district music, and versioned `localStorage` saves (`v1 → v2` migration + autosave).
-- **Milestone 5 — Economy & Missions:** `EconomySystem`, `PickupSystem`, `data/shops.json`, 8-mission FSM runner (`data/missions.json`), Courier/Taxi side jobs, shop/garage/mission panels, and off-screen waypoint arrow.
-- **Milestone 4 — Wanted System & Police:** Witness-based `WantedSystem` (10-tile day / 7-tile night LOS detection), star decay, `PoliceSystem` FSM, 90° FOV cone, cruisers, roadblocks, overhead helicopter, spike strips, SWAT units, and hospital/precinct arrests.
-- **Milestone 3 — Vehicles & Combat:** Arcade driving physics, drift, vehicle/wall/pedestrian collisions, 0 HP smoke, theft reactions, 3-slot garage storage, and 5 data-driven weapon slots + medkits.
-- **Milestone 2 — World & Civilians:** `208×208` 4-district city map, `16×16` chunk streaming, 200-node A* pathfinding + cache, pooled pedestrians & traffic, `8s/2s/8s` traffic lights, and 12-minute day/night lighting.
-- **Milestone 1 — Foundation:** Strict TypeScript + Phaser 3 + Vite setup, fixed 60 Hz loop, `EventBus`, `InputManager`, `F3` debug profiler, test map, player movement, and wall-sliding AABB collision.
-
-</details>
+- **Asset Credits:** All 3D procedural textures, geometry, WAV sound effects, and reference maps are CC0 1.0 Universal original project assets. See [ASSETS.md](./ASSETS.md).

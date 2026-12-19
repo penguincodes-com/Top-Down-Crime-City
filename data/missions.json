@@ -40,7 +40,7 @@
     "title": "Hot Wheels",
     "giver": "Sal",
     "district": "downtown",
-    "description": "Boost a ride from the streets and deliver it intact to the Docks Chop Shop.",
+    "description": "Boost a ride from the streets and deliver it intact to the Docks Chop Shop in Industrial.",
     "prerequisites": { "minReputation": 0 },
     "failConditions": ["player_arrested", "player_died"],
     "reward": { "cash": 600, "reputation": 12 },
@@ -55,9 +55,9 @@
       {
         "type": "driveVehicleTo",
         "tx": 51,
-        "ty": 134,
-        "radiusTiles": 3.5,
-        "label": "Drive any stolen vehicle to the Docks Chop Shop"
+        "ty": 278,
+        "radiusTiles": 4.0,
+        "label": "Drive any stolen vehicle south to Docks Chop Shop"
       }
     ]
   },
@@ -110,25 +110,25 @@
     "title": "Express Courier",
     "giver": "Elena",
     "district": "residential",
-    "description": "Make a high-speed package drop across the Residential parks under a tight 75-second deadline.",
+    "description": "Make a high-speed package drop across the Residential suburbs under a 90-second deadline.",
     "prerequisites": { "minReputation": 10 },
-    "timeLimit": 75,
+    "timeLimit": 90,
     "failConditions": ["time_expired", "player_arrested", "player_died"],
     "reward": { "cash": 750, "reputation": 10 },
     "steps": [
       {
         "type": "pickUpItem",
-        "tx": 131,
-        "ty": 54,
-        "radiusTiles": 2.5,
+        "tx": 291,
+        "ty": 70,
+        "radiusTiles": 3.0,
         "itemLabel": "Courier Parcel",
         "label": "Pick up the parcel outside SubUrban Threads"
       },
       {
         "type": "deliverItem",
-        "tx": 167,
-        "ty": 70,
-        "radiusTiles": 3.0,
+        "tx": 375,
+        "ty": 88,
+        "radiusTiles": 3.5,
         "itemLabel": "Courier Parcel",
         "label": "Deliver the parcel to East Residential"
       }
@@ -139,7 +139,7 @@
     "title": "Shake the Heat",
     "giver": "Vinnie",
     "district": "downtown",
-    "description": "Grab stolen police plates to trigger an immediate response, then lose all police heat.",
+    "description": "Grab stolen police plates near the Central Precinct to trigger heat, then lose all police.",
     "prerequisites": { "minReputation": 15 },
     "failConditions": ["player_arrested", "player_died"],
     "reward": { "cash": 1100, "reputation": 15 },
@@ -165,22 +165,22 @@
     "title": "Warehouse Raid",
     "giver": "Kowalski",
     "district": "industrial",
-    "description": "Hit the Industrial cargo depot, eliminate the foreman, survive the backup ambush, and disappear.",
+    "description": "Hit the Industrial cargo depot, eliminate the foreman, survive the ambush, and disappear.",
     "prerequisites": { "minReputation": 15 },
     "failConditions": ["player_arrested", "player_died"],
     "reward": { "cash": 1400, "reputation": 15 },
     "steps": [
       {
         "type": "goToLocation",
-        "tx": 71,
-        "ty": 150,
+        "tx": 83,
+        "ty": 294,
         "radiusTiles": 3.5,
         "label": "Infiltrate the Industrial cargo avenue"
       },
       {
         "type": "eliminateTarget",
-        "tx": 73,
-        "ty": 150,
+        "tx": 85,
+        "ty": 294,
         "targetName": "Dock Foreman",
         "hp": 120,
         "armed": true,
@@ -204,30 +204,30 @@
     "title": "Pier Reconnaissance",
     "giver": "Elena",
     "district": "harbor",
-    "description": "Sneak onto Harbor Pier 1, snap a reconnaissance photo of the manifest, and deliver it to Elena.",
+    "description": "Sneak onto Harbor Pier 1, snap a photo of the manifest, and deliver it to Harbor Auto Repair.",
     "prerequisites": { "minReputation": 25 },
     "failConditions": ["player_arrested", "player_died"],
     "reward": { "cash": 1600, "reputation": 15 },
     "steps": [
       {
         "type": "goToLocation",
-        "tx": 151,
-        "ty": 136,
-        "radiusTiles": 3.0,
+        "tx": 343,
+        "ty": 322,
+        "radiusTiles": 3.5,
         "label": "Head south to Harbor Pier 1"
       },
       {
         "type": "takePhoto",
-        "tx": 151,
-        "ty": 154,
-        "radiusTiles": 2.5,
+        "tx": 343,
+        "ty": 346,
+        "radiusTiles": 3.0,
         "label": "Move onto the pier end and press [Space] or [E] to photograph manifest"
       },
       {
         "type": "deliverItem",
-        "tx": 131,
-        "ty": 118,
-        "radiusTiles": 3.0,
+        "tx": 291,
+        "ty": 278,
+        "radiusTiles": 3.5,
         "itemLabel": "Manifest Photo",
         "label": "Deliver the photo to Harbor Repair contact"
       }
@@ -238,7 +238,7 @@
     "title": "Harbor Gold Heist",
     "giver": "Sal",
     "district": "harbor",
-    "description": "Take down the Harbor Vault Guard, grab the gold bullion, race back to Downtown Lockup, and evade a 3-star response.",
+    "description": "Take down the Harbor Vault Guard on Pier 2, grab the gold, race back to Downtown Lockup, and evade 3-star heat.",
     "prerequisites": {
       "minReputation": 35,
       "completedMissions": ["m2_hot_wheels"]
@@ -248,8 +248,8 @@
     "steps": [
       {
         "type": "eliminateTarget",
-        "tx": 175,
-        "ty": 144,
+        "tx": 375,
+        "ty": 334,
         "targetName": "Vault Guard",
         "hp": 150,
         "armed": true,
@@ -257,9 +257,9 @@
       },
       {
         "type": "pickUpItem",
-        "tx": 175,
-        "ty": 144,
-        "radiusTiles": 2.5,
+        "tx": 375,
+        "ty": 334,
+        "radiusTiles": 3.0,
         "itemLabel": "Gold Bullion",
         "grantStars": 3,
         "label": "Seize the Gold Bullion"
@@ -268,7 +268,7 @@
         "type": "driveVehicleTo",
         "tx": 35,
         "ty": 79,
-        "radiusTiles": 4.0,
+        "radiusTiles": 4.5,
         "label": "Drive the loot to Downtown Lockup Garage"
       },
       {

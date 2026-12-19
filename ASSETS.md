@@ -1,12 +1,10 @@
 # Assets & Licenses
 
-All visual, map, and audio assets in this repository are original project-generated pixel art and synthesized PCM audio created specifically for Top-Down Crime City by `scripts/generate-assets.mjs`.
+All visual, map, 3D procedural texture, and audio assets in this repository are original project-generated assets created under **CC0 1.0 Universal**.
 
-| Asset Path | Type | Description | License | Author / Source |
+| Asset Path / Generator | Type | Description | License | Author / Source |
 |---|---|---|---|---|
-| `assets/tiles/city_tileset.png` | Tileset (512×128, 32×32 tiles) | Roads, sidewalks, crosswalks, grass, water, piers, bridges, buildings, fences, trees, doors, props | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
-| `assets/sprites/atlas.png` & `atlas.json` | Sprite Atlas (512×512) | 4-direction animated character sheets (player, 3 civilians, police, SWAT), 8 vehicle types, radial night light sprite, pickups, projectiles, weather drops | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
+| `src/render/ProceduralTextures3D.ts` | Runtime 3D Textures | Procedural ground tileset canvas, lit/emissive skyscraper window facades, and additive radial light textures | CC0 1.0 Universal | Original project code |
 | `assets/audio/*.wav` | Sound Effects (PCM WAV, 22.05 kHz) | Footsteps, pistol, SMG, shotgun, melee, UI click, pickup, mission stingers, siren, engine loop | CC0 1.0 Universal | Synthesized via `scripts/generate-assets.mjs` |
-| `maps/test_map.json` | Tiled Map JSON (48×48) | Milestone 1 test district with roads, alleys, park, water, bridge, and collision walls | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
-| `maps/city.json` | Tiled Map JSON (208×208) | Full 4-district city map (Downtown, Residential, Industrial, Harbor) split into 13×13 chunks of 16×16 tiles | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
-| `data/city_meta.json` | JSON Metadata | Building footprints/doors/roles, intersection coordinates, lamp posts, parked car spots | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
+| `assets/tiles/city_tileset.png` & `assets/sprites/atlas.png` | Reference 2D Assets | Pixel tileset and sprite atlas generated alongside audio | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |
+| `maps/test_map.json` & `maps/city.json` | Tiled Map JSON | Reference Tiled JSON maps (`48×48` test map and `208×208` layout) | CC0 1.0 Universal | Generated via `scripts/generate-assets.mjs` |

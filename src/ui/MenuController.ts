@@ -16,6 +16,7 @@ const REBINDABLE_ACTIONS: Array<{ action: LogicalAction; label: string }> = [
   { action: "useMedkit", label: "Use Medkit" },
   { action: "openMissions", label: "Missions & Contacts" },
   { action: "toggleMapZoom", label: "Minimap Zoom" },
+  { action: "cycleCamera", label: "Cycle 3D Camera" },
 ];
 
 export interface MenuCallbacks {
@@ -175,8 +176,8 @@ export class MenuController {
         <div class="menu-card">
           <h2>Credits &amp; Licenses</h2>
           <p class="muted" style="margin: 10px 0;">
-            Built with TypeScript, Phaser 3, Tiled JSON maps, and Vite.<br>
-            All pixel tilesets, sprites, and synthesized WAV sound effects are CC0 original assets generated via <code>scripts/generate-assets.mjs</code>.
+            Built with TypeScript, Three.js WebGL 3D, and Vite.<br>
+            All procedural textures, 3D geometries, and synthesized WAV sound effects are CC0 original project assets.
           </p>
           <button class="btn-primary" id="btn-credits-back">Back</button>
         </div>

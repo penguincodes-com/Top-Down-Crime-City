@@ -17,7 +17,8 @@
     "generate:assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
-    "phaser": "^3.88.2"
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

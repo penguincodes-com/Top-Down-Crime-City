@@ -55,6 +55,7 @@ export interface WorldGrid {
   readonly heightPx: number;
   readonly ground: Uint16Array;
   readonly walls: Uint16Array;
+  readonly heights: Uint8Array;
   readonly spawns: TiledObject[];
   isSolidTile(tx: number, ty: number): boolean;
   isRoadTile(tx: number, ty: number): boolean;
@@ -101,9 +102,11 @@ export function createWorldGrid(
   walls: Uint16Array,
   spawns: TiledObject[] = [],
   districtResolver?: (tx: number, ty: number) => DistrictId,
+  heights?: Uint8Array,
 ): WorldGrid {
   const widthPx = widthTiles * TILE_SIZE;
   const heightPx = heightTiles * TILE_SIZE;
+  const heightGrid = heights ?? new Uint8Array(widthTiles * heightTiles);
 
   const isSolidTile = (tx: number, ty: number): boolean => {
     if (tx < 0 || ty < 0 || tx >= widthTiles || ty >= heightTiles) return true;
@@ -180,6 +183,7 @@ export function createWorldGrid(
     heightPx,
     ground,
     walls,
+    heights: heightGrid,
     spawns,
     isSolidTile,
     isRoadTile,

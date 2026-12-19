@@ -7,8 +7,10 @@ import { TrafficLightSystem } from "../../src/systems/TrafficLightSystem.ts";
 import { TrafficSystem } from "../../src/systems/TrafficSystem.ts";
 import { TILE_SIZE, tileToWorldCenter } from "../../src/utils/math.ts";
 import { ChunkStreamer } from "../../src/world/ChunkStreamer.ts";
+import { generateBroadCity } from "../../src/world/CityGenerator.ts";
 import { WeatherSystem } from "../../src/world/WeatherSystem.ts";
 import { createWorldGrid } from "../../src/world/WorldGrid.ts";
+import missionsData from "../../data/missions.json";
 
 function makeOpenGrid(w = 48, h = 48) {
   const ground = new Uint16Array(w * h).fill(2);
@@ -210,5 +212,32 @@ describe("ChunkStreamer, TrafficLights, DayNight, Pedestrians, and Traffic", () 
     expect(st.type).toBe("rain");
     expect(st.intensity).toBeCloseTo(1.0, 2);
     expect(st.vehicleSpeedMultiplier).toBeCloseTo(0.88, 2);
+  });
+
+  it("generateBroadCity builds a 512x512 (1,024-chunk) 4-district city with valid mission coordinates", () => {
+    const city = generateBroadCity(512);
+    expect(city.grid.widthTiles).toBe(512);
+    expect(city.grid.heightTiles).toBe(512);
+    expect(city.meta.buildings.length).toBeGreaterThan(200);
+    expect(city.meta.intersections.length).toBeGreaterThan(500);
+
+    expect(city.grid.getDistrictAtTile(60, 60)).toBe("downtown");
+    expect(city.grid.getDistrictAtTile(320, 60)).toBe("residential");
+    expect(city.grid.getDistrictAtTile(60, 320)).toBe("industrial");
+    expect(city.grid.getDistrictAtTile(360, 360)).toBe("harbor");
+
+    // Harbor bridges & piers walkable over water
+    expect(city.grid.isSolidTile(343, 340)).toBe(false); // pier 1
+    expect(city.grid.isSolidTile(359, 380)).toBe(false); // bridge
+    expect(city.grid.isSolidTile(330, 330)).toBe(true); // bay water
+
+    // Every mission coordinate in missions.json must land on a walkable tile
+    for (const m of missionsData) {
+      for (const s of m.steps) {
+        if (typeof s.tx === "number" && typeof s.ty === "number") {
+          expect(city.grid.isSolidTile(s.tx, s.ty)).toBe(false);
+        }
+      }
+    }
   });
 });

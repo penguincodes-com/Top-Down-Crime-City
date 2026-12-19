@@ -57,3 +57,8 @@
 - [ ] Trigger rain (`window.__GAME_DEBUG__.setWeather('rain')`): verify diagonal rain particles (<= 300) render and vehicle top speed drops slightly.
 - [ ] Press `F3` during heavy police chase + rain + night lighting: verify frame time remains < 16 ms, draw calls < 150, and memory stays well under 300 MB.
 - [ ] Cross-browser check in latest Chrome, Firefox, and Safari with zero console errors.
+
+## 3D & Broad-World Upgrade
+- [ ] Press `V` (or click `Cam (V)` in top-right HUD): cycle smoothly through `CHASE`, `LOW`, and `TACTICAL` 3D camera angles.
+- [ ] Explore across the `512×512` map: check Downtown multi-story skyline & Grand Central Park, Residential gabled-roof houses, Industrial shipping containers, and Harbor bay cranes/piers/bridges.
+- [ ] Drive fast down an avenue and watch the 3D camera pull back smoothly while distant chunks fade into sky fog without stuttering.

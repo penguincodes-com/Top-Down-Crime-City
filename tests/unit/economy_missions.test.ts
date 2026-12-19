@@ -25,6 +25,7 @@ function emptyInput(overrides: Partial<InputSnapshot> = {}): InputSnapshot {
     toggleDebugPressed: false,
     toggleMapZoomPressed: false,
     openMissionsPressed: false,
+    cycleCameraPressed: false,
     wheelDeltaY: 0,
     pointerScreenX: 0,
     pointerScreenY: 0,

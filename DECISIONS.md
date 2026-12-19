@@ -35,3 +35,8 @@ This log documents default decisions made throughout implementation so progress 
 ## Milestone 7: Polish and Mobile
 19. **Rain Particle Cap & Atlas Batching:** Weather rain streaks reuse the `rain_drop` frame inside `atlas.png` via a 300-sprite pool (`WeatherRenderer`), ensuring rain renders in the same texture batch without per-frame emitter allocations.
 20. **Touch/Keyboard Auto-Switching:** `TouchControls` activates automatically on coarse-pointer / touch devices or `touchstart` events, hides automatically whenever a keyboard `keydown` occurs, and suppresses itself whenever menus or shop modals are open.
+
+## 3D & Broad-World Upgrade
+21. **Three.js Instanced 3D Renderer:** Replaced the 2D Phaser renderer with a Three.js WebGL renderer (`WorldRenderer3D`, `EntityRenderer3D`, `LightingWeatherRenderer3D`, `WebAudioAdapter`) while keeping 100% of pure TypeScript simulation, tests, HUD, audio, and saves intact. Static buildings, gabled roofs, trees, containers, cranes, lamps, traffic lights, pedestrians, police, vehicles, projectiles, pickups, night glows, and rain streaks render via `InstancedMesh` batches to keep draw calls low.
+22. **512×512 Open-World City (1,024 Chunks):** Expanded the city from `208×208` to `512×512` tiles (`32×32` chunks of `16×16` tiles = `16,384×16,384` px) generated deterministically at startup in `CityGenerator.ts` with multi-story building heights (`Uint8Array`), Central Park, container yards, and Harbor bridges/piers.
+23. **3D Camera Presets & Ground Raycast Aim:** Added `V` camera cycling (`chase`, `low`, `tactical`) with speed-adaptive pull-back and horizontal plane raycasting for accurate mouse shooting in perspective 3D.

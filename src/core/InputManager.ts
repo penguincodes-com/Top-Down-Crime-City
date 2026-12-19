@@ -15,7 +15,8 @@ export type LogicalAction =
   | "pause"
   | "toggleDebug"
   | "toggleMapZoom"
-  | "openMissions";
+  | "openMissions"
+  | "cycleCamera";
 
 export type KeyBindings = Record<LogicalAction, string[]>;
 
@@ -35,6 +36,7 @@ export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   toggleDebug: ["F3"],
   toggleMapZoom: ["KeyM"],
   openMissions: ["KeyJ"],
+  cycleCamera: ["KeyV"],
 };
 
 export interface InputSnapshot {
@@ -52,6 +54,7 @@ export interface InputSnapshot {
   toggleDebugPressed: boolean;
   toggleMapZoomPressed: boolean;
   openMissionsPressed: boolean;
+  cycleCameraPressed: boolean;
   wheelDeltaY: number;
   pointerScreenX: number;
   pointerScreenY: number;
@@ -237,6 +240,7 @@ export class InputManager {
       toggleDebugPressed: this.wasActionJustPressed("toggleDebug"),
       toggleMapZoomPressed: this.wasActionJustPressed("toggleMapZoom"),
       openMissionsPressed: this.wasActionJustPressed("openMissions"),
+      cycleCameraPressed: this.wasActionJustPressed("cycleCamera"),
       wheelDeltaY: this.wheelDeltaY,
       pointerScreenX: this.pointerX,
       pointerScreenY: this.pointerY,
@@ -251,6 +255,7 @@ export class InputManager {
       "toggleDebug",
       "toggleMapZoom",
       "openMissions",
+      "cycleCamera",
     ] as const) {
       this.virtualJustPressed.delete(action);
       for (const code of this.bindings[action]) {

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 7 smoke test: Main menu, full HUD & minimap, gameplay, save & reload continue with zero errors", async ({
+test("3D broad-world smoke test: Main menu, full HUD & minimap, camera views, gameplay, save & reload continue with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -35,9 +35,13 @@ test("Milestone 7 smoke test: Main menu, full HUD & minimap, gameplay, save & re
     return { x: p.x, y: p.y };
   });
 
-  // Toggle F3 debug overlay
+  // Toggle F3 debug overlay & cycle 3D camera mode (V)
   await page.keyboard.press("F3");
   await expect(page.locator("#debug-overlay")).toBeVisible();
+  await page.keyboard.press("KeyV");
+  await page.waitForTimeout(80);
+  await page.keyboard.press("KeyV");
+  await page.keyboard.press("KeyV");
 
   // Open Missions panel (J), accept first mission, verify mission HUD displays objective
   await page.keyboard.press("KeyJ");

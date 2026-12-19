@@ -1,18 +1,20 @@
-import Phaser from "phaser";
+import * as THREE from "three";
 import balanceData from "../../data/balance.json";
-import cityMetaRaw from "../../data/city_meta.json";
-import { EventBus } from "../core/EventBus.ts";
-import { FixedLoop } from "../core/FixedLoop.ts";
-import { InputManager } from "../core/InputManager.ts";
-import { Profiler } from "../core/Profiler.ts";
+import { EventBus } from "./EventBus.ts";
+import { FixedLoop } from "./FixedLoop.ts";
+import { InputManager } from "./InputManager.ts";
+import { Profiler } from "./Profiler.ts";
 import { createInitialPlayerState } from "../entities/PlayerState.ts";
 import type { PlayerState } from "../entities/types.ts";
-import { EntityRenderer } from "../render/EntityRenderer.ts";
-import { LightingRenderer } from "../render/LightingRenderer.ts";
-import { WeatherRenderer } from "../render/WeatherRenderer.ts";
-import { WorldRenderer } from "../render/WorldRenderer.ts";
 import { MissionRunner } from "../missions/MissionRunner.ts";
-import { PhaserAudioAdapter } from "../render/PhaserAudioAdapter.ts";
+import { EntityRenderer3D } from "../render/EntityRenderer3D.ts";
+import { LightingWeatherRenderer3D } from "../render/LightingWeatherRenderer3D.ts";
+import {
+  createCityTextures3D,
+  type CityTextures3D,
+} from "../render/ProceduralTextures3D.ts";
+import { WebAudioAdapter } from "../render/WebAudioAdapter.ts";
+import { WorldRenderer3D } from "../render/WorldRenderer3D.ts";
 import { SaveManager } from "../save/SaveManager.ts";
 import type { GameSettings } from "../save/SaveSchema.ts";
 import { AudioSystem } from "../systems/AudioSystem.ts";
@@ -38,22 +40,15 @@ import { MenuController } from "../ui/MenuController.ts";
 import { Minimap } from "../ui/Minimap.ts";
 import { ShopContactPanel } from "../ui/ShopContactPanel.ts";
 import { TouchControls } from "../ui/TouchControls.ts";
+import { clamp, distance, TILE_SIZE, worldToTile } from "../utils/math.ts";
 import { ChunkStreamer } from "../world/ChunkStreamer.ts";
+import { generateBroadCity } from "../world/CityGenerator.ts";
 import type { BuildingInfo, CityMetadata } from "../world/CityMeta.ts";
 import { WeatherSystem, type WeatherType } from "../world/WeatherSystem.ts";
-import {
-  createWorldGridFromTiled,
-  type WorldGrid,
-} from "../world/WorldGrid.ts";
-import {
-  CHUNK_TILES,
-  clamp,
-  distance,
-  TILE_SIZE,
-  worldToTile,
-} from "../utils/math.ts";
+import type { WorldGrid } from "../world/WorldGrid.ts";
 
-const CITY_META = cityMetaRaw as CityMetadata;
+const PX_TO_3D = 1 / TILE_SIZE;
+export type CameraViewMode = "chase" | "low" | "tactical";
 
 declare global {
   interface Window {
@@ -76,21 +71,29 @@ declare global {
       getSaveManager: () => SaveManager;
       getMenu: () => MenuController | null;
       saveNow: () => boolean;
+      cycleCamera: () => CameraViewMode;
     };
   }
 }
 
-export class GameScene extends Phaser.Scene {
+export class GameScene3D {
   readonly eventsBus = new EventBus();
   readonly inputManager = new InputManager();
   readonly fixedLoop = new FixedLoop(60);
   readonly profiler = new Profiler();
 
-  private worldRenderer!: WorldRenderer;
-  private entityRenderer!: EntityRenderer;
-  private lightingRenderer!: LightingRenderer;
-  private weatherRenderer!: WeatherRenderer;
+  private readonly container: HTMLElement;
+  private renderer!: THREE.WebGLRenderer;
+  private scene!: THREE.Scene;
+  private camera!: THREE.PerspectiveCamera;
+  private textures!: CityTextures3D;
+
+  private worldRenderer!: WorldRenderer3D;
+  private entityRenderer!: EntityRenderer3D;
+  private lightingWeatherRenderer!: LightingWeatherRenderer3D;
+
   private worldGrid!: WorldGrid;
+  private cityMeta!: CityMetadata;
   private chunkStreamer!: ChunkStreamer;
   private trafficLights!: TrafficLightSystem;
   private dayNight!: DayNightSystem;
@@ -108,6 +111,7 @@ export class GameScene extends Phaser.Scene {
   private audioSystem!: AudioSystem;
   private settings!: GameSettings;
   private player!: PlayerState;
+
   private debugOverlay: DebugOverlay | null = null;
   private modalPanel: ShopContactPanel | null = null;
   private gameHud: GameHud | null = null;
@@ -117,66 +121,93 @@ export class GameScene extends Phaser.Scene {
   private contextPromptEl: HTMLDivElement | null = null;
   private waypointArrowEl: HTMLDivElement | null = null;
   private toastStackEl: HTMLDivElement | null = null;
+
   private paused = false;
   private elapsedRealSec = 0;
   private autosaveTimerSec = 0;
   private spawnPos = { x: 0, y: 0 };
+  private cameraMode: CameraViewMode = "chase";
+  private shakeTimerSec = 0;
+  private shakeIntensity = 0;
 
-  constructor() {
-    super({ key: "GameScene" });
+  private rafId = 0;
+  private lastFrameMs = 0;
+  private disposed = false;
+
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly ndc = new THREE.Vector2();
+  private readonly groundPlane = new THREE.Plane(
+    new THREE.Vector3(0, 1, 0),
+    -0.7,
+  );
+  private readonly hitPoint = new THREE.Vector3();
+  private readonly projVec = new THREE.Vector3();
+  private readonly camPosTarget = new THREE.Vector3();
+  private readonly camLookTarget = new THREE.Vector3();
+
+  private readonly onResizeBound = () => this.handleResize();
+
+  constructor(container: HTMLElement) {
+    this.container = container;
   }
 
-  preload(): void {
-    this.load.image("city_tileset", "./assets/tiles/city_tileset.png");
-    this.load.atlas(
-      "atlas",
-      "./assets/sprites/atlas.png",
-      "./assets/sprites/atlas.json",
+  start(): void {
+    const width = Math.max(
+      320,
+      this.container.clientWidth || window.innerWidth,
     );
-    this.load.tilemapTiledJSON("city_map", "./maps/city.json");
+    const height = Math.max(
+      240,
+      this.container.clientHeight || window.innerHeight,
+    );
 
-    const audioKeys = [
-      "footstep",
-      "pistol",
-      "smg",
-      "shotgun",
-      "melee",
-      "ui_click",
-      "pickup",
-      "mission_complete",
-      "mission_failed",
-      "siren",
-      "engine",
-    ];
-    for (const key of audioKeys) {
-      this.load.audio(key, `./assets/audio/${key}.wav`);
-    }
-  }
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setSize(width, height);
+    const isCoarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+    this.renderer.shadowMap.enabled = !isCoarse;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.container.appendChild(this.renderer.domElement);
 
-  create(): void {
-    this.worldRenderer = new WorldRenderer();
-    this.entityRenderer = new EntityRenderer(this);
-    this.lightingRenderer = new LightingRenderer(
-      this,
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(
+      width < height ? 62 : 50,
+      width / height,
+      0.5,
+      130,
+    );
+
+    // Generate expansive 512x512 (1,024-chunk) 4-district city
+    const generated = generateBroadCity(512);
+    this.worldGrid = generated.grid;
+    this.cityMeta = generated.meta;
+
+    this.textures = createCityTextures3D();
+    this.worldRenderer = new WorldRenderer3D(
+      this.scene,
+      this.worldGrid,
+      this.textures,
+      48,
+    );
+    this.entityRenderer = new EntityRenderer3D(this.scene);
+    this.lightingWeatherRenderer = new LightingWeatherRenderer3D(
+      this.scene,
+      this.textures,
       balanceData.world.maxNightLights,
+      !isCoarse,
     );
-    this.weatherRenderer = new WeatherRenderer(
-      this,
-      balanceData.world.maxRainParticles,
-    );
-
-    const rawMap = this.worldRenderer.parseTiledMap(this, "city_map");
-    this.worldGrid = createWorldGridFromTiled(rawMap);
 
     this.chunkStreamer = new ChunkStreamer(
       this.worldGrid.widthTiles,
       this.worldGrid.heightTiles,
-      CHUNK_TILES,
+      this.cityMeta.chunkTiles,
       1,
     );
-    this.worldRenderer.initChunked(this, this.worldGrid, "city_tileset", 30);
 
-    this.trafficLights = new TrafficLightSystem(CITY_META.intersections, {
+    this.trafficLights = new TrafficLightSystem(this.cityMeta.intersections, {
       greenSec: balanceData.world.trafficGreenSec,
       yellowSec: balanceData.world.trafficYellowSec,
       redSec: balanceData.world.trafficRedSec,
@@ -191,7 +222,7 @@ export class GameScene extends Phaser.Scene {
     this.pedestrianSystem = new PedestrianSystem();
     this.trafficSystem = new TrafficSystem();
     this.trafficSystem.spawnParkedVehicles(
-      CITY_META.parkedSpots,
+      this.cityMeta.parkedSpots,
       this.worldGrid,
     );
     this.combatSystem = new CombatSystem();
@@ -203,36 +234,25 @@ export class GameScene extends Phaser.Scene {
     this.garageStorage = new GarageStorage();
     this.saveManager = new SaveManager();
     this.settings = this.saveManager.loadSettings();
-    this.applySettings(this.settings);
-    this.audioSystem = new AudioSystem(new PhaserAudioAdapter(this));
-    this.audioSystem.setVolumes(
-      this.settings.masterVolume,
-      this.settings.musicVolume,
-      this.settings.sfxVolume,
-    );
-    const unsubAudio = this.audioSystem.attachBus(this.eventsBus);
 
-    const unlockAudio = () => {
-      this.audioSystem.unlock();
-    };
+    this.audioSystem = new AudioSystem(new WebAudioAdapter());
+    this.applySettings(this.settings);
+    this.audioSystem.attachBus(this.eventsBus);
+
+    const unlockAudio = () => this.audioSystem.unlock();
     window.addEventListener("pointerdown", unlockAudio, { once: true });
     window.addEventListener("keydown", unlockAudio, { once: true });
 
     this.eventsBus.on("weapon:fired", ({ isPlayer, weaponId }) => {
       if (isPlayer && this.settings.screenShake) {
-        const intensity = weaponId === "shotgun" ? 0.0055 : 0.0025;
-        this.cameras.main.shake(90, intensity);
+        this.shakeTimerSec = 0.12;
+        this.shakeIntensity = weaponId === "shotgun" ? 0.35 : 0.16;
       }
     });
-
-    this.eventsBus.on("mission:completed", () => {
-      this.saveGameState("mission");
-    });
-
-    this.eventsBus.on("save:requested", ({ reason }) => {
-      this.saveGameState(reason);
-    });
-
+    this.eventsBus.on("mission:completed", () => this.saveGameState("mission"));
+    this.eventsBus.on("save:requested", ({ reason }) =>
+      this.saveGameState(reason),
+    );
     this.eventsBus.on("crime:committed", (evt) => {
       if (!evt.perpetratorIsPlayer) return;
       const vis = this.dayNight.getState().visibilityMultiplier;
@@ -258,7 +278,6 @@ export class GameScene extends Phaser.Scene {
         );
       }
     });
-
     this.eventsBus.on("wanted:changed", ({ stars, previousStars, reason }) => {
       if (stars === 0 && previousStars > 0 && reason === "evaded") {
         this.economySystem.addReputation(this.player, 2, this.eventsBus);
@@ -268,53 +287,33 @@ export class GameScene extends Phaser.Scene {
         });
       }
     });
+    this.eventsBus.on("ui:toast", ({ text }) => this.pushToast(text));
 
-    this.eventsBus.on("ui:toast", ({ text }) => {
-      this.pushToast(text);
-    });
-
-    const spawnObj = this.worldGrid.spawns.find(
-      (s) => s.name === "player_spawn",
-    );
-    const spawnX = spawnObj
-      ? spawnObj.x
-      : CITY_META.spawnTile.tx * TILE_SIZE + 16;
-    const spawnY = spawnObj
-      ? spawnObj.y
-      : CITY_META.spawnTile.ty * TILE_SIZE + 16;
+    const spawnX = this.cityMeta.spawnTile.tx * TILE_SIZE + 16;
+    const spawnY = this.cityMeta.spawnTile.ty * TILE_SIZE + 16;
     this.spawnPos = { x: spawnX, y: spawnY };
     this.player = createInitialPlayerState(spawnX, spawnY);
 
-    // Seed initial street pickups near Downtown Plaza
     this.pickupSystem.spawn("cash", spawnX + 80, spawnY + 40, 50);
     this.pickupSystem.spawn("ammo", spawnX - 96, spawnY + 32, 24);
     this.pickupSystem.spawn("medkit", spawnX + 64, spawnY - 48, 1);
 
-    this.entityRenderer.initPools(
-      this.pedestrianSystem.maxActive,
-      this.trafficSystem.maxVehicles,
-      this.combatSystem.maxProjectiles,
-      96,
-      this.policeSystem.maxOfficers,
-    );
-    this.entityRenderer.initPlayer(this.player);
-    this.lightingRenderer.init();
-    this.weatherRenderer.init();
-
-    const cam = this.cameras.main;
-    cam.setBounds(0, 0, this.worldGrid.widthPx, this.worldGrid.heightPx);
-    cam.centerOn(this.player.x, this.player.y);
-
-    // Stream initial chunks immediately around spawn
+    // Position initial 3D camera & stream chunks
+    this.snapCameraToPlayer();
     const initDiff = this.chunkStreamer.update(
-      cam.scrollX,
-      cam.scrollY,
-      cam.width,
-      cam.height,
+      this.player.x - 960,
+      this.player.y - 1050,
+      1920,
+      1920,
     );
-    this.worldRenderer.syncChunks(initDiff.loaded, initDiff.unloaded);
+    this.worldRenderer.syncChunks(
+      initDiff.loaded,
+      initDiff.unloaded,
+      initDiff.active,
+    );
 
     this.inputManager.attach(window);
+    window.addEventListener("resize", this.onResizeBound);
 
     const uiRoot = document.getElementById("ui-root");
     if (uiRoot) {
@@ -326,6 +325,10 @@ export class GameScene extends Phaser.Scene {
         () => {
           this.paused = true;
           this.menuController?.show("pause");
+        },
+        () => {
+          const mode = this.cycleCameraMode();
+          this.pushToast(`Camera: ${mode.toUpperCase()}`);
         },
       );
       this.minimap = new Minimap(uiRoot);
@@ -400,29 +403,23 @@ export class GameScene extends Phaser.Scene {
       getSaveManager: () => this.saveManager,
       getMenu: () => this.menuController,
       saveNow: () => this.saveGameState("manual"),
+      cycleCamera: () => this.cycleCameraMode(),
     };
 
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      unsubAudio();
-      this.audioSystem.destroy();
-      this.inputManager.detach();
-      this.debugOverlay?.destroy();
-      this.modalPanel?.destroy();
-      this.gameHud?.destroy();
-      this.minimap?.destroy();
-      this.touchControls?.destroy();
-      this.menuController?.destroy();
-      this.contextPromptEl?.remove();
-      this.waypointArrowEl?.remove();
-      this.toastStackEl?.remove();
-      this.weatherRenderer.destroy();
-      this.lightingRenderer.destroy();
-      this.entityRenderer.destroy();
-      this.worldRenderer.destroy();
-    });
+    this.lastFrameMs = performance.now();
+    this.rafId = requestAnimationFrame((t) => this.loop(t));
   }
 
-  override update(_time: number, deltaMs: number): void {
+  private loop(nowMs: number): void {
+    if (this.disposed) return;
+    const deltaMs = Math.min(100, Math.max(1, nowMs - this.lastFrameMs));
+    this.lastFrameMs = nowMs;
+    this.updateFrame(deltaMs);
+    this.renderer.render(this.scene, this.camera);
+    this.rafId = requestAnimationFrame((t) => this.loop(t));
+  }
+
+  private updateFrame(deltaMs: number): void {
     this.elapsedRealSec += deltaMs / 1000;
     const snapInput = this.inputManager.sample();
 
@@ -432,6 +429,10 @@ export class GameScene extends Phaser.Scene {
     }
     if (snapInput.toggleMapZoomPressed) {
       this.minimap?.cycleZoom();
+    }
+    if (snapInput.cycleCameraPressed) {
+      const mode = this.cycleCameraMode();
+      this.pushToast(`Camera: ${mode.toUpperCase()}`);
     }
     const menuBlocking = Boolean(this.menuController?.isBlockingGameplay());
     if (snapInput.openMissionsPressed && !menuBlocking) {
@@ -455,35 +456,43 @@ export class GameScene extends Phaser.Scene {
     const modalOpen = Boolean(this.modalPanel?.getIsOpen());
     const simPaused = this.paused || modalOpen || menuBlocking;
 
-    const cam = this.cameras.main;
+    // Stream chunks across a broad ~90x90 tile window biased toward the forward 3D view
     const chunkDiff = this.chunkStreamer.update(
-      cam.scrollX,
-      cam.scrollY,
-      cam.width,
-      cam.height,
+      this.player.x - 960,
+      this.player.y - 1050,
+      1920,
+      1920,
     );
     if (chunkDiff.loaded.length > 0 || chunkDiff.unloaded.length > 0) {
-      this.worldRenderer.syncChunks(chunkDiff.loaded, chunkDiff.unloaded);
+      this.worldRenderer.syncChunks(
+        chunkDiff.loaded,
+        chunkDiff.unloaded,
+        chunkDiff.active,
+      );
     }
 
     const simStart = performance.now();
     let simSteps = 0;
     const nearbyFacility = this.findNearbyFacility();
-    if (!simPaused) {
-      const camCenterX = cam.scrollX + cam.width * 0.5;
-      const camCenterY = cam.scrollY + cam.height * 0.5;
 
+    if (!simPaused) {
       let aimWorldX: number | null = null;
       let aimWorldY: number | null = null;
       if (snapInput.pointerActive) {
-        const worldPt = cam.getWorldPoint(
-          snapInput.pointerScreenX *
-            (cam.width / Math.max(1, this.scale.displaySize.width)),
-          snapInput.pointerScreenY *
-            (cam.height / Math.max(1, this.scale.displaySize.height)),
-        );
-        aimWorldX = worldPt.x;
-        aimWorldY = worldPt.y;
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          this.ndc.set(
+            ((snapInput.pointerScreenX - rect.left) / rect.width) * 2 - 1,
+            -((snapInput.pointerScreenY - rect.top) / rect.height) * 2 + 1,
+          );
+          this.raycaster.setFromCamera(this.ndc, this.camera);
+          if (
+            this.raycaster.ray.intersectPlane(this.groundPlane, this.hitPoint)
+          ) {
+            aimWorldX = this.hitPoint.x * TILE_SIZE;
+            aimWorldY = this.hitPoint.z * TILE_SIZE;
+          }
+        }
       }
 
       const stepInput = { ...snapInput };
@@ -572,16 +581,17 @@ export class GameScene extends Phaser.Scene {
         this.dayNight.update(dt);
         this.weatherSystem.update(dt);
         const vis = this.dayNight.getState().visibilityMultiplier;
+
         this.pedestrianSystem.update(
           dt,
           this.worldGrid,
           this.trafficLights,
           this.player,
           chunkDiff.active,
-          camCenterX,
-          camCenterY,
-          cam.width,
-          cam.height,
+          this.player.x,
+          this.player.y,
+          1600,
+          1200,
         );
         this.trafficSystem.update(
           dt,
@@ -589,10 +599,10 @@ export class GameScene extends Phaser.Scene {
           this.trafficLights,
           this.pedestrianSystem.pool.active,
           chunkDiff.active,
-          camCenterX,
-          camCenterY,
-          cam.width,
-          cam.height,
+          this.player.x,
+          this.player.y,
+          1800,
+          1400,
           this.player.vehicleId,
         );
 
@@ -602,12 +612,12 @@ export class GameScene extends Phaser.Scene {
           this.player,
           this.trafficSystem,
           this.combatSystem,
-          CITY_META.intersections,
+          this.cityMeta.intersections,
           vis,
-          camCenterX,
-          camCenterY,
-          cam.width,
-          cam.height,
+          this.player.x,
+          this.player.y,
+          1600,
+          1200,
           this.eventsBus,
         );
         this.wantedSystem.update(
@@ -624,7 +634,7 @@ export class GameScene extends Phaser.Scene {
           );
           this.wantedSystem.arrestOrHospitalizePlayer(
             this.player,
-            CITY_META.buildings,
+            this.cityMeta.buildings,
             this.eventsBus,
             policeRes.shouldArrestPlayer,
           );
@@ -639,14 +649,12 @@ export class GameScene extends Phaser.Scene {
           !simPaused,
         );
 
-        // 5-minute periodic autosave
         this.autosaveTimerSec += dt;
         if (this.autosaveTimerSec >= 300) {
           this.autosaveTimerSec = 0;
           this.saveGameState("autosave");
         }
 
-        // Consume one-shot edge triggers after the first fixed simulation step
         stepInput.attackPressed = false;
         stepInput.interactPressed = false;
         stepInput.nextWeaponPressed = false;
@@ -661,81 +669,64 @@ export class GameScene extends Phaser.Scene {
     }
     const simTimeMs = performance.now() - simStart;
 
-    // Smooth camera follow
-    const lerpFactor = 1 - Math.exp(-10 * (deltaMs / 1000));
-    const targetScrollX = this.player.x - cam.width * 0.5;
-    const targetScrollY = this.player.y - cam.height * 0.5;
-    cam.scrollX += (targetScrollX - cam.scrollX) * lerpFactor;
-    cam.scrollY += (targetScrollY - cam.scrollY) * lerpFactor;
+    // Update 3D Camera smoothly
+    this.updateCamera3D(deltaMs / 1000);
 
+    // Sync 3D Scene
     const dayNightState = this.dayNight.getState();
-    this.worldRenderer.syncTrafficLights(
-      this.trafficLights,
-      cam.scrollX,
-      cam.scrollY,
-      cam.width,
-      cam.height,
-    );
+    const weatherState = this.weatherSystem.getState();
     const objective = this.missionRunner.getObjectiveView();
     const sideJob = this.economySystem.getActiveSideJob();
     const markerX = objective?.targetX ?? sideJob?.targetX ?? null;
     const markerY = objective?.targetY ?? sideJob?.targetY ?? null;
 
+    this.worldRenderer.setNightEmissive(dayNightState.nightFactor);
+    this.worldRenderer.syncTrafficLights(this.trafficLights);
+
     this.entityRenderer.syncPlayer(
       this.player,
       this.economySystem.getOutfitTint(),
     );
-    this.entityRenderer.syncPedestrians(this.pedestrianSystem.pool.active);
-    this.entityRenderer.syncPolice(
+    this.entityRenderer.syncHumans(
+      this.pedestrianSystem.pool.active,
       this.policeSystem.officers.active,
-      this.policeSystem.roadblocks,
-      this.policeSystem.spikeStrips,
+      this.missionRunner.getActiveTarget(),
     );
     this.entityRenderer.syncVehicles(
       this.trafficSystem.pool.active,
       deltaMs / 1000,
-    );
-    this.entityRenderer.syncProjectilesAndEffects(
-      this.combatSystem.projectiles.active,
-      this.combatSystem.effects,
-    );
-    this.entityRenderer.syncPickupsAndMission(
-      this.pickupSystem.pool.active,
-      markerX,
-      markerY,
-      this.missionRunner.getActiveTarget(),
       this.elapsedRealSec,
     );
-    this.lightingRenderer.update(
-      dayNightState,
-      CITY_META.lamps,
-      this.trafficSystem.pool.active,
-      cam.scrollX,
-      cam.scrollY,
-      cam.width,
-      cam.height,
-    );
-    this.weatherRenderer.update(
-      deltaMs / 1000,
-      this.weatherSystem.getState(),
-      cam.width,
-      cam.height,
+    this.entityRenderer.syncWorldPropsAndEffects(
+      this.combatSystem.projectiles.active,
+      this.combatSystem.effects,
+      this.pickupSystem.pool.active,
+      this.policeSystem.roadblocks,
+      this.policeSystem.spikeStrips,
+      markerX,
+      markerY,
+      this.elapsedRealSec,
     );
 
-    const drawCalls =
-      this.worldRenderer.getDrawCallEstimate() +
-      this.entityRenderer.getDrawCallEstimate() +
-      this.lightingRenderer.getDrawCallEstimate() +
-      (this.weatherRenderer.getActiveCount() > 0 ? 1 : 0);
+    this.lightingWeatherRenderer.update(
+      deltaMs / 1000,
+      this.player.x * PX_TO_3D,
+      this.player.y * PX_TO_3D,
+      dayNightState,
+      weatherState,
+      this.worldRenderer.getActiveLampPositions(),
+      this.trafficSystem.pool.active,
+    );
+
     this.profiler.recordFrame(deltaMs, simTimeMs);
     this.profiler.setCounts({
-      drawCalls,
-      activeChunks: this.worldRenderer.getActiveSlotCount(),
+      drawCalls: this.renderer.info.render.calls,
+      activeChunks: this.worldRenderer.getActiveChunkCount(),
       pedestrians: this.pedestrianSystem.pool.activeCount,
       vehicles: this.trafficSystem.pool.activeCount,
       police: this.policeSystem.officers.activeCount,
       projectiles: this.combatSystem.projectiles.activeCount,
-      lights: this.lightingRenderer.getActiveLightCount(),
+      lights: this.lightingWeatherRenderer.getActiveLightCount(),
     });
 
     this.debugOverlay?.update(
@@ -744,10 +735,12 @@ export class GameScene extends Phaser.Scene {
       this.worldGrid,
       dayNightState,
     );
+
     const showHud = !menuBlocking;
     this.gameHud?.setVisible(showHud);
     this.minimap?.setVisible(showHud);
     this.touchControls?.setSuppressed(!showHud || modalOpen);
+
     if (showHud) {
       const district = this.worldGrid.getDistrictAtTile(
         worldToTile(this.player.x),
@@ -773,22 +766,87 @@ export class GameScene extends Phaser.Scene {
         this.player,
         this.policeSystem.officers.active,
         this.trafficSystem.pool.active,
-        CITY_META.buildings,
+        this.cityMeta.buildings,
         markerX,
         markerY,
         this.elapsedRealSec,
       );
     }
-    this.updateMissionAndPrompts(nearbyFacility, markerX, markerY, cam);
+
+    this.updatePromptsAndWaypoint(
+      nearbyFacility,
+      markerX,
+      markerY,
+      menuBlocking,
+    );
     if (simSteps > 0) {
       this.inputManager.endFrame();
     }
   }
 
+  private cycleCameraMode(): CameraViewMode {
+    const order: CameraViewMode[] = ["chase", "low", "tactical"];
+    this.cameraMode =
+      order[(order.indexOf(this.cameraMode) + 1) % order.length]!;
+    return this.cameraMode;
+  }
+
+  private snapCameraToPlayer(): void {
+    const px = this.player.x * PX_TO_3D;
+    const pz = this.player.y * PX_TO_3D;
+    this.camera.position.set(px, 14.5, pz + 12.5);
+    this.camera.lookAt(px, 0.8, pz);
+  }
+
+  private updateCamera3D(dt: number): void {
+    const px = this.player.x * PX_TO_3D;
+    const pz = this.player.y * PX_TO_3D;
+    const speed3d = Math.hypot(this.player.vx, this.player.vy) * PX_TO_3D;
+    const speedBoost = clamp(speed3d / 14, 0, 1);
+
+    let camHeight = 14.0 + speedBoost * 4.5;
+    let camBack = 12.0 + speedBoost * 3.5;
+    let lookAhead = 1.6 + speedBoost * 1.4;
+
+    if (this.cameraMode === "low") {
+      camHeight = 7.2 + speedBoost * 2.5;
+      camBack = 9.5 + speedBoost * 2.2;
+      lookAhead = 2.6 + speedBoost * 1.5;
+    } else if (this.cameraMode === "tactical") {
+      camHeight = 25.0 + speedBoost * 4.0;
+      camBack = 6.5;
+      lookAhead = 0.5;
+    }
+
+    const fwdX = Math.cos(this.player.aimAngle);
+    const fwdZ = Math.sin(this.player.aimAngle);
+    this.camPosTarget.set(px, camHeight, pz + camBack);
+    this.camLookTarget.set(px + fwdX * lookAhead, 0.8, pz + fwdZ * lookAhead);
+
+    if (this.shakeTimerSec > 0) {
+      this.shakeTimerSec = Math.max(0, this.shakeTimerSec - dt);
+      this.camPosTarget.x += (Math.random() - 0.5) * this.shakeIntensity;
+      this.camPosTarget.y += (Math.random() - 0.5) * this.shakeIntensity;
+    }
+
+    const lerpT = 1 - Math.exp(-8.5 * dt);
+    this.camera.position.lerp(this.camPosTarget, lerpT);
+    this.camera.lookAt(this.camLookTarget);
+  }
+
+  private handleResize(): void {
+    const w = Math.max(320, this.container.clientWidth || window.innerWidth);
+    const h = Math.max(240, this.container.clientHeight || window.innerHeight);
+    this.renderer.setSize(w, h);
+    this.camera.aspect = w / h;
+    this.camera.fov = w < h ? 62 : 50;
+    this.camera.updateProjectionMatrix();
+  }
+
   private applySettings(s: GameSettings): void {
     document.documentElement.style.setProperty("--ui-scale", String(s.uiScale));
     this.inputManager.setBindings(s.keyBindings);
-    this.audioSystem?.setVolumes(s.masterVolume, s.musicVolume, s.sfxVolume);
+    this.audioSystem.setVolumes(s.masterVolume, s.musicVolume, s.sfxVolume);
   }
 
   private startNewGame(): void {
@@ -804,7 +862,7 @@ export class GameScene extends Phaser.Scene {
     this.pedestrianSystem.clearAll();
     this.trafficSystem.clearAll();
     this.trafficSystem.spawnParkedVehicles(
-      CITY_META.parkedSpots,
+      this.cityMeta.parkedSpots,
       this.worldGrid,
     );
     this.pickupSystem.clearAll();
@@ -826,7 +884,7 @@ export class GameScene extends Phaser.Scene {
       this.spawnPos.y - 48,
       1,
     );
-    this.cameras.main.centerOn(this.player.x, this.player.y);
+    this.snapCameraToPlayer();
   }
 
   private continueFromSave(): void {
@@ -859,7 +917,7 @@ export class GameScene extends Phaser.Scene {
       );
     }
     this.policeSystem.clearAll();
-    this.cameras.main.centerOn(this.player.x, this.player.y);
+    this.snapCameraToPlayer();
     this.pushToast("Loaded saved game.");
   }
 
@@ -913,7 +971,7 @@ export class GameScene extends Phaser.Scene {
     const maxDist = 2.6 * TILE_SIZE;
     let best: BuildingInfo | null = null;
     let bestDist = Infinity;
-    for (const b of CITY_META.buildings) {
+    for (const b of this.cityMeta.buildings) {
       if (
         b.role !== "shop_weapons" &&
         b.role !== "shop_clothing" &&
@@ -984,13 +1042,12 @@ export class GameScene extends Phaser.Scene {
     return true;
   }
 
-  private updateMissionAndPrompts(
+  private updatePromptsAndWaypoint(
     facility: BuildingInfo | null,
     markerX: number | null,
     markerY: number | null,
-    cam: Phaser.Cameras.Scene2D.Camera,
+    hidePrompts: boolean,
   ): void {
-    const hidePrompts = Boolean(this.menuController?.isBlockingGameplay());
     if (this.contextPromptEl) {
       if (facility && !hidePrompts) {
         const label =
@@ -1010,27 +1067,37 @@ export class GameScene extends Phaser.Scene {
 
     if (this.waypointArrowEl) {
       if (!hidePrompts && markerX !== null && markerY !== null) {
-        const sx = markerX - cam.scrollX;
-        const sy = markerY - cam.scrollY;
+        const vw = this.renderer.domElement.clientWidth || window.innerWidth;
+        const vh = this.renderer.domElement.clientHeight || window.innerHeight;
+        this.projVec.set(markerX * PX_TO_3D, 1.0, markerY * PX_TO_3D);
+        this.projVec.project(this.camera);
+
+        const behind = this.projVec.z > 1;
+        let sx = (this.projVec.x * 0.5 + 0.5) * vw;
+        let sy = (-this.projVec.y * 0.5 + 0.5) * vh;
+        if (behind) {
+          sx = vw - sx;
+          sy = vh - sy;
+        }
         const offScreen =
-          sx < 24 || sx > cam.width - 24 || sy < 24 || sy > cam.height - 24;
+          behind || sx < 24 || sx > vw - 24 || sy < 24 || sy > vh - 24;
         if (offScreen) {
-          const cx = cam.width * 0.5;
-          const cy = cam.height * 0.5;
+          const cx = vw * 0.5;
+          const cy = vh * 0.5;
           const ang = Math.atan2(sy - cy, sx - cx);
           const margin = 36;
           const ex = clamp(
             cx + Math.cos(ang) * (cx - margin),
             margin,
-            cam.width - margin,
+            vw - margin,
           );
           const ey = clamp(
             cy + Math.sin(ang) * (cy - margin),
             margin,
-            cam.height - margin,
+            vh - margin,
           );
-          this.waypointArrowEl.style.left = `${(ex / cam.width) * 100}%`;
-          this.waypointArrowEl.style.top = `${(ey / cam.height) * 100}%`;
+          this.waypointArrowEl.style.left = `${(ex / vw) * 100}%`;
+          this.waypointArrowEl.style.top = `${(ey / vh) * 100}%`;
           this.waypointArrowEl.style.transform = `translate(-50%, -50%) rotate(${(ang * 180) / Math.PI}deg)`;
           this.waypointArrowEl.textContent = "➤";
           this.waypointArrowEl.classList.remove("hidden");
@@ -1053,5 +1120,28 @@ export class GameScene extends Phaser.Scene {
       this.toastStackEl.firstElementChild?.remove();
     }
     setTimeout(() => item.remove(), 3200);
+  }
+
+  destroy(): void {
+    this.disposed = true;
+    cancelAnimationFrame(this.rafId);
+    window.removeEventListener("resize", this.onResizeBound);
+    this.audioSystem.destroy();
+    this.inputManager.detach();
+    this.debugOverlay?.destroy();
+    this.modalPanel?.destroy();
+    this.gameHud?.destroy();
+    this.minimap?.destroy();
+    this.touchControls?.destroy();
+    this.menuController?.destroy();
+    this.contextPromptEl?.remove();
+    this.waypointArrowEl?.remove();
+    this.toastStackEl?.remove();
+    this.lightingWeatherRenderer.destroy();
+    this.entityRenderer.destroy();
+    this.worldRenderer.destroy();
+    this.textures.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
   }
 }

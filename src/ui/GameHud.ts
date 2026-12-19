@@ -32,6 +32,7 @@ export class GameHud {
     parent: HTMLElement,
     onMissionsClick: () => void,
     onPauseClick: () => void,
+    onCameraClick?: () => void,
   ) {
     this.root = document.createElement("div");
     this.root.id = "game-hud";
@@ -92,6 +93,14 @@ export class GameHud {
     btnPause.className = "btn-close btn-sm";
     btnPause.textContent = "Pause (Esc)";
     btnPause.addEventListener("click", onPauseClick);
+    if (onCameraClick) {
+      const btnCam = document.createElement("button");
+      btnCam.id = "btn-cycle-cam";
+      btnCam.className = "btn-close btn-sm";
+      btnCam.textContent = "Cam (V)";
+      btnCam.addEventListener("click", onCameraClick);
+      btnRow.appendChild(btnCam);
+    }
     btnRow.appendChild(btnMissions);
     btnRow.appendChild(btnPause);
     this.topRight.appendChild(this.cashEl);
