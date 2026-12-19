@@ -971,8 +971,394 @@ function synthAudio() {
   );
 }
 
+function generateCityMap() {
+  const width = 208; // 13 * 16 chunks
+  const height = 208;
+  const ground = new Array(width * height).fill(2); // default sidewalk
+  const walls = new Array(width * height).fill(0);
+  const buildings = [];
+  const lamps = [];
+  const intersections = [];
+  const parkedSpots = [];
+
+  const idx = (x, y) => y * width + x;
+  const setG = (x, y, gid) => {
+    if (x >= 0 && y >= 0 && x < width && y < height) ground[idx(x, y)] = gid;
+  };
+  const setW = (x, y, gid) => {
+    if (x >= 0 && y >= 0 && x < width && y < height) walls[idx(x, y)] = gid;
+  };
+
+  const getDistrict = (tx, ty) => {
+    if (tx < 104 && ty < 104) return 'downtown';
+    if (tx >= 104 && ty < 104) return 'residential';
+    if (tx < 104 && ty >= 104) return 'industrial';
+    return 'harbor';
+  };
+
+  // Base terrain per district
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dist = getDistrict(x, y);
+      if (dist === 'residential') {
+        setG(x, y, 1); // grass base for residential neighborhoods
+      } else if (dist === 'industrial') {
+        setG(x, y, 12); // concrete cargo pad base
+      } else if (dist === 'harbor') {
+        setG(x, y, 12);
+      } else {
+        setG(x, y, 2); // downtown sidewalk base
+      }
+    }
+  }
+
+  // Harbor bay water in South-East (boat-free shoreline, piers & bridges)
+  for (let y = 136; y < height - 1; y++) {
+    for (let x = 136; x < width - 1; x++) {
+      setG(x, y, 9);
+      setW(x, y, 9);
+    }
+  }
+  // Harbor shoreline concrete apron
+  for (let x = 135; x < width - 1; x++) {
+    setG(x, 135, 2);
+    setW(x, 135, 0);
+  }
+  for (let y = 135; y < height - 1; y++) {
+    setG(135, y, 2);
+    setW(135, y, 0);
+  }
+  // Wooden piers jutting into Harbor bay
+  for (const px of [150, 174, 194]) {
+    for (let y = 136; y <= 160; y++) {
+      for (let dx = 0; dx < 3; dx++) {
+        setG(px + dx, y, 10);
+        setW(px + dx, y, 0);
+      }
+    }
+  }
+
+  // 2-lane arterial grid every 16 tiles at local 7, 8 (aligned with 16x16 chunks)
+  const isRoadRow = (y) => y >= 6 && y <= 200 && y % 16 >= 7 && y % 16 <= 8;
+  const isRoadCol = (x) => x >= 6 && x <= 200 && x % 16 >= 7 && x % 16 <= 8;
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const roadH = isRoadRow(y);
+      const roadV = isRoadCol(x);
+      const inBay = x >= 136 && y >= 136;
+
+      // In harbor bay, only keep main bridges at chunk col/row 9 (151..152) and 11 (183..184)
+      if (inBay) {
+        const bridgeCol = x === 151 || x === 152 || x === 183 || x === 184;
+        const bridgeRow = y === 151 || y === 152 || y === 183 || y === 184;
+        if (bridgeCol && y < 192) {
+          setG(x, y, 11);
+          setW(x, y, 0);
+        }
+        if (bridgeRow && x < 192) {
+          setG(x, y, 11);
+          setW(x, y, 0);
+        }
+        continue;
+      }
+
+      if (roadH && roadV) {
+        setG(x, y, 6); // intersection
+      } else if (roadH) {
+        setG(x, y, 4); // horizontal road
+      } else if (roadV) {
+        setG(x, y, 5); // vertical road
+      }
+    }
+  }
+
+  // Sidewalks, crosswalks, traffic lights, and street lamps around every road
+  for (let cy = 0; cy < 13; cy++) {
+    for (let cx = 0; cx < 13; cx++) {
+      const ix = cx * 16 + 7;
+      const iy = cy * 16 + 7;
+      const inBay = ix >= 136 && iy >= 136;
+
+      // Sidewalk strips lining each road
+      for (let d = 0; d < 16; d++) {
+        const gx = cx * 16 + d;
+        const gy = cy * 16 + d;
+        if (!(gx >= 136 && iy >= 136)) {
+          if (ground[idx(gx, iy - 1)] !== 5 && ground[idx(gx, iy - 1)] !== 6) setG(gx, iy - 1, 2);
+          if (ground[idx(gx, iy + 2)] !== 5 && ground[idx(gx, iy + 2)] !== 6) setG(gx, iy + 2, 2);
+        }
+        if (!(ix >= 136 && gy >= 136)) {
+          if (ground[idx(ix - 1, gy)] !== 4 && ground[idx(ix - 1, gy)] !== 6) setG(ix - 1, gy, 2);
+          if (ground[idx(ix + 2, gy)] !== 4 && ground[idx(ix + 2, gy)] !== 6) setG(ix + 2, gy, 2);
+        }
+      }
+
+      if (!inBay) {
+        // Crosswalks
+        setG(ix - 1, iy, 7);
+        setG(ix - 1, iy + 1, 7);
+        setG(ix + 2, iy, 7);
+        setG(ix + 2, iy + 1, 7);
+        setG(ix, iy - 1, 8);
+        setG(ix + 1, iy - 1, 8);
+        setG(ix, iy + 2, 8);
+        setG(ix + 1, iy + 2, 8);
+
+        // Traffic light tile on corner & intersection registry
+        setG(ix - 1, iy - 1, 26);
+        intersections.push({
+          id: `int_${cx}_${cy}`,
+          tx: ix,
+          ty: iy,
+        });
+
+        // Street lamps on opposite corners
+        setG(ix + 2, iy + 2, 25);
+        lamps.push({ tx: ix + 2, ty: iy + 2 });
+        lamps.push({ tx: ix - 1, ty: iy + 2 });
+      }
+    }
+  }
+
+  // Fill chunk quadrants with district-appropriate buildings, parks, cargo yards
+  let bId = 1;
+  const placeBuilding = (tx, ty, w, h, wallGid, doorGid, role, label, interiorFlag = false) => {
+    const dist = getDistrict(tx, ty);
+    for (let y = ty; y < ty + h; y++) {
+      for (let x = tx; x < tx + w; x++) {
+        setG(x, y, 2);
+        setW(x, y, wallGid);
+      }
+    }
+    const doorX = tx + Math.floor(w / 2);
+    const doorY = ty + h - 1;
+    setW(doorX, doorY, 0);
+    setG(doorX, doorY, doorGid);
+    buildings.push({
+      id: `b_${bId++}`,
+      district: dist,
+      footprint: { tx, ty, w, h },
+      doorTile: { tx: doorX, ty: doorY },
+      interiorFlag,
+      role,
+      label,
+    });
+  };
+
+  // Special landmark buildings across districts
+  const specialSlots = new Map([
+    ['3,3,0', { role: 'shop_weapons', door: 20, label: 'Ammu-Nation Downtown', interior: true }],
+    ['4,2,1', { role: 'police_precinct', door: 24, label: 'Central Police Precinct', interior: true }],
+    ['5,4,0', { role: 'hospital', door: 23, label: 'Mercy General Hospital', interior: true }],
+    ['2,4,2', { role: 'garage', door: 21, label: 'Downtown Lockup Garage', interior: false }],
+    ['8,3,0', { role: 'shop_clothing', door: 20, label: 'SubUrban Threads', interior: true }],
+    ['9,4,1', { role: 'garage', door: 21, label: 'Residential Garage', interior: false }],
+    ['3,8,0', { role: 'chop_shop', door: 22, label: 'Docks Chop Shop', interior: false }],
+    ['4,9,1', { role: 'shop_repair', door: 21, label: 'Pay & Spray Industrial', interior: false }],
+    ['8,7,0', { role: 'shop_repair', door: 21, label: 'Harbor Auto Repair', interior: false }],
+  ]);
+
+  for (let cy = 0; cy < 13; cy++) {
+    for (let cx = 0; cx < 13; cx++) {
+      // Skip outer border chunk margins and harbor water
+      if (cx === 0 || cy === 0 || cx === 12 || cy === 12) continue;
+      const baseX = cx * 16;
+      const baseY = cy * 16;
+      const dist = getDistrict(baseX + 8, baseY + 8);
+      if (dist === 'harbor' && baseX >= 136 && baseY >= 136) continue;
+
+      // 4 quadrant pads per chunk: [1..5, 1..5], [10..14, 1..5], [1..5, 10..14], [10..14, 10..14]
+      const quads = [
+        { ox: baseX + 1, oy: baseY + 1 },
+        { ox: baseX + 10, oy: baseY + 1 },
+        { ox: baseX + 1, oy: baseY + 10 },
+        { ox: baseX + 10, oy: baseY + 10 },
+      ];
+
+      quads.forEach((q, qIdx) => {
+        if (q.ox + 5 >= 135 && q.oy + 5 >= 135 && dist === 'harbor') return;
+        const specKey = `${cx},${cy},${qIdx}`;
+        const spec = specialSlots.get(specKey);
+
+        // Leave central Downtown spawn plaza open around chunk (3,3) quadrant 1
+        if (cx === 3 && cy === 3 && qIdx === 1) {
+          for (let y = q.oy; y < q.oy + 5; y++) {
+            for (let x = q.ox; x < q.ox + 5; x++) {
+              setG(x, y, 13);
+            }
+          }
+          parkedSpots.push({ tx: q.ox + 1, ty: q.oy + 5, angle: 0 });
+          return;
+        }
+
+        if (spec) {
+          const wallGid =
+            dist === 'downtown' ? 14 : dist === 'residential' ? 15 : dist === 'industrial' ? 16 : 17;
+          placeBuilding(q.ox, q.oy, 5, 4, wallGid, spec.door, spec.role, spec.label, spec.interior);
+          return;
+        }
+
+        const hash = Math.floor(hash2d(cx * 7 + qIdx, cy * 13 + qIdx) * 100);
+        if (dist === 'downtown') {
+          if (hash < 80) {
+            placeBuilding(q.ox, q.oy, 5, 4, 14, 20, 'generic', 'Downtown Tower');
+          } else {
+            for (let y = q.oy; y < q.oy + 5; y++) {
+              for (let x = q.ox; x < q.ox + 5; x++) setG(x, y, 13);
+            }
+            setW(q.ox + 2, q.oy + 2, 19);
+            parkedSpots.push({ tx: q.ox + 2, ty: q.oy + 4, angle: 0 });
+          }
+        } else if (dist === 'residential') {
+          if (hash < 55) {
+            placeBuilding(q.ox + 1, q.oy + 1, 3, 3, 15, 20, 'generic', 'House');
+          } else {
+            // Park block
+            for (let y = q.oy; y < q.oy + 5; y++) {
+              for (let x = q.ox; x < q.ox + 5; x++) setG(x, y, 1);
+            }
+            setW(q.ox + 1, q.oy + 1, 19);
+            setW(q.ox + 3, q.oy + 3, 19);
+            setW(q.ox + 2, q.oy + 1, 30);
+          }
+        } else if (dist === 'industrial') {
+          if (hash < 55) {
+            placeBuilding(q.ox, q.oy, 5, 4, 16, 21, 'generic', 'Warehouse');
+          } else {
+            // Cargo yard with crates & partial fence
+            setW(q.ox + 1, q.oy + 1, 27);
+            setW(q.ox + 3, q.oy + 1, 27);
+            setW(q.ox + 2, q.oy + 3, 27);
+            setW(q.ox, q.oy, 18);
+            setW(q.ox + 4, q.oy, 18);
+          }
+        } else {
+          // Harbor land zone
+          if (hash < 45) {
+            placeBuilding(q.ox, q.oy, 5, 4, 17, 21, 'generic', 'Harbor Depot');
+          } else if (hash < 75) {
+            setW(q.ox + 2, q.oy + 2, 28); // crane base
+            setW(q.ox + 1, q.oy + 3, 27); // crate
+          }
+        }
+
+        if (hash % 4 === 0) {
+          parkedSpots.push({ tx: q.ox + 2, ty: q.oy + 5, angle: 0 });
+        }
+      });
+    }
+  }
+
+  // City perimeter fence
+  for (let i = 0; i < width; i++) {
+    setW(i, 0, 18);
+    setW(i, height - 1, 18);
+    setW(0, i, 18);
+    setW(width - 1, i, 18);
+  }
+
+  const spawnTx = 3 * 16 + 11; // 59 (Downtown open plaza)
+  const spawnTy = 3 * 16 + 3; // 51
+
+  const cityMapJson = {
+    compressionlevel: -1,
+    height,
+    infinite: false,
+    layers: [
+      {
+        data: ground,
+        height,
+        id: 1,
+        name: 'ground',
+        opacity: 1,
+        type: 'tilelayer',
+        visible: true,
+        width,
+        x: 0,
+        y: 0,
+      },
+      {
+        data: walls,
+        height,
+        id: 2,
+        name: 'walls',
+        opacity: 1,
+        type: 'tilelayer',
+        visible: true,
+        width,
+        x: 0,
+        y: 0,
+      },
+      {
+        draworder: 'topdown',
+        id: 3,
+        name: 'spawns',
+        objects: [
+          {
+            id: 1,
+            name: 'player_spawn',
+            type: 'spawn',
+            x: spawnTx * 32 + 16,
+            y: spawnTy * 32 + 16,
+            width: 32,
+            height: 32,
+          },
+        ],
+        opacity: 1,
+        type: 'objectgroup',
+        visible: true,
+        x: 0,
+        y: 0,
+      },
+    ],
+    nextlayerid: 4,
+    nextobjectid: 2,
+    orientation: 'orthogonal',
+    renderorder: 'right-down',
+    tiledversion: '1.11.0',
+    tileheight: 32,
+    tilesets: [
+      {
+        columns: 16,
+        firstgid: 1,
+        image: '../assets/tiles/city_tileset.png',
+        imageheight: 128,
+        imagewidth: 512,
+        margin: 0,
+        name: 'city_tileset',
+        spacing: 0,
+        tilecount: 64,
+        tileheight: 32,
+        tilewidth: 32,
+      },
+    ],
+    tilewidth: 32,
+    type: 'map',
+    version: '1.10',
+    width,
+  };
+
+  fs.writeFileSync(path.join(ROOT, 'maps/city.json'), JSON.stringify(cityMapJson));
+  ensureDir(path.join(ROOT, 'data'));
+  fs.writeFileSync(
+    path.join(ROOT, 'data/city_meta.json'),
+    JSON.stringify({
+      widthTiles: width,
+      heightTiles: height,
+      chunkTiles: 16,
+      spawnTile: { tx: spawnTx, ty: spawnTy },
+      buildings,
+      intersections,
+      lamps,
+      parkedSpots: parkedSpots.slice(0, 40),
+    }, null, 2),
+  );
+}
+
 generateTileset();
 generateAtlas();
 generateTestMap();
+generateCityMap();
 synthAudio();
-console.log('Generated tileset, sprite atlas, test_map.json, and WAV audio files.');
+console.log('Generated tileset, sprite atlas, test_map.json, city.json, city_meta.json, and WAV audio files.');

@@ -1,0 +1,6711 @@
+{
+  "widthTiles": 208,
+  "heightTiles": 208,
+  "chunkTiles": 16,
+  "spawnTile": {
+    "tx": 59,
+    "ty": 51
+  },
+  "buildings": [
+    {
+      "id": "b_1",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_2",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_3",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_4",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_5",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_6",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_7",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_8",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_9",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_10",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 17,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_11",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_12",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_13",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_14",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 26,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_15",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_16",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_17",
+      "district": "residential",
+      "footprint": {
+        "tx": 107,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_18",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_19",
+      "district": "residential",
+      "footprint": {
+        "tx": 114,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_20",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_21",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_22",
+      "district": "residential",
+      "footprint": {
+        "tx": 130,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_23",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_24",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_25",
+      "district": "residential",
+      "footprint": {
+        "tx": 162,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_26",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_27",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_28",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 18,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 20
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_29",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_30",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 27,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 29
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_31",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_32",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_33",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_34",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_35",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_36",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_37",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_38",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_39",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_40",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_41",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_42",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_43",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_44",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 36
+      },
+      "interiorFlag": true,
+      "role": "police_precinct",
+      "label": "Central Police Precinct"
+    },
+    {
+      "id": "b_45",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_46",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_47",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_48",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 33,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_49",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_50",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 42,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_51",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_52",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_53",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_54",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_55",
+      "district": "residential",
+      "footprint": {
+        "tx": 155,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_56",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_57",
+      "district": "residential",
+      "footprint": {
+        "tx": 162,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_58",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_59",
+      "district": "residential",
+      "footprint": {
+        "tx": 162,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_60",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_61",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_62",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 34,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 36
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_63",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_64",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 43,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 45
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_65",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_66",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_67",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_68",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_69",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_70",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 52
+      },
+      "interiorFlag": true,
+      "role": "shop_weapons",
+      "label": "Ammu-Nation Downtown"
+    },
+    {
+      "id": "b_71",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_72",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_73",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_74",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_75",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_76",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_77",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_78",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 58,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_79",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_80",
+      "district": "residential",
+      "footprint": {
+        "tx": 114,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_81",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_82",
+      "district": "residential",
+      "footprint": {
+        "tx": 129,
+        "ty": 49,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 52
+      },
+      "interiorFlag": true,
+      "role": "shop_clothing",
+      "label": "SubUrban Threads"
+    },
+    {
+      "id": "b_83",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_84",
+      "district": "residential",
+      "footprint": {
+        "tx": 130,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_85",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_86",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_87",
+      "district": "residential",
+      "footprint": {
+        "tx": 155,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_88",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_89",
+      "district": "residential",
+      "footprint": {
+        "tx": 155,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_90",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_91",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_92",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_93",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 50,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 52
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_94",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_95",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 59,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 61
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_96",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_97",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_98",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_99",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_100",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "garage",
+      "label": "Downtown Lockup Garage"
+    },
+    {
+      "id": "b_101",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_102",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_103",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_104",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_105",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_106",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_107",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_108",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_109",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 68
+      },
+      "interiorFlag": true,
+      "role": "hospital",
+      "label": "Mercy General Hospital"
+    },
+    {
+      "id": "b_110",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_111",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 74,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_112",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_113",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_114",
+      "district": "residential",
+      "footprint": {
+        "tx": 107,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_115",
+      "district": "residential",
+      "footprint": {
+        "tx": 114,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_116",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_117",
+      "district": "residential",
+      "footprint": {
+        "tx": 130,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_118",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_119",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_120",
+      "district": "residential",
+      "footprint": {
+        "tx": 154,
+        "ty": 65,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "garage",
+      "label": "Residential Garage"
+    },
+    {
+      "id": "b_121",
+      "district": "residential",
+      "footprint": {
+        "tx": 146,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_122",
+      "district": "residential",
+      "footprint": {
+        "tx": 162,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_123",
+      "district": "residential",
+      "footprint": {
+        "tx": 171,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_124",
+      "district": "residential",
+      "footprint": {
+        "tx": 178,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_125",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 66,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 68
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_126",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 75,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 77
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_127",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_128",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_129",
+      "district": "downtown",
+      "footprint": {
+        "tx": 26,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_130",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_131",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_132",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_133",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_134",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_135",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_136",
+      "district": "downtown",
+      "footprint": {
+        "tx": 58,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_137",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_138",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_139",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_140",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_141",
+      "district": "downtown",
+      "footprint": {
+        "tx": 90,
+        "ty": 81,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_142",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 90,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Downtown Tower"
+    },
+    {
+      "id": "b_143",
+      "district": "downtown",
+      "footprint": {
+        "tx": 98,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_144",
+      "district": "residential",
+      "footprint": {
+        "tx": 114,
+        "ty": 82,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_145",
+      "district": "residential",
+      "footprint": {
+        "tx": 114,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_146",
+      "district": "residential",
+      "footprint": {
+        "tx": 123,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_147",
+      "district": "residential",
+      "footprint": {
+        "tx": 139,
+        "ty": 82,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_148",
+      "district": "residential",
+      "footprint": {
+        "tx": 155,
+        "ty": 82,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 84
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_149",
+      "district": "residential",
+      "footprint": {
+        "tx": 155,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_150",
+      "district": "residential",
+      "footprint": {
+        "tx": 162,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_151",
+      "district": "residential",
+      "footprint": {
+        "tx": 187,
+        "ty": 91,
+        "w": 3,
+        "h": 3
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 93
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "House"
+    },
+    {
+      "id": "b_152",
+      "district": "downtown",
+      "footprint": {
+        "tx": 17,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_153",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_154",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_155",
+      "district": "downtown",
+      "footprint": {
+        "tx": 33,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_156",
+      "district": "downtown",
+      "footprint": {
+        "tx": 42,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_157",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_158",
+      "district": "industrial",
+      "footprint": {
+        "tx": 42,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_159",
+      "district": "downtown",
+      "footprint": {
+        "tx": 49,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_160",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_161",
+      "district": "industrial",
+      "footprint": {
+        "tx": 58,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_162",
+      "district": "downtown",
+      "footprint": {
+        "tx": 65,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_163",
+      "district": "downtown",
+      "footprint": {
+        "tx": 74,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_164",
+      "district": "downtown",
+      "footprint": {
+        "tx": 81,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_165",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_166",
+      "district": "industrial",
+      "footprint": {
+        "tx": 97,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_167",
+      "district": "residential",
+      "footprint": {
+        "tx": 113,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_168",
+      "district": "residential",
+      "footprint": {
+        "tx": 122,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_169",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_170",
+      "district": "residential",
+      "footprint": {
+        "tx": 138,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_171",
+      "district": "harbor",
+      "footprint": {
+        "tx": 129,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_172",
+      "district": "residential",
+      "footprint": {
+        "tx": 145,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_173",
+      "district": "residential",
+      "footprint": {
+        "tx": 154,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_174",
+      "district": "residential",
+      "footprint": {
+        "tx": 170,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_175",
+      "district": "harbor",
+      "footprint": {
+        "tx": 170,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_176",
+      "district": "residential",
+      "footprint": {
+        "tx": 186,
+        "ty": 97,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 100
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_177",
+      "district": "harbor",
+      "footprint": {
+        "tx": 177,
+        "ty": 106,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 109
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_178",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_179",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_180",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_181",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_182",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_183",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_184",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_185",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_186",
+      "district": "industrial",
+      "footprint": {
+        "tx": 97,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_187",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_188",
+      "district": "harbor",
+      "footprint": {
+        "tx": 129,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "shop_repair",
+      "label": "Harbor Auto Repair"
+    },
+    {
+      "id": "b_189",
+      "district": "harbor",
+      "footprint": {
+        "tx": 138,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 140,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_190",
+      "district": "harbor",
+      "footprint": {
+        "tx": 161,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_191",
+      "district": "harbor",
+      "footprint": {
+        "tx": 170,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_192",
+      "district": "harbor",
+      "footprint": {
+        "tx": 170,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 172,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_193",
+      "district": "harbor",
+      "footprint": {
+        "tx": 186,
+        "ty": 113,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 116
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_194",
+      "district": "harbor",
+      "footprint": {
+        "tx": 177,
+        "ty": 122,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 125
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_195",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_196",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_197",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_198",
+      "district": "industrial",
+      "footprint": {
+        "tx": 42,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_199",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_200",
+      "district": "industrial",
+      "footprint": {
+        "tx": 42,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_201",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "chop_shop",
+      "label": "Docks Chop Shop"
+    },
+    {
+      "id": "b_202",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_203",
+      "district": "industrial",
+      "footprint": {
+        "tx": 58,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_204",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_205",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_206",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_207",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_208",
+      "district": "industrial",
+      "footprint": {
+        "tx": 97,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_209",
+      "district": "harbor",
+      "footprint": {
+        "tx": 106,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_210",
+      "district": "harbor",
+      "footprint": {
+        "tx": 106,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_211",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 138,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 141
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_212",
+      "district": "harbor",
+      "footprint": {
+        "tx": 145,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 147,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_213",
+      "district": "harbor",
+      "footprint": {
+        "tx": 154,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 156,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_214",
+      "district": "harbor",
+      "footprint": {
+        "tx": 161,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 163,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_215",
+      "district": "harbor",
+      "footprint": {
+        "tx": 177,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 179,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_216",
+      "district": "harbor",
+      "footprint": {
+        "tx": 186,
+        "ty": 129,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 188,
+        "ty": 132
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_217",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_218",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_219",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_220",
+      "district": "industrial",
+      "footprint": {
+        "tx": 58,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_221",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_222",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "shop_repair",
+      "label": "Pay & Spray Industrial"
+    },
+    {
+      "id": "b_223",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_224",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_225",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_226",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_227",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_228",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 145,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 148
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_229",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_230",
+      "district": "harbor",
+      "footprint": {
+        "tx": 122,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_231",
+      "district": "harbor",
+      "footprint": {
+        "tx": 129,
+        "ty": 154,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 157
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_232",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_233",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_234",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_235",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_236",
+      "district": "industrial",
+      "footprint": {
+        "tx": 42,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_237",
+      "district": "industrial",
+      "footprint": {
+        "tx": 58,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 60,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_238",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_239",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_240",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_241",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_242",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_243",
+      "district": "industrial",
+      "footprint": {
+        "tx": 97,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 99,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_244",
+      "district": "harbor",
+      "footprint": {
+        "tx": 106,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_245",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_246",
+      "district": "harbor",
+      "footprint": {
+        "tx": 122,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_247",
+      "district": "harbor",
+      "footprint": {
+        "tx": 113,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 115,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_248",
+      "district": "harbor",
+      "footprint": {
+        "tx": 122,
+        "ty": 170,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 173
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_249",
+      "district": "harbor",
+      "footprint": {
+        "tx": 129,
+        "ty": 161,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 164
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_250",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_251",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_252",
+      "district": "industrial",
+      "footprint": {
+        "tx": 17,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 19,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_253",
+      "district": "industrial",
+      "footprint": {
+        "tx": 26,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 28,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_254",
+      "district": "industrial",
+      "footprint": {
+        "tx": 33,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 35,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_255",
+      "district": "industrial",
+      "footprint": {
+        "tx": 42,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 44,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_256",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_257",
+      "district": "industrial",
+      "footprint": {
+        "tx": 49,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 51,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_258",
+      "district": "industrial",
+      "footprint": {
+        "tx": 65,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 67,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_259",
+      "district": "industrial",
+      "footprint": {
+        "tx": 74,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 76,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_260",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_261",
+      "district": "industrial",
+      "footprint": {
+        "tx": 81,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 83,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_262",
+      "district": "industrial",
+      "footprint": {
+        "tx": 90,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 92,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Warehouse"
+    },
+    {
+      "id": "b_263",
+      "district": "harbor",
+      "footprint": {
+        "tx": 106,
+        "ty": 177,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 108,
+        "ty": 180
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_264",
+      "district": "harbor",
+      "footprint": {
+        "tx": 122,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 124,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    },
+    {
+      "id": "b_265",
+      "district": "harbor",
+      "footprint": {
+        "tx": 129,
+        "ty": 186,
+        "w": 5,
+        "h": 4
+      },
+      "doorTile": {
+        "tx": 131,
+        "ty": 189
+      },
+      "interiorFlag": false,
+      "role": "generic",
+      "label": "Harbor Depot"
+    }
+  ],
+  "intersections": [
+    {
+      "id": "int_0_0",
+      "tx": 7,
+      "ty": 7
+    },
+    {
+      "id": "int_1_0",
+      "tx": 23,
+      "ty": 7
+    },
+    {
+      "id": "int_2_0",
+      "tx": 39,
+      "ty": 7
+    },
+    {
+      "id": "int_3_0",
+      "tx": 55,
+      "ty": 7
+    },
+    {
+      "id": "int_4_0",
+      "tx": 71,
+      "ty": 7
+    },
+    {
+      "id": "int_5_0",
+      "tx": 87,
+      "ty": 7
+    },
+    {
+      "id": "int_6_0",
+      "tx": 103,
+      "ty": 7
+    },
+    {
+      "id": "int_7_0",
+      "tx": 119,
+      "ty": 7
+    },
+    {
+      "id": "int_8_0",
+      "tx": 135,
+      "ty": 7
+    },
+    {
+      "id": "int_9_0",
+      "tx": 151,
+      "ty": 7
+    },
+    {
+      "id": "int_10_0",
+      "tx": 167,
+      "ty": 7
+    },
+    {
+      "id": "int_11_0",
+      "tx": 183,
+      "ty": 7
+    },
+    {
+      "id": "int_12_0",
+      "tx": 199,
+      "ty": 7
+    },
+    {
+      "id": "int_0_1",
+      "tx": 7,
+      "ty": 23
+    },
+    {
+      "id": "int_1_1",
+      "tx": 23,
+      "ty": 23
+    },
+    {
+      "id": "int_2_1",
+      "tx": 39,
+      "ty": 23
+    },
+    {
+      "id": "int_3_1",
+      "tx": 55,
+      "ty": 23
+    },
+    {
+      "id": "int_4_1",
+      "tx": 71,
+      "ty": 23
+    },
+    {
+      "id": "int_5_1",
+      "tx": 87,
+      "ty": 23
+    },
+    {
+      "id": "int_6_1",
+      "tx": 103,
+      "ty": 23
+    },
+    {
+      "id": "int_7_1",
+      "tx": 119,
+      "ty": 23
+    },
+    {
+      "id": "int_8_1",
+      "tx": 135,
+      "ty": 23
+    },
+    {
+      "id": "int_9_1",
+      "tx": 151,
+      "ty": 23
+    },
+    {
+      "id": "int_10_1",
+      "tx": 167,
+      "ty": 23
+    },
+    {
+      "id": "int_11_1",
+      "tx": 183,
+      "ty": 23
+    },
+    {
+      "id": "int_12_1",
+      "tx": 199,
+      "ty": 23
+    },
+    {
+      "id": "int_0_2",
+      "tx": 7,
+      "ty": 39
+    },
+    {
+      "id": "int_1_2",
+      "tx": 23,
+      "ty": 39
+    },
+    {
+      "id": "int_2_2",
+      "tx": 39,
+      "ty": 39
+    },
+    {
+      "id": "int_3_2",
+      "tx": 55,
+      "ty": 39
+    },
+    {
+      "id": "int_4_2",
+      "tx": 71,
+      "ty": 39
+    },
+    {
+      "id": "int_5_2",
+      "tx": 87,
+      "ty": 39
+    },
+    {
+      "id": "int_6_2",
+      "tx": 103,
+      "ty": 39
+    },
+    {
+      "id": "int_7_2",
+      "tx": 119,
+      "ty": 39
+    },
+    {
+      "id": "int_8_2",
+      "tx": 135,
+      "ty": 39
+    },
+    {
+      "id": "int_9_2",
+      "tx": 151,
+      "ty": 39
+    },
+    {
+      "id": "int_10_2",
+      "tx": 167,
+      "ty": 39
+    },
+    {
+      "id": "int_11_2",
+      "tx": 183,
+      "ty": 39
+    },
+    {
+      "id": "int_12_2",
+      "tx": 199,
+      "ty": 39
+    },
+    {
+      "id": "int_0_3",
+      "tx": 7,
+      "ty": 55
+    },
+    {
+      "id": "int_1_3",
+      "tx": 23,
+      "ty": 55
+    },
+    {
+      "id": "int_2_3",
+      "tx": 39,
+      "ty": 55
+    },
+    {
+      "id": "int_3_3",
+      "tx": 55,
+      "ty": 55
+    },
+    {
+      "id": "int_4_3",
+      "tx": 71,
+      "ty": 55
+    },
+    {
+      "id": "int_5_3",
+      "tx": 87,
+      "ty": 55
+    },
+    {
+      "id": "int_6_3",
+      "tx": 103,
+      "ty": 55
+    },
+    {
+      "id": "int_7_3",
+      "tx": 119,
+      "ty": 55
+    },
+    {
+      "id": "int_8_3",
+      "tx": 135,
+      "ty": 55
+    },
+    {
+      "id": "int_9_3",
+      "tx": 151,
+      "ty": 55
+    },
+    {
+      "id": "int_10_3",
+      "tx": 167,
+      "ty": 55
+    },
+    {
+      "id": "int_11_3",
+      "tx": 183,
+      "ty": 55
+    },
+    {
+      "id": "int_12_3",
+      "tx": 199,
+      "ty": 55
+    },
+    {
+      "id": "int_0_4",
+      "tx": 7,
+      "ty": 71
+    },
+    {
+      "id": "int_1_4",
+      "tx": 23,
+      "ty": 71
+    },
+    {
+      "id": "int_2_4",
+      "tx": 39,
+      "ty": 71
+    },
+    {
+      "id": "int_3_4",
+      "tx": 55,
+      "ty": 71
+    },
+    {
+      "id": "int_4_4",
+      "tx": 71,
+      "ty": 71
+    },
+    {
+      "id": "int_5_4",
+      "tx": 87,
+      "ty": 71
+    },
+    {
+      "id": "int_6_4",
+      "tx": 103,
+      "ty": 71
+    },
+    {
+      "id": "int_7_4",
+      "tx": 119,
+      "ty": 71
+    },
+    {
+      "id": "int_8_4",
+      "tx": 135,
+      "ty": 71
+    },
+    {
+      "id": "int_9_4",
+      "tx": 151,
+      "ty": 71
+    },
+    {
+      "id": "int_10_4",
+      "tx": 167,
+      "ty": 71
+    },
+    {
+      "id": "int_11_4",
+      "tx": 183,
+      "ty": 71
+    },
+    {
+      "id": "int_12_4",
+      "tx": 199,
+      "ty": 71
+    },
+    {
+      "id": "int_0_5",
+      "tx": 7,
+      "ty": 87
+    },
+    {
+      "id": "int_1_5",
+      "tx": 23,
+      "ty": 87
+    },
+    {
+      "id": "int_2_5",
+      "tx": 39,
+      "ty": 87
+    },
+    {
+      "id": "int_3_5",
+      "tx": 55,
+      "ty": 87
+    },
+    {
+      "id": "int_4_5",
+      "tx": 71,
+      "ty": 87
+    },
+    {
+      "id": "int_5_5",
+      "tx": 87,
+      "ty": 87
+    },
+    {
+      "id": "int_6_5",
+      "tx": 103,
+      "ty": 87
+    },
+    {
+      "id": "int_7_5",
+      "tx": 119,
+      "ty": 87
+    },
+    {
+      "id": "int_8_5",
+      "tx": 135,
+      "ty": 87
+    },
+    {
+      "id": "int_9_5",
+      "tx": 151,
+      "ty": 87
+    },
+    {
+      "id": "int_10_5",
+      "tx": 167,
+      "ty": 87
+    },
+    {
+      "id": "int_11_5",
+      "tx": 183,
+      "ty": 87
+    },
+    {
+      "id": "int_12_5",
+      "tx": 199,
+      "ty": 87
+    },
+    {
+      "id": "int_0_6",
+      "tx": 7,
+      "ty": 103
+    },
+    {
+      "id": "int_1_6",
+      "tx": 23,
+      "ty": 103
+    },
+    {
+      "id": "int_2_6",
+      "tx": 39,
+      "ty": 103
+    },
+    {
+      "id": "int_3_6",
+      "tx": 55,
+      "ty": 103
+    },
+    {
+      "id": "int_4_6",
+      "tx": 71,
+      "ty": 103
+    },
+    {
+      "id": "int_5_6",
+      "tx": 87,
+      "ty": 103
+    },
+    {
+      "id": "int_6_6",
+      "tx": 103,
+      "ty": 103
+    },
+    {
+      "id": "int_7_6",
+      "tx": 119,
+      "ty": 103
+    },
+    {
+      "id": "int_8_6",
+      "tx": 135,
+      "ty": 103
+    },
+    {
+      "id": "int_9_6",
+      "tx": 151,
+      "ty": 103
+    },
+    {
+      "id": "int_10_6",
+      "tx": 167,
+      "ty": 103
+    },
+    {
+      "id": "int_11_6",
+      "tx": 183,
+      "ty": 103
+    },
+    {
+      "id": "int_12_6",
+      "tx": 199,
+      "ty": 103
+    },
+    {
+      "id": "int_0_7",
+      "tx": 7,
+      "ty": 119
+    },
+    {
+      "id": "int_1_7",
+      "tx": 23,
+      "ty": 119
+    },
+    {
+      "id": "int_2_7",
+      "tx": 39,
+      "ty": 119
+    },
+    {
+      "id": "int_3_7",
+      "tx": 55,
+      "ty": 119
+    },
+    {
+      "id": "int_4_7",
+      "tx": 71,
+      "ty": 119
+    },
+    {
+      "id": "int_5_7",
+      "tx": 87,
+      "ty": 119
+    },
+    {
+      "id": "int_6_7",
+      "tx": 103,
+      "ty": 119
+    },
+    {
+      "id": "int_7_7",
+      "tx": 119,
+      "ty": 119
+    },
+    {
+      "id": "int_8_7",
+      "tx": 135,
+      "ty": 119
+    },
+    {
+      "id": "int_9_7",
+      "tx": 151,
+      "ty": 119
+    },
+    {
+      "id": "int_10_7",
+      "tx": 167,
+      "ty": 119
+    },
+    {
+      "id": "int_11_7",
+      "tx": 183,
+      "ty": 119
+    },
+    {
+      "id": "int_12_7",
+      "tx": 199,
+      "ty": 119
+    },
+    {
+      "id": "int_0_8",
+      "tx": 7,
+      "ty": 135
+    },
+    {
+      "id": "int_1_8",
+      "tx": 23,
+      "ty": 135
+    },
+    {
+      "id": "int_2_8",
+      "tx": 39,
+      "ty": 135
+    },
+    {
+      "id": "int_3_8",
+      "tx": 55,
+      "ty": 135
+    },
+    {
+      "id": "int_4_8",
+      "tx": 71,
+      "ty": 135
+    },
+    {
+      "id": "int_5_8",
+      "tx": 87,
+      "ty": 135
+    },
+    {
+      "id": "int_6_8",
+      "tx": 103,
+      "ty": 135
+    },
+    {
+      "id": "int_7_8",
+      "tx": 119,
+      "ty": 135
+    },
+    {
+      "id": "int_8_8",
+      "tx": 135,
+      "ty": 135
+    },
+    {
+      "id": "int_9_8",
+      "tx": 151,
+      "ty": 135
+    },
+    {
+      "id": "int_10_8",
+      "tx": 167,
+      "ty": 135
+    },
+    {
+      "id": "int_11_8",
+      "tx": 183,
+      "ty": 135
+    },
+    {
+      "id": "int_12_8",
+      "tx": 199,
+      "ty": 135
+    },
+    {
+      "id": "int_0_9",
+      "tx": 7,
+      "ty": 151
+    },
+    {
+      "id": "int_1_9",
+      "tx": 23,
+      "ty": 151
+    },
+    {
+      "id": "int_2_9",
+      "tx": 39,
+      "ty": 151
+    },
+    {
+      "id": "int_3_9",
+      "tx": 55,
+      "ty": 151
+    },
+    {
+      "id": "int_4_9",
+      "tx": 71,
+      "ty": 151
+    },
+    {
+      "id": "int_5_9",
+      "tx": 87,
+      "ty": 151
+    },
+    {
+      "id": "int_6_9",
+      "tx": 103,
+      "ty": 151
+    },
+    {
+      "id": "int_7_9",
+      "tx": 119,
+      "ty": 151
+    },
+    {
+      "id": "int_8_9",
+      "tx": 135,
+      "ty": 151
+    },
+    {
+      "id": "int_0_10",
+      "tx": 7,
+      "ty": 167
+    },
+    {
+      "id": "int_1_10",
+      "tx": 23,
+      "ty": 167
+    },
+    {
+      "id": "int_2_10",
+      "tx": 39,
+      "ty": 167
+    },
+    {
+      "id": "int_3_10",
+      "tx": 55,
+      "ty": 167
+    },
+    {
+      "id": "int_4_10",
+      "tx": 71,
+      "ty": 167
+    },
+    {
+      "id": "int_5_10",
+      "tx": 87,
+      "ty": 167
+    },
+    {
+      "id": "int_6_10",
+      "tx": 103,
+      "ty": 167
+    },
+    {
+      "id": "int_7_10",
+      "tx": 119,
+      "ty": 167
+    },
+    {
+      "id": "int_8_10",
+      "tx": 135,
+      "ty": 167
+    },
+    {
+      "id": "int_0_11",
+      "tx": 7,
+      "ty": 183
+    },
+    {
+      "id": "int_1_11",
+      "tx": 23,
+      "ty": 183
+    },
+    {
+      "id": "int_2_11",
+      "tx": 39,
+      "ty": 183
+    },
+    {
+      "id": "int_3_11",
+      "tx": 55,
+      "ty": 183
+    },
+    {
+      "id": "int_4_11",
+      "tx": 71,
+      "ty": 183
+    },
+    {
+      "id": "int_5_11",
+      "tx": 87,
+      "ty": 183
+    },
+    {
+      "id": "int_6_11",
+      "tx": 103,
+      "ty": 183
+    },
+    {
+      "id": "int_7_11",
+      "tx": 119,
+      "ty": 183
+    },
+    {
+      "id": "int_8_11",
+      "tx": 135,
+      "ty": 183
+    },
+    {
+      "id": "int_0_12",
+      "tx": 7,
+      "ty": 199
+    },
+    {
+      "id": "int_1_12",
+      "tx": 23,
+      "ty": 199
+    },
+    {
+      "id": "int_2_12",
+      "tx": 39,
+      "ty": 199
+    },
+    {
+      "id": "int_3_12",
+      "tx": 55,
+      "ty": 199
+    },
+    {
+      "id": "int_4_12",
+      "tx": 71,
+      "ty": 199
+    },
+    {
+      "id": "int_5_12",
+      "tx": 87,
+      "ty": 199
+    },
+    {
+      "id": "int_6_12",
+      "tx": 103,
+      "ty": 199
+    },
+    {
+      "id": "int_7_12",
+      "tx": 119,
+      "ty": 199
+    },
+    {
+      "id": "int_8_12",
+      "tx": 135,
+      "ty": 199
+    }
+  ],
+  "lamps": [
+    {
+      "tx": 9,
+      "ty": 9
+    },
+    {
+      "tx": 6,
+      "ty": 9
+    },
+    {
+      "tx": 25,
+      "ty": 9
+    },
+    {
+      "tx": 22,
+      "ty": 9
+    },
+    {
+      "tx": 41,
+      "ty": 9
+    },
+    {
+      "tx": 38,
+      "ty": 9
+    },
+    {
+      "tx": 57,
+      "ty": 9
+    },
+    {
+      "tx": 54,
+      "ty": 9
+    },
+    {
+      "tx": 73,
+      "ty": 9
+    },
+    {
+      "tx": 70,
+      "ty": 9
+    },
+    {
+      "tx": 89,
+      "ty": 9
+    },
+    {
+      "tx": 86,
+      "ty": 9
+    },
+    {
+      "tx": 105,
+      "ty": 9
+    },
+    {
+      "tx": 102,
+      "ty": 9
+    },
+    {
+      "tx": 121,
+      "ty": 9
+    },
+    {
+      "tx": 118,
+      "ty": 9
+    },
+    {
+      "tx": 137,
+      "ty": 9
+    },
+    {
+      "tx": 134,
+      "ty": 9
+    },
+    {
+      "tx": 153,
+      "ty": 9
+    },
+    {
+      "tx": 150,
+      "ty": 9
+    },
+    {
+      "tx": 169,
+      "ty": 9
+    },
+    {
+      "tx": 166,
+      "ty": 9
+    },
+    {
+      "tx": 185,
+      "ty": 9
+    },
+    {
+      "tx": 182,
+      "ty": 9
+    },
+    {
+      "tx": 201,
+      "ty": 9
+    },
+    {
+      "tx": 198,
+      "ty": 9
+    },
+    {
+      "tx": 9,
+      "ty": 25
+    },
+    {
+      "tx": 6,
+      "ty": 25
+    },
+    {
+      "tx": 25,
+      "ty": 25
+    },
+    {
+      "tx": 22,
+      "ty": 25
+    },
+    {
+      "tx": 41,
+      "ty": 25
+    },
+    {
+      "tx": 38,
+      "ty": 25
+    },
+    {
+      "tx": 57,
+      "ty": 25
+    },
+    {
+      "tx": 54,
+      "ty": 25
+    },
+    {
+      "tx": 73,
+      "ty": 25
+    },
+    {
+      "tx": 70,
+      "ty": 25
+    },
+    {
+      "tx": 89,
+      "ty": 25
+    },
+    {
+      "tx": 86,
+      "ty": 25
+    },
+    {
+      "tx": 105,
+      "ty": 25
+    },
+    {
+      "tx": 102,
+      "ty": 25
+    },
+    {
+      "tx": 121,
+      "ty": 25
+    },
+    {
+      "tx": 118,
+      "ty": 25
+    },
+    {
+      "tx": 137,
+      "ty": 25
+    },
+    {
+      "tx": 134,
+      "ty": 25
+    },
+    {
+      "tx": 153,
+      "ty": 25
+    },
+    {
+      "tx": 150,
+      "ty": 25
+    },
+    {
+      "tx": 169,
+      "ty": 25
+    },
+    {
+      "tx": 166,
+      "ty": 25
+    },
+    {
+      "tx": 185,
+      "ty": 25
+    },
+    {
+      "tx": 182,
+      "ty": 25
+    },
+    {
+      "tx": 201,
+      "ty": 25
+    },
+    {
+      "tx": 198,
+      "ty": 25
+    },
+    {
+      "tx": 9,
+      "ty": 41
+    },
+    {
+      "tx": 6,
+      "ty": 41
+    },
+    {
+      "tx": 25,
+      "ty": 41
+    },
+    {
+      "tx": 22,
+      "ty": 41
+    },
+    {
+      "tx": 41,
+      "ty": 41
+    },
+    {
+      "tx": 38,
+      "ty": 41
+    },
+    {
+      "tx": 57,
+      "ty": 41
+    },
+    {
+      "tx": 54,
+      "ty": 41
+    },
+    {
+      "tx": 73,
+      "ty": 41
+    },
+    {
+      "tx": 70,
+      "ty": 41
+    },
+    {
+      "tx": 89,
+      "ty": 41
+    },
+    {
+      "tx": 86,
+      "ty": 41
+    },
+    {
+      "tx": 105,
+      "ty": 41
+    },
+    {
+      "tx": 102,
+      "ty": 41
+    },
+    {
+      "tx": 121,
+      "ty": 41
+    },
+    {
+      "tx": 118,
+      "ty": 41
+    },
+    {
+      "tx": 137,
+      "ty": 41
+    },
+    {
+      "tx": 134,
+      "ty": 41
+    },
+    {
+      "tx": 153,
+      "ty": 41
+    },
+    {
+      "tx": 150,
+      "ty": 41
+    },
+    {
+      "tx": 169,
+      "ty": 41
+    },
+    {
+      "tx": 166,
+      "ty": 41
+    },
+    {
+      "tx": 185,
+      "ty": 41
+    },
+    {
+      "tx": 182,
+      "ty": 41
+    },
+    {
+      "tx": 201,
+      "ty": 41
+    },
+    {
+      "tx": 198,
+      "ty": 41
+    },
+    {
+      "tx": 9,
+      "ty": 57
+    },
+    {
+      "tx": 6,
+      "ty": 57
+    },
+    {
+      "tx": 25,
+      "ty": 57
+    },
+    {
+      "tx": 22,
+      "ty": 57
+    },
+    {
+      "tx": 41,
+      "ty": 57
+    },
+    {
+      "tx": 38,
+      "ty": 57
+    },
+    {
+      "tx": 57,
+      "ty": 57
+    },
+    {
+      "tx": 54,
+      "ty": 57
+    },
+    {
+      "tx": 73,
+      "ty": 57
+    },
+    {
+      "tx": 70,
+      "ty": 57
+    },
+    {
+      "tx": 89,
+      "ty": 57
+    },
+    {
+      "tx": 86,
+      "ty": 57
+    },
+    {
+      "tx": 105,
+      "ty": 57
+    },
+    {
+      "tx": 102,
+      "ty": 57
+    },
+    {
+      "tx": 121,
+      "ty": 57
+    },
+    {
+      "tx": 118,
+      "ty": 57
+    },
+    {
+      "tx": 137,
+      "ty": 57
+    },
+    {
+      "tx": 134,
+      "ty": 57
+    },
+    {
+      "tx": 153,
+      "ty": 57
+    },
+    {
+      "tx": 150,
+      "ty": 57
+    },
+    {
+      "tx": 169,
+      "ty": 57
+    },
+    {
+      "tx": 166,
+      "ty": 57
+    },
+    {
+      "tx": 185,
+      "ty": 57
+    },
+    {
+      "tx": 182,
+      "ty": 57
+    },
+    {
+      "tx": 201,
+      "ty": 57
+    },
+    {
+      "tx": 198,
+      "ty": 57
+    },
+    {
+      "tx": 9,
+      "ty": 73
+    },
+    {
+      "tx": 6,
+      "ty": 73
+    },
+    {
+      "tx": 25,
+      "ty": 73
+    },
+    {
+      "tx": 22,
+      "ty": 73
+    },
+    {
+      "tx": 41,
+      "ty": 73
+    },
+    {
+      "tx": 38,
+      "ty": 73
+    },
+    {
+      "tx": 57,
+      "ty": 73
+    },
+    {
+      "tx": 54,
+      "ty": 73
+    },
+    {
+      "tx": 73,
+      "ty": 73
+    },
+    {
+      "tx": 70,
+      "ty": 73
+    },
+    {
+      "tx": 89,
+      "ty": 73
+    },
+    {
+      "tx": 86,
+      "ty": 73
+    },
+    {
+      "tx": 105,
+      "ty": 73
+    },
+    {
+      "tx": 102,
+      "ty": 73
+    },
+    {
+      "tx": 121,
+      "ty": 73
+    },
+    {
+      "tx": 118,
+      "ty": 73
+    },
+    {
+      "tx": 137,
+      "ty": 73
+    },
+    {
+      "tx": 134,
+      "ty": 73
+    },
+    {
+      "tx": 153,
+      "ty": 73
+    },
+    {
+      "tx": 150,
+      "ty": 73
+    },
+    {
+      "tx": 169,
+      "ty": 73
+    },
+    {
+      "tx": 166,
+      "ty": 73
+    },
+    {
+      "tx": 185,
+      "ty": 73
+    },
+    {
+      "tx": 182,
+      "ty": 73
+    },
+    {
+      "tx": 201,
+      "ty": 73
+    },
+    {
+      "tx": 198,
+      "ty": 73
+    },
+    {
+      "tx": 9,
+      "ty": 89
+    },
+    {
+      "tx": 6,
+      "ty": 89
+    },
+    {
+      "tx": 25,
+      "ty": 89
+    },
+    {
+      "tx": 22,
+      "ty": 89
+    },
+    {
+      "tx": 41,
+      "ty": 89
+    },
+    {
+      "tx": 38,
+      "ty": 89
+    },
+    {
+      "tx": 57,
+      "ty": 89
+    },
+    {
+      "tx": 54,
+      "ty": 89
+    },
+    {
+      "tx": 73,
+      "ty": 89
+    },
+    {
+      "tx": 70,
+      "ty": 89
+    },
+    {
+      "tx": 89,
+      "ty": 89
+    },
+    {
+      "tx": 86,
+      "ty": 89
+    },
+    {
+      "tx": 105,
+      "ty": 89
+    },
+    {
+      "tx": 102,
+      "ty": 89
+    },
+    {
+      "tx": 121,
+      "ty": 89
+    },
+    {
+      "tx": 118,
+      "ty": 89
+    },
+    {
+      "tx": 137,
+      "ty": 89
+    },
+    {
+      "tx": 134,
+      "ty": 89
+    },
+    {
+      "tx": 153,
+      "ty": 89
+    },
+    {
+      "tx": 150,
+      "ty": 89
+    },
+    {
+      "tx": 169,
+      "ty": 89
+    },
+    {
+      "tx": 166,
+      "ty": 89
+    },
+    {
+      "tx": 185,
+      "ty": 89
+    },
+    {
+      "tx": 182,
+      "ty": 89
+    },
+    {
+      "tx": 201,
+      "ty": 89
+    },
+    {
+      "tx": 198,
+      "ty": 89
+    },
+    {
+      "tx": 9,
+      "ty": 105
+    },
+    {
+      "tx": 6,
+      "ty": 105
+    },
+    {
+      "tx": 25,
+      "ty": 105
+    },
+    {
+      "tx": 22,
+      "ty": 105
+    },
+    {
+      "tx": 41,
+      "ty": 105
+    },
+    {
+      "tx": 38,
+      "ty": 105
+    },
+    {
+      "tx": 57,
+      "ty": 105
+    },
+    {
+      "tx": 54,
+      "ty": 105
+    },
+    {
+      "tx": 73,
+      "ty": 105
+    },
+    {
+      "tx": 70,
+      "ty": 105
+    },
+    {
+      "tx": 89,
+      "ty": 105
+    },
+    {
+      "tx": 86,
+      "ty": 105
+    },
+    {
+      "tx": 105,
+      "ty": 105
+    },
+    {
+      "tx": 102,
+      "ty": 105
+    },
+    {
+      "tx": 121,
+      "ty": 105
+    },
+    {
+      "tx": 118,
+      "ty": 105
+    },
+    {
+      "tx": 137,
+      "ty": 105
+    },
+    {
+      "tx": 134,
+      "ty": 105
+    },
+    {
+      "tx": 153,
+      "ty": 105
+    },
+    {
+      "tx": 150,
+      "ty": 105
+    },
+    {
+      "tx": 169,
+      "ty": 105
+    },
+    {
+      "tx": 166,
+      "ty": 105
+    },
+    {
+      "tx": 185,
+      "ty": 105
+    },
+    {
+      "tx": 182,
+      "ty": 105
+    },
+    {
+      "tx": 201,
+      "ty": 105
+    },
+    {
+      "tx": 198,
+      "ty": 105
+    },
+    {
+      "tx": 9,
+      "ty": 121
+    },
+    {
+      "tx": 6,
+      "ty": 121
+    },
+    {
+      "tx": 25,
+      "ty": 121
+    },
+    {
+      "tx": 22,
+      "ty": 121
+    },
+    {
+      "tx": 41,
+      "ty": 121
+    },
+    {
+      "tx": 38,
+      "ty": 121
+    },
+    {
+      "tx": 57,
+      "ty": 121
+    },
+    {
+      "tx": 54,
+      "ty": 121
+    },
+    {
+      "tx": 73,
+      "ty": 121
+    },
+    {
+      "tx": 70,
+      "ty": 121
+    },
+    {
+      "tx": 89,
+      "ty": 121
+    },
+    {
+      "tx": 86,
+      "ty": 121
+    },
+    {
+      "tx": 105,
+      "ty": 121
+    },
+    {
+      "tx": 102,
+      "ty": 121
+    },
+    {
+      "tx": 121,
+      "ty": 121
+    },
+    {
+      "tx": 118,
+      "ty": 121
+    },
+    {
+      "tx": 137,
+      "ty": 121
+    },
+    {
+      "tx": 134,
+      "ty": 121
+    },
+    {
+      "tx": 153,
+      "ty": 121
+    },
+    {
+      "tx": 150,
+      "ty": 121
+    },
+    {
+      "tx": 169,
+      "ty": 121
+    },
+    {
+      "tx": 166,
+      "ty": 121
+    },
+    {
+      "tx": 185,
+      "ty": 121
+    },
+    {
+      "tx": 182,
+      "ty": 121
+    },
+    {
+      "tx": 201,
+      "ty": 121
+    },
+    {
+      "tx": 198,
+      "ty": 121
+    },
+    {
+      "tx": 9,
+      "ty": 137
+    },
+    {
+      "tx": 6,
+      "ty": 137
+    },
+    {
+      "tx": 25,
+      "ty": 137
+    },
+    {
+      "tx": 22,
+      "ty": 137
+    },
+    {
+      "tx": 41,
+      "ty": 137
+    },
+    {
+      "tx": 38,
+      "ty": 137
+    },
+    {
+      "tx": 57,
+      "ty": 137
+    },
+    {
+      "tx": 54,
+      "ty": 137
+    },
+    {
+      "tx": 73,
+      "ty": 137
+    },
+    {
+      "tx": 70,
+      "ty": 137
+    },
+    {
+      "tx": 89,
+      "ty": 137
+    },
+    {
+      "tx": 86,
+      "ty": 137
+    },
+    {
+      "tx": 105,
+      "ty": 137
+    },
+    {
+      "tx": 102,
+      "ty": 137
+    },
+    {
+      "tx": 121,
+      "ty": 137
+    },
+    {
+      "tx": 118,
+      "ty": 137
+    },
+    {
+      "tx": 137,
+      "ty": 137
+    },
+    {
+      "tx": 134,
+      "ty": 137
+    },
+    {
+      "tx": 153,
+      "ty": 137
+    },
+    {
+      "tx": 150,
+      "ty": 137
+    },
+    {
+      "tx": 169,
+      "ty": 137
+    },
+    {
+      "tx": 166,
+      "ty": 137
+    },
+    {
+      "tx": 185,
+      "ty": 137
+    },
+    {
+      "tx": 182,
+      "ty": 137
+    },
+    {
+      "tx": 201,
+      "ty": 137
+    },
+    {
+      "tx": 198,
+      "ty": 137
+    },
+    {
+      "tx": 9,
+      "ty": 153
+    },
+    {
+      "tx": 6,
+      "ty": 153
+    },
+    {
+      "tx": 25,
+      "ty": 153
+    },
+    {
+      "tx": 22,
+      "ty": 153
+    },
+    {
+      "tx": 41,
+      "ty": 153
+    },
+    {
+      "tx": 38,
+      "ty": 153
+    },
+    {
+      "tx": 57,
+      "ty": 153
+    },
+    {
+      "tx": 54,
+      "ty": 153
+    },
+    {
+      "tx": 73,
+      "ty": 153
+    },
+    {
+      "tx": 70,
+      "ty": 153
+    },
+    {
+      "tx": 89,
+      "ty": 153
+    },
+    {
+      "tx": 86,
+      "ty": 153
+    },
+    {
+      "tx": 105,
+      "ty": 153
+    },
+    {
+      "tx": 102,
+      "ty": 153
+    },
+    {
+      "tx": 121,
+      "ty": 153
+    },
+    {
+      "tx": 118,
+      "ty": 153
+    },
+    {
+      "tx": 137,
+      "ty": 153
+    },
+    {
+      "tx": 134,
+      "ty": 153
+    },
+    {
+      "tx": 9,
+      "ty": 169
+    },
+    {
+      "tx": 6,
+      "ty": 169
+    },
+    {
+      "tx": 25,
+      "ty": 169
+    },
+    {
+      "tx": 22,
+      "ty": 169
+    },
+    {
+      "tx": 41,
+      "ty": 169
+    },
+    {
+      "tx": 38,
+      "ty": 169
+    },
+    {
+      "tx": 57,
+      "ty": 169
+    },
+    {
+      "tx": 54,
+      "ty": 169
+    },
+    {
+      "tx": 73,
+      "ty": 169
+    },
+    {
+      "tx": 70,
+      "ty": 169
+    },
+    {
+      "tx": 89,
+      "ty": 169
+    },
+    {
+      "tx": 86,
+      "ty": 169
+    },
+    {
+      "tx": 105,
+      "ty": 169
+    },
+    {
+      "tx": 102,
+      "ty": 169
+    },
+    {
+      "tx": 121,
+      "ty": 169
+    },
+    {
+      "tx": 118,
+      "ty": 169
+    },
+    {
+      "tx": 137,
+      "ty": 169
+    },
+    {
+      "tx": 134,
+      "ty": 169
+    },
+    {
+      "tx": 9,
+      "ty": 185
+    },
+    {
+      "tx": 6,
+      "ty": 185
+    },
+    {
+      "tx": 25,
+      "ty": 185
+    },
+    {
+      "tx": 22,
+      "ty": 185
+    },
+    {
+      "tx": 41,
+      "ty": 185
+    },
+    {
+      "tx": 38,
+      "ty": 185
+    },
+    {
+      "tx": 57,
+      "ty": 185
+    },
+    {
+      "tx": 54,
+      "ty": 185
+    },
+    {
+      "tx": 73,
+      "ty": 185
+    },
+    {
+      "tx": 70,
+      "ty": 185
+    },
+    {
+      "tx": 89,
+      "ty": 185
+    },
+    {
+      "tx": 86,
+      "ty": 185
+    },
+    {
+      "tx": 105,
+      "ty": 185
+    },
+    {
+      "tx": 102,
+      "ty": 185
+    },
+    {
+      "tx": 121,
+      "ty": 185
+    },
+    {
+      "tx": 118,
+      "ty": 185
+    },
+    {
+      "tx": 137,
+      "ty": 185
+    },
+    {
+      "tx": 134,
+      "ty": 185
+    },
+    {
+      "tx": 9,
+      "ty": 201
+    },
+    {
+      "tx": 6,
+      "ty": 201
+    },
+    {
+      "tx": 25,
+      "ty": 201
+    },
+    {
+      "tx": 22,
+      "ty": 201
+    },
+    {
+      "tx": 41,
+      "ty": 201
+    },
+    {
+      "tx": 38,
+      "ty": 201
+    },
+    {
+      "tx": 57,
+      "ty": 201
+    },
+    {
+      "tx": 54,
+      "ty": 201
+    },
+    {
+      "tx": 73,
+      "ty": 201
+    },
+    {
+      "tx": 70,
+      "ty": 201
+    },
+    {
+      "tx": 89,
+      "ty": 201
+    },
+    {
+      "tx": 86,
+      "ty": 201
+    },
+    {
+      "tx": 105,
+      "ty": 201
+    },
+    {
+      "tx": 102,
+      "ty": 201
+    },
+    {
+      "tx": 121,
+      "ty": 201
+    },
+    {
+      "tx": 118,
+      "ty": 201
+    },
+    {
+      "tx": 137,
+      "ty": 201
+    },
+    {
+      "tx": 134,
+      "ty": 201
+    }
+  ],
+  "parkedSpots": [
+    {
+      "tx": 28,
+      "ty": 30,
+      "angle": 0
+    },
+    {
+      "tx": 28,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 35,
+      "ty": 21,
+      "angle": 0
+    },
+    {
+      "tx": 44,
+      "ty": 21,
+      "angle": 0
+    },
+    {
+      "tx": 44,
+      "ty": 30,
+      "angle": 0
+    },
+    {
+      "tx": 67,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 83,
+      "ty": 21,
+      "angle": 0
+    },
+    {
+      "tx": 92,
+      "ty": 21,
+      "angle": 0
+    },
+    {
+      "tx": 115,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 140,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 156,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 172,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 179,
+      "ty": 31,
+      "angle": 0
+    },
+    {
+      "tx": 28,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 19,
+      "ty": 47,
+      "angle": 0
+    },
+    {
+      "tx": 35,
+      "ty": 47,
+      "angle": 0
+    },
+    {
+      "tx": 60,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 67,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 83,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 92,
+      "ty": 47,
+      "angle": 0
+    },
+    {
+      "tx": 115,
+      "ty": 47,
+      "angle": 0
+    },
+    {
+      "tx": 140,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 147,
+      "ty": 47,
+      "angle": 0
+    },
+    {
+      "tx": 163,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 172,
+      "ty": 38,
+      "angle": 0
+    },
+    {
+      "tx": 19,
+      "ty": 54,
+      "angle": 0
+    },
+    {
+      "tx": 28,
+      "ty": 54,
+      "angle": 0
+    },
+    {
+      "tx": 28,
+      "ty": 62,
+      "angle": 0
+    },
+    {
+      "tx": 35,
+      "ty": 62,
+      "angle": 0
+    },
+    {
+      "tx": 44,
+      "ty": 62,
+      "angle": 0
+    },
+    {
+      "tx": 44,
+      "ty": 63,
+      "angle": 0
+    },
+    {
+      "tx": 59,
+      "ty": 54,
+      "angle": 0
+    },
+    {
+      "tx": 60,
+      "ty": 63,
+      "angle": 0
+    },
+    {
+      "tx": 67,
+      "ty": 53,
+      "angle": 0
+    },
+    {
+      "tx": 76,
+      "ty": 54,
+      "angle": 0
+    },
+    {
+      "tx": 67,
+      "ty": 63,
+      "angle": 0
+    },
+    {
+      "tx": 83,
+      "ty": 62,
+      "angle": 0
+    },
+    {
+      "tx": 99,
+      "ty": 63,
+      "angle": 0
+    },
+    {
+      "tx": 108,
+      "ty": 63,
+      "angle": 0
+    },
+    {
+      "tx": 140,
+      "ty": 63,
+      "angle": 0
+    }
+  ]
+}

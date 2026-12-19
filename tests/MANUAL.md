@@ -10,3 +10,10 @@
 - [ ] Press `F3`: verify the debug overlay toggles on/off showing FPS, frame time, simulation time, draw calls, player tile coordinates, and memory estimate.
 - [ ] Press `Escape`: verify simulation pauses/resumes cleanly.
 - [ ] Resize the browser window: confirm the canvas scales cleanly with aspect ratio preserved and letterboxing.
+
+## Milestone 2: World and Civilians
+- [ ] Move across district borders (Downtown -> Residential -> Industrial -> Harbor) and confirm `F3` debug overlay district label updates and chunks stream smoothly without stutter.
+- [ ] Visit Harbor SE bay: confirm water blocks walking, piers and bridges are walkable across water, and shoreline has no boats.
+- [ ] Observe pedestrians walking on sidewalks and waiting at crosswalks when perpendicular traffic lights are green/yellow.
+- [ ] Observe NPC traffic cars staying in right-hand lanes, stopping at yellow/red traffic lights, and keeping a 2-tile gap behind stopped cars ahead.
+- [ ] Advance time to night via `window.__GAME_DEBUG__.setTimeHours(23)` in console (or play through dusk): confirm full-screen night tint and radial street-lamp/headlight lights appear (<= 40 active lights in `F3`).

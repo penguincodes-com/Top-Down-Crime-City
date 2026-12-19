@@ -4,6 +4,12 @@ A playable top-down 2D crime sandbox game built with TypeScript (strict mode), P
 
 ## Changelog
 
+### Milestone 2: World and Civilians
+- Generated 208×208 (13×13 chunks of 16×16 tiles) 4-district city Tiled map (`maps/city.json`) with Downtown, Residential, Industrial, and Harbor (water, piers, cranes, bridges).
+- Added `ChunkStreamer` and pooled chunk tilemap rendering (`WorldRenderer`) so only visible + adjacent chunks are rendered.
+- Implemented grid A* `Pathfinding` (200-node cap, cached until target moves > 3 tiles), `PedestrianSystem` (pooled up to 120, sidewalk waypoints, crosswalk waiting, flee states), and `TrafficSystem` (pooled up to 40, lane navigation, traffic light compliance, 2-tile following distance).
+- Added `TrafficLightSystem` (8s green / 2s yellow / 8s red cycle) and `DayNightSystem` (12 real min = 24 in-game hours, full-screen tint overlay, up to 40 pooled additive radial night lights, -30% night visibility).
+
 ### Milestone 1: Foundation
 - Initialized TypeScript strict-mode project with Vite, Phaser 3, Vitest, Playwright, ESLint, and Prettier.
 - Created deterministic asset and Tiled map generator (`scripts/generate-assets.mjs`) producing a 32×32 pixel tileset, 512×512 sprite atlas, WAV sound effects, and `maps/test_map.json`.

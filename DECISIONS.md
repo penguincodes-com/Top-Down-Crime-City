@@ -9,3 +9,9 @@ This log documents default decisions made throughout implementation so progress 
 4. **Assets & Tiled Maps:** Programmatic pixel-art PNG tileset (`/assets/tiles/city_tileset.png`), packed sprite atlas (`/assets/sprites/atlas.png` + `atlas.json`), WAV sound effects (`/assets/audio/*.wav`), and valid Tiled JSON maps (`/maps/test_map.json`) are generated deterministically by `scripts/generate-assets.mjs` under CC0/project-authored terms.
 5. **Vite Root Asset Serving:** `/assets` and `/maps` live at the repository root as specified and are served/copied via a lightweight Vite plugin in `vite.config.ts` to keep zero duplicate files.
 6. **Fixed Timestep:** Simulation runs at a fixed 60 Hz step (`FixedLoop`) with a 100 ms max frame delta clamp to guarantee deterministic physics and prevent tunneling on lag spikes.
+
+## Milestone 2: World and Civilians
+7. **208×208 City Grid (13×13 Chunks):** Rather than 200×200 (12.5 chunks), the city uses 208×208 tiles so every 16×16 chunk aligns symmetrically across 4 districts (Downtown NW, Residential NE, Industrial SW, Harbor SE) with 2-lane right-hand arterial roads centered on `local 7..8` of each chunk.
+8. **Chunk Streaming Pool:** `WorldRenderer` allocates a fixed pool of 16×16 `Phaser.Tilemaps.Tilemap` slots (~30 slots) and swaps chunk data via `putTileAt` as `ChunkStreamer` updates active chunks around the camera, avoiding per-frame allocations and keeping draw calls low.
+9. **Traffic Signal Cycle:** Intersections alternate North-South and East-West using an 18-second cycle (`8s green / 2s yellow / 8s red` for NS, while EW receives green/yellow safely during NS red) staggered across adjacent intersections.
+10. **Night Lighting Compatibility:** Day/night overlay uses a single full-screen `Rectangle` tint plus a pool of up to 40 additive `light_radial` sprites (`BlendModes.ADD`), ensuring identical rendering in both WebGL and Canvas2D modes without GPU shader requirements.

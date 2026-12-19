@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 1 smoke test: game boots, renders canvas, and moves player with zero errors", async ({
+test("Milestone 2 smoke test: city streams chunks, renders entities/night lights, and moves player with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -42,24 +42,45 @@ test("Milestone 1 smoke test: game boots, renders canvas, and moves player with 
   await page.keyboard.press("F3");
   await expect(page.locator("#debug-overlay")).toBeVisible();
 
-  // Hold D + Shift for ~1.5s, then W for ~1.5s (3 seconds total movement)
+  // Switch time to night briefly and verify radial lights activate without errors
+  await page.evaluate(() => {
+    window.__GAME_DEBUG__!.setTimeHours(23);
+  });
+  await page.waitForTimeout(300);
+  const nightLights = await page.evaluate(
+    () => window.__GAME_DEBUG__!.getProfiler().getSnapshot().lights,
+  );
+  expect(nightLights).toBeGreaterThan(0);
+
+  await page.evaluate(() => {
+    window.__GAME_DEBUG__!.setTimeHours(10);
+  });
+
+  // Walk south onto the avenue, then sprint east for 2s (3+ seconds total movement)
+  await page.keyboard.down("KeyS");
+  await page.waitForTimeout(1100);
+  await page.keyboard.up("KeyS");
+
   await page.keyboard.down("KeyD");
   await page.keyboard.down("ShiftLeft");
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(2000);
   await page.keyboard.up("KeyD");
   await page.keyboard.up("ShiftLeft");
 
-  await page.keyboard.down("KeyW");
-  await page.waitForTimeout(1500);
-  await page.keyboard.up("KeyW");
-
-  const afterPos = await page.evaluate(() => {
+  const afterState = await page.evaluate(() => {
     const p = window.__GAME_DEBUG__!.getPlayer();
-    return { x: p.x, y: p.y };
+    const snap = window.__GAME_DEBUG__!.getProfiler().getSnapshot();
+    return {
+      x: p.x,
+      y: p.y,
+      chunks: snap.activeChunks,
+      peds: snap.pedestrians,
+    };
   });
 
-  expect(afterPos.x).toBeGreaterThan(initialPos.x + 80);
-  expect(afterPos.y).toBeLessThan(initialPos.y - 60);
+  expect(afterState.x).toBeGreaterThan(initialPos.x + 120);
+  expect(afterState.y).toBeGreaterThan(initialPos.y + 60);
+  expect(afterState.chunks).toBeGreaterThan(4);
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });

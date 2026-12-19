@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import balanceData from "../../data/balance.json";
+import cityMetaRaw from "../../data/city_meta.json";
 import { EventBus } from "../core/EventBus.ts";
 import { FixedLoop } from "../core/FixedLoop.ts";
 import { InputManager } from "../core/InputManager.ts";
@@ -7,14 +8,23 @@ import { Profiler } from "../core/Profiler.ts";
 import { createInitialPlayerState } from "../entities/PlayerState.ts";
 import type { PlayerState } from "../entities/types.ts";
 import { EntityRenderer } from "../render/EntityRenderer.ts";
+import { LightingRenderer } from "../render/LightingRenderer.ts";
 import { WorldRenderer } from "../render/WorldRenderer.ts";
+import { DayNightSystem } from "../systems/DayNightSystem.ts";
 import { updatePlayerOnFoot } from "../systems/MovementSystem.ts";
+import { PedestrianSystem } from "../systems/PedestrianSystem.ts";
+import { TrafficLightSystem } from "../systems/TrafficLightSystem.ts";
+import { TrafficSystem } from "../systems/TrafficSystem.ts";
 import { DebugOverlay } from "../ui/DebugOverlay.ts";
+import { ChunkStreamer } from "../world/ChunkStreamer.ts";
+import type { CityMetadata } from "../world/CityMeta.ts";
 import {
   createWorldGridFromTiled,
   type WorldGrid,
 } from "../world/WorldGrid.ts";
-import { TILE_SIZE } from "../utils/math.ts";
+import { CHUNK_TILES, TILE_SIZE, worldToTile } from "../utils/math.ts";
+
+const CITY_META = cityMetaRaw as CityMetadata;
 
 declare global {
   interface Window {
@@ -23,6 +33,7 @@ declare global {
       getProfiler: () => Profiler;
       getInput: () => InputManager;
       toggleDebug: () => boolean;
+      setTimeHours: (hours: number) => void;
     };
   }
 }
@@ -35,7 +46,13 @@ export class GameScene extends Phaser.Scene {
 
   private worldRenderer!: WorldRenderer;
   private entityRenderer!: EntityRenderer;
+  private lightingRenderer!: LightingRenderer;
   private worldGrid!: WorldGrid;
+  private chunkStreamer!: ChunkStreamer;
+  private trafficLights!: TrafficLightSystem;
+  private dayNight!: DayNightSystem;
+  private pedestrianSystem!: PedestrianSystem;
+  private trafficSystem!: TrafficSystem;
   private player!: PlayerState;
   private debugOverlay: DebugOverlay | null = null;
   private hudStrip: HTMLDivElement | null = null;
@@ -52,32 +69,74 @@ export class GameScene extends Phaser.Scene {
       "./assets/sprites/atlas.png",
       "./assets/sprites/atlas.json",
     );
-    this.load.tilemapTiledJSON("test_map", "./maps/test_map.json");
+    this.load.tilemapTiledJSON("city_map", "./maps/city.json");
   }
 
   create(): void {
     this.worldRenderer = new WorldRenderer();
     this.entityRenderer = new EntityRenderer(this);
-
-    const rawMap = this.worldRenderer.buildFromTiledMap(
+    this.lightingRenderer = new LightingRenderer(
       this,
-      "test_map",
-      "city_tileset",
+      balanceData.world.maxNightLights,
     );
+
+    const rawMap = this.worldRenderer.parseTiledMap(this, "city_map");
     this.worldGrid = createWorldGridFromTiled(rawMap);
+
+    this.chunkStreamer = new ChunkStreamer(
+      this.worldGrid.widthTiles,
+      this.worldGrid.heightTiles,
+      CHUNK_TILES,
+      1,
+    );
+    this.worldRenderer.initChunked(this, this.worldGrid, "city_tileset", 30);
+
+    this.trafficLights = new TrafficLightSystem(CITY_META.intersections, {
+      greenSec: balanceData.world.trafficGreenSec,
+      yellowSec: balanceData.world.trafficYellowSec,
+      redSec: balanceData.world.trafficRedSec,
+    });
+    this.dayNight = new DayNightSystem(
+      balanceData.world.dayLengthRealMinutes,
+      balanceData.world.nightVisibilityMultiplier,
+    );
+    this.pedestrianSystem = new PedestrianSystem();
+    this.trafficSystem = new TrafficSystem();
+    this.trafficSystem.spawnParkedVehicles(
+      CITY_META.parkedSpots,
+      this.worldGrid,
+    );
 
     const spawnObj = this.worldGrid.spawns.find(
       (s) => s.name === "player_spawn",
     );
-    const spawnX = spawnObj ? spawnObj.x : 22 * TILE_SIZE + 16;
-    const spawnY = spawnObj ? spawnObj.y : 26 * TILE_SIZE + 16;
+    const spawnX = spawnObj
+      ? spawnObj.x
+      : CITY_META.spawnTile.tx * TILE_SIZE + 16;
+    const spawnY = spawnObj
+      ? spawnObj.y
+      : CITY_META.spawnTile.ty * TILE_SIZE + 16;
     this.player = createInitialPlayerState(spawnX, spawnY);
 
+    this.entityRenderer.initPools(
+      this.pedestrianSystem.maxActive,
+      this.trafficSystem.maxVehicles,
+    );
     this.entityRenderer.initPlayer(this.player);
+    this.lightingRenderer.init();
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.worldGrid.widthPx, this.worldGrid.heightPx);
     cam.centerOn(this.player.x, this.player.y);
+
+    // Stream initial chunks immediately around spawn
+    const initDiff = this.chunkStreamer.update(
+      cam.scrollX,
+      cam.scrollY,
+      cam.width,
+      cam.height,
+    );
+    this.worldRenderer.syncChunks(initDiff.loaded, initDiff.unloaded);
 
     this.inputManager.attach(window);
 
@@ -95,12 +154,14 @@ export class GameScene extends Phaser.Scene {
       getProfiler: () => this.profiler,
       getInput: () => this.inputManager,
       toggleDebug: () => this.profiler.toggle(),
+      setTimeHours: (h: number) => this.dayNight.setTime(h),
     };
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.inputManager.detach();
       this.debugOverlay?.destroy();
       this.hudStrip?.remove();
+      this.lightingRenderer.destroy();
       this.entityRenderer.destroy();
       this.worldRenderer.destroy();
     });
@@ -118,8 +179,21 @@ export class GameScene extends Phaser.Scene {
       this.eventsBus.emit("game:pauseToggled", { paused: this.paused });
     }
 
+    const cam = this.cameras.main;
+    const chunkDiff = this.chunkStreamer.update(
+      cam.scrollX,
+      cam.scrollY,
+      cam.width,
+      cam.height,
+    );
+    if (chunkDiff.loaded.length > 0 || chunkDiff.unloaded.length > 0) {
+      this.worldRenderer.syncChunks(chunkDiff.loaded, chunkDiff.unloaded);
+    }
+
     const simStart = performance.now();
     if (!this.paused) {
+      const camCenterX = cam.scrollX + cam.width * 0.5;
+      const camCenterY = cam.scrollY + cam.height * 0.5;
       this.fixedLoop.tick(deltaMs / 1000, (dt) => {
         updatePlayerOnFoot(
           this.player,
@@ -128,42 +202,99 @@ export class GameScene extends Phaser.Scene {
           balanceData.player,
           dt,
         );
+        this.trafficLights.update(dt);
+        this.dayNight.update(dt);
+        this.pedestrianSystem.update(
+          dt,
+          this.worldGrid,
+          this.trafficLights,
+          this.player,
+          chunkDiff.active,
+          camCenterX,
+          camCenterY,
+          cam.width,
+          cam.height,
+        );
+        this.trafficSystem.update(
+          dt,
+          this.worldGrid,
+          this.trafficLights,
+          this.pedestrianSystem.pool.active,
+          chunkDiff.active,
+          camCenterX,
+          camCenterY,
+          cam.width,
+          cam.height,
+          this.player.vehicleId,
+        );
       });
     }
     const simTimeMs = performance.now() - simStart;
 
     // Smooth camera follow
-    const cam = this.cameras.main;
     const lerpFactor = 1 - Math.exp(-10 * (deltaMs / 1000));
     const targetScrollX = this.player.x - cam.width * 0.5;
     const targetScrollY = this.player.y - cam.height * 0.5;
     cam.scrollX += (targetScrollX - cam.scrollX) * lerpFactor;
     cam.scrollY += (targetScrollY - cam.scrollY) * lerpFactor;
 
+    const dayNightState = this.dayNight.getState();
+    this.worldRenderer.syncTrafficLights(
+      this.trafficLights,
+      cam.scrollX,
+      cam.scrollY,
+      cam.width,
+      cam.height,
+    );
     this.entityRenderer.syncPlayer(this.player);
+    this.entityRenderer.syncPedestrians(this.pedestrianSystem.pool.active);
+    this.entityRenderer.syncVehicles(this.trafficSystem.pool.active);
+    this.lightingRenderer.update(
+      dayNightState,
+      CITY_META.lamps,
+      this.trafficSystem.pool.active,
+      cam.scrollX,
+      cam.scrollY,
+      cam.width,
+      cam.height,
+    );
 
     const drawCalls =
       this.worldRenderer.getDrawCallEstimate() +
-      this.entityRenderer.getDrawCallEstimate();
+      this.entityRenderer.getDrawCallEstimate() +
+      this.lightingRenderer.getDrawCallEstimate();
     this.profiler.recordFrame(deltaMs, simTimeMs);
     this.profiler.setCounts({
       drawCalls,
-      activeChunks: 1,
-      pedestrians: 0,
-      vehicles: 0,
+      activeChunks: this.worldRenderer.getActiveSlotCount(),
+      pedestrians: this.pedestrianSystem.pool.activeCount,
+      vehicles: this.trafficSystem.pool.activeCount,
       police: 0,
       projectiles: 0,
-      lights: 0,
+      lights: this.lightingRenderer.getActiveLightCount(),
     });
 
-    this.debugOverlay?.update(this.profiler, this.player);
-    this.updateMinimalHud();
+    this.debugOverlay?.update(
+      this.profiler,
+      this.player,
+      this.worldGrid,
+      dayNightState,
+    );
+    this.updateMinimalHud(
+      dayNightState.day,
+      dayNightState.formattedTime,
+      dayNightState.phase,
+    );
     this.inputManager.endFrame();
   }
 
-  private updateMinimalHud(): void {
+  private updateMinimalHud(day: number, timeStr: string, phase: string): void {
     if (!this.hudStrip) return;
+    const district = this.worldGrid.getDistrictAtTile(
+      worldToTile(this.player.x),
+      worldToTile(this.player.y),
+    );
     const pauseTag = this.paused ? " | PAUSED" : "";
-    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stamina ${Math.round(this.player.stamina)} | WASD Move · Shift Sprint · F3 Debug${pauseTag}`;
+    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stam ${Math.round(this.player.stamina)} | ${district.toUpperCase()} | Day ${day} ${timeStr} (${phase}) | F3 Debug${pauseTag}`;
   }
 }
