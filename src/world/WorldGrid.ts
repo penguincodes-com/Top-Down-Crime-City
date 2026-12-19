@@ -1,8 +1,8 @@
-import type { DistrictId } from '../entities/types.ts';
-import { TILE_SIZE, worldToTile } from '../utils/math.ts';
+import type { DistrictId } from "../entities/types.ts";
+import { TILE_SIZE, worldToTile } from "../utils/math.ts";
 
 export const SOLID_TILE_GIDS = new Set<number>([
-  9,  // water
+  9, // water
   14, // wall_downtown
   15, // wall_residential
   16, // wall_industrial
@@ -16,7 +16,9 @@ export const SOLID_TILE_GIDS = new Set<number>([
 ]);
 
 export const ROAD_TILE_GIDS = new Set<number>([3, 4, 5, 6, 7, 8, 11]);
-export const SIDEWALK_TILE_GIDS = new Set<number>([2, 10, 12, 13, 20, 21, 22, 23, 24, 25, 26]);
+export const SIDEWALK_TILE_GIDS = new Set<number>([
+  2, 10, 12, 13, 20, 21, 22, 23, 24, 25, 26,
+]);
 export const GRASS_TILE_GIDS = new Set<number>([1]);
 
 export interface TiledLayer {
@@ -57,7 +59,7 @@ export interface WorldGrid {
   isSolidTile(tx: number, ty: number): boolean;
   isRoadTile(tx: number, ty: number): boolean;
   isSidewalkTile(tx: number, ty: number): boolean;
-  getSurfaceAtWorld(wx: number, wy: number): 'road' | 'sidewalk' | 'grass';
+  getSurfaceAtWorld(wx: number, wy: number): "road" | "sidewalk" | "grass";
   getDistrictAtTile(tx: number, ty: number): DistrictId;
   hasLineOfSight(ax: number, ay: number, bx: number, by: number): boolean;
 }
@@ -71,15 +73,20 @@ export function createWorldGridFromTiled(map: TiledMapJson): WorldGrid {
   let spawns: TiledObject[] = [];
 
   for (const layer of map.layers) {
-    if (layer.type === 'tilelayer' && layer.data) {
-      const target = layer.name === 'walls' ? walls : layer.name === 'ground' ? ground : null;
+    if (layer.type === "tilelayer" && layer.data) {
+      const target =
+        layer.name === "walls"
+          ? walls
+          : layer.name === "ground"
+            ? ground
+            : null;
       if (target) {
         const len = Math.min(total, layer.data.length);
         for (let i = 0; i < len; i++) {
           target[i] = layer.data[i] ?? 0;
         }
       }
-    } else if (layer.type === 'objectgroup' && layer.objects) {
+    } else if (layer.type === "objectgroup" && layer.objects) {
       spawns = spawns.concat(layer.objects);
     }
   }
@@ -121,25 +128,34 @@ export function createWorldGrid(
     return SIDEWALK_TILE_GIDS.has(g) && !isSolidTile(tx, ty);
   };
 
-  const getSurfaceAtWorld = (wx: number, wy: number): 'road' | 'sidewalk' | 'grass' => {
+  const getSurfaceAtWorld = (
+    wx: number,
+    wy: number,
+  ): "road" | "sidewalk" | "grass" => {
     const tx = worldToTile(wx);
     const ty = worldToTile(wy);
-    if (tx < 0 || ty < 0 || tx >= widthTiles || ty >= heightTiles) return 'sidewalk';
+    if (tx < 0 || ty < 0 || tx >= widthTiles || ty >= heightTiles)
+      return "sidewalk";
     const g = ground[ty * widthTiles + tx] ?? 0;
-    if (ROAD_TILE_GIDS.has(g)) return 'road';
-    if (GRASS_TILE_GIDS.has(g)) return 'grass';
-    return 'sidewalk';
+    if (ROAD_TILE_GIDS.has(g)) return "road";
+    if (GRASS_TILE_GIDS.has(g)) return "grass";
+    return "sidewalk";
   };
 
   const getDistrictAtTile = (tx: number, ty: number): DistrictId => {
     if (districtResolver) return districtResolver(tx, ty);
-    if (tx < widthTiles * 0.5 && ty < heightTiles * 0.5) return 'downtown';
-    if (tx >= widthTiles * 0.5 && ty < heightTiles * 0.5) return 'residential';
-    if (tx < widthTiles * 0.5 && ty >= heightTiles * 0.5) return 'industrial';
-    return 'harbor';
+    if (tx < widthTiles * 0.5 && ty < heightTiles * 0.5) return "downtown";
+    if (tx >= widthTiles * 0.5 && ty < heightTiles * 0.5) return "residential";
+    if (tx < widthTiles * 0.5 && ty >= heightTiles * 0.5) return "industrial";
+    return "harbor";
   };
 
-  const hasLineOfSight = (ax: number, ay: number, bx: number, by: number): boolean => {
+  const hasLineOfSight = (
+    ax: number,
+    ay: number,
+    bx: number,
+    by: number,
+  ): boolean => {
     const dx = bx - ax;
     const dy = by - ay;
     const dist = Math.hypot(dx, dy);

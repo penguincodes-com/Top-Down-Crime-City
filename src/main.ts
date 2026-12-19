@@ -1,4 +1,4 @@
-import './style.css';
-import { startGame } from './core/GameBootstrap.ts';
+import "./style.css";
+import { startGame } from "./core/GameBootstrap.ts";
 
-startGame('game-container');
+startGame("game-container");

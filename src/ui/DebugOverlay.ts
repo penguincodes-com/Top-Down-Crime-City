@@ -1,27 +1,30 @@
-import type { Profiler } from '../core/Profiler.ts';
-import type { PlayerState } from '../entities/types.ts';
-import { TILE_SIZE } from '../utils/math.ts';
+import type { Profiler } from "../core/Profiler.ts";
+import type { PlayerState } from "../entities/types.ts";
+import { TILE_SIZE } from "../utils/math.ts";
 
 export class DebugOverlay {
   private readonly el: HTMLDivElement;
 
   constructor(parent: HTMLElement) {
-    this.el = document.createElement('div');
-    this.el.id = 'debug-overlay';
-    this.el.className = 'debug-overlay hidden';
+    this.el = document.createElement("div");
+    this.el.id = "debug-overlay";
+    this.el.className = "debug-overlay hidden";
     parent.appendChild(this.el);
   }
 
   update(profiler: Profiler, player: PlayerState): void {
     const enabled = profiler.isEnabled();
-    this.el.classList.toggle('hidden', !enabled);
+    this.el.classList.toggle("hidden", !enabled);
     if (!enabled) return;
 
     const snap = profiler.getSnapshot();
     const tx = Math.floor(player.x / TILE_SIZE);
     const ty = Math.floor(player.y / TILE_SIZE);
-    const speedTiles = (Math.hypot(player.vx, player.vy) / TILE_SIZE).toFixed(2);
-    const mem = snap.memoryMb !== null ? `${snap.memoryMb.toFixed(1)} MB` : 'n/a';
+    const speedTiles = (Math.hypot(player.vx, player.vy) / TILE_SIZE).toFixed(
+      2,
+    );
+    const mem =
+      snap.memoryMb !== null ? `${snap.memoryMb.toFixed(1)} MB` : "n/a";
 
     this.el.innerHTML = [
       `<strong>DEBUG (F3)</strong>`,
@@ -30,7 +33,7 @@ export class DebugOverlay {
       `Entities: Peds ${snap.pedestrians} | Veh ${snap.vehicles} | Cop ${snap.police} | Proj ${snap.projectiles} | Lights ${snap.lights}`,
       `Player: (${tx}, ${ty}) | Speed: ${speedTiles} t/s | Anim: ${player.anim}/${player.facing}`,
       `HP: ${Math.round(player.hp)}/${player.maxHp} | Stamina: ${Math.round(player.stamina)}/${player.maxStamina}`,
-    ].join('<br>');
+    ].join("<br>");
   }
 
   destroy(): void {

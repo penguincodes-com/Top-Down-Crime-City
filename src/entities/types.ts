@@ -1,27 +1,28 @@
-export type Direction4 = 'down' | 'up' | 'left' | 'right';
-export type AnimState = 'idle' | 'walk' | 'run' | 'attack';
-export type DistrictId = 'downtown' | 'residential' | 'industrial' | 'harbor';
+export type Direction4 = "down" | "up" | "left" | "right";
+export type AnimState = "idle" | "walk" | "run" | "attack";
+export type DistrictId = "downtown" | "residential" | "industrial" | "harbor";
 
 export type CrimeType =
-  | 'attack_civilian'
-  | 'kill_civilian'
-  | 'public_shooting'
-  | 'car_theft'
-  | 'attack_police'
-  | 'reckless_driving';
+  | "attack_civilian"
+  | "kill_civilian"
+  | "public_shooting"
+  | "car_theft"
+  | "attack_police"
+  | "reckless_driving";
 
 export type VehicleKind =
-  | 'compact'
-  | 'sedan'
-  | 'sports'
-  | 'van'
-  | 'motorcycle'
-  | 'cruiser'
-  | 'swat_van'
-  | 'helicopter';
+  | "compact"
+  | "sedan"
+  | "sports"
+  | "van"
+  | "motorcycle"
+  | "cruiser"
+  | "swat_van"
+  | "helicopter";
 
-export type PoliceAIState = 'patrol' | 'search' | 'pursue' | 'return';
-export type PedestrianAIState = 'walk' | 'wait_crosswalk' | 'flee' | 'knocked_down' | 'chase_thief';
+export type PoliceAIState = "patrol" | "search" | "pursue" | "return";
+export type PedestrianAIState =
+  "walk" | "wait_crosswalk" | "flee" | "knocked_down" | "chase_thief";
 
 export interface WeaponSlotState {
   id: string;

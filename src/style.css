@@ -23,7 +23,12 @@ body,
   overflow: hidden;
   background: #0b0d12;
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   user-select: none;
   touch-action: none;
 }
@@ -66,7 +71,7 @@ body,
   background: rgba(10, 12, 18, 0.88);
   border: 1px solid rgba(114, 212, 255, 0.35);
   color: #bcebff;
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
   font-size: 0.78rem;
   line-height: 1.45;
 }

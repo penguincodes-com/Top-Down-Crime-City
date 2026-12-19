@@ -40,7 +40,8 @@ export class Profiler {
 
   recordFrame(frameDeltaMs: number, simDeltaMs: number): void {
     const alpha = 0.08;
-    this.frameTimeAvgMs = this.frameTimeAvgMs * (1 - alpha) + frameDeltaMs * alpha;
+    this.frameTimeAvgMs =
+      this.frameTimeAvgMs * (1 - alpha) + frameDeltaMs * alpha;
     this.simTimeAvgMs = this.simTimeAvgMs * (1 - alpha) + simDeltaMs * alpha;
     const instantFps = frameDeltaMs > 0 ? 1000 / frameDeltaMs : 60;
     this.fpsAvg = this.fpsAvg * (1 - alpha) + Math.min(instantFps, 240) * alpha;
@@ -56,7 +57,8 @@ export class Profiler {
     lights?: number;
   }): void {
     if (counts.drawCalls !== undefined) this.drawCalls = counts.drawCalls;
-    if (counts.activeChunks !== undefined) this.activeChunks = counts.activeChunks;
+    if (counts.activeChunks !== undefined)
+      this.activeChunks = counts.activeChunks;
     if (counts.pedestrians !== undefined) this.pedestrians = counts.pedestrians;
     if (counts.vehicles !== undefined) this.vehicles = counts.vehicles;
     if (counts.police !== undefined) this.police = counts.police;
@@ -66,10 +68,13 @@ export class Profiler {
 
   getSnapshot(): ProfilerSnapshot {
     let memoryMb: number | null = null;
-    if (typeof performance !== 'undefined') {
-      const perfMem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
-      if (perfMem && typeof perfMem.usedJSHeapSize === 'number') {
-        memoryMb = Math.round((perfMem.usedJSHeapSize / (1024 * 1024)) * 10) / 10;
+    if (typeof performance !== "undefined") {
+      const perfMem = (
+        performance as unknown as { memory?: { usedJSHeapSize: number } }
+      ).memory;
+      if (perfMem && typeof perfMem.usedJSHeapSize === "number") {
+        memoryMb =
+          Math.round((perfMem.usedJSHeapSize / (1024 * 1024)) * 10) / 10;
       }
     }
     return {

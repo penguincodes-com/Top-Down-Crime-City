@@ -24,19 +24,33 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * clamp(t, 0, 1);
 }
 
-export function approach(current: number, target: number, maxDelta: number): number {
+export function approach(
+  current: number,
+  target: number,
+  maxDelta: number,
+): number {
   const diff = target - current;
   if (Math.abs(diff) <= maxDelta) return target;
   return current + Math.sign(diff) * maxDelta;
 }
 
-export function distanceSq(ax: number, ay: number, bx: number, by: number): number {
+export function distanceSq(
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): number {
   const dx = bx - ax;
   const dy = by - ay;
   return dx * dx + dy * dy;
 }
 
-export function distance(ax: number, ay: number, bx: number, by: number): number {
+export function distance(
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): number {
   return Math.hypot(bx - ax, by - ay);
 }
 
@@ -52,7 +66,9 @@ export function angleDiff(a: number, b: number): number {
 }
 
 export function aabbIntersects(a: Rect, b: Rect): boolean {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  return (
+    a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
+  );
 }
 
 export function worldToTile(px: number): number {
@@ -63,9 +79,12 @@ export function tileToWorldCenter(tile: number): number {
   return tile * TILE_SIZE + TILE_SIZE * 0.5;
 }
 
-export function dirFromVector(dx: number, dy: number): 'down' | 'up' | 'left' | 'right' {
+export function dirFromVector(
+  dx: number,
+  dy: number,
+): "down" | "up" | "left" | "right" {
   if (Math.abs(dx) > Math.abs(dy)) {
-    return dx < 0 ? 'left' : 'right';
+    return dx < 0 ? "left" : "right";
   }
-  return dy < 0 ? 'up' : 'down';
+  return dy < 0 ? "up" : "down";
 }

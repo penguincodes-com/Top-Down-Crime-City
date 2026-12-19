@@ -1,38 +1,38 @@
-import { clamp } from '../utils/math.ts';
+import { clamp } from "../utils/math.ts";
 
 export type LogicalAction =
-  | 'moveUp'
-  | 'moveDown'
-  | 'moveLeft'
-  | 'moveRight'
-  | 'sprint'
-  | 'attack'
-  | 'interact'
-  | 'nextWeapon'
-  | 'prevWeapon'
-  | 'reload'
-  | 'useMedkit'
-  | 'pause'
-  | 'toggleDebug'
-  | 'toggleMapZoom';
+  | "moveUp"
+  | "moveDown"
+  | "moveLeft"
+  | "moveRight"
+  | "sprint"
+  | "attack"
+  | "interact"
+  | "nextWeapon"
+  | "prevWeapon"
+  | "reload"
+  | "useMedkit"
+  | "pause"
+  | "toggleDebug"
+  | "toggleMapZoom";
 
 export type KeyBindings = Record<LogicalAction, string[]>;
 
 export const DEFAULT_KEY_BINDINGS: KeyBindings = {
-  moveUp: ['KeyW', 'ArrowUp'],
-  moveDown: ['KeyS', 'ArrowDown'],
-  moveLeft: ['KeyA', 'ArrowLeft'],
-  moveRight: ['KeyD', 'ArrowRight'],
-  sprint: ['ShiftLeft', 'ShiftRight'],
-  attack: ['Space'],
-  interact: ['KeyE'],
-  nextWeapon: ['KeyQ'],
-  prevWeapon: ['KeyR'],
-  reload: ['KeyR'],
-  useMedkit: ['KeyH'],
-  pause: ['Escape'],
-  toggleDebug: ['F3'],
-  toggleMapZoom: ['KeyM'],
+  moveUp: ["KeyW", "ArrowUp"],
+  moveDown: ["KeyS", "ArrowDown"],
+  moveLeft: ["KeyA", "ArrowLeft"],
+  moveRight: ["KeyD", "ArrowRight"],
+  sprint: ["ShiftLeft", "ShiftRight"],
+  attack: ["Space"],
+  interact: ["KeyE"],
+  nextWeapon: ["KeyQ"],
+  prevWeapon: ["KeyR"],
+  reload: ["KeyR"],
+  useMedkit: ["KeyH"],
+  pause: ["Escape"],
+  toggleDebug: ["F3"],
+  toggleMapZoom: ["KeyM"],
 };
 
 export interface InputSnapshot {
@@ -121,25 +121,25 @@ export class InputManager {
     if (this.boundTarget === win) return;
     this.detach();
     this.boundTarget = win;
-    win.addEventListener('keydown', this.onKeyDownBound);
-    win.addEventListener('keyup', this.onKeyUpBound);
-    win.addEventListener('mousemove', this.onMouseMoveBound);
-    win.addEventListener('mousedown', this.onMouseDownBound);
-    win.addEventListener('mouseup', this.onMouseUpBound);
-    win.addEventListener('wheel', this.onWheelBound, { passive: true });
-    win.addEventListener('blur', this.onBlurBound);
+    win.addEventListener("keydown", this.onKeyDownBound);
+    win.addEventListener("keyup", this.onKeyUpBound);
+    win.addEventListener("mousemove", this.onMouseMoveBound);
+    win.addEventListener("mousedown", this.onMouseDownBound);
+    win.addEventListener("mouseup", this.onMouseUpBound);
+    win.addEventListener("wheel", this.onWheelBound, { passive: true });
+    win.addEventListener("blur", this.onBlurBound);
   }
 
   detach(): void {
     if (!this.boundTarget) return;
     const win = this.boundTarget;
-    win.removeEventListener('keydown', this.onKeyDownBound);
-    win.removeEventListener('keyup', this.onKeyUpBound);
-    win.removeEventListener('mousemove', this.onMouseMoveBound);
-    win.removeEventListener('mousedown', this.onMouseDownBound);
-    win.removeEventListener('mouseup', this.onMouseUpBound);
-    win.removeEventListener('wheel', this.onWheelBound);
-    win.removeEventListener('blur', this.onBlurBound);
+    win.removeEventListener("keydown", this.onKeyDownBound);
+    win.removeEventListener("keyup", this.onKeyUpBound);
+    win.removeEventListener("mousemove", this.onMouseMoveBound);
+    win.removeEventListener("mousedown", this.onMouseDownBound);
+    win.removeEventListener("mouseup", this.onMouseUpBound);
+    win.removeEventListener("wheel", this.onWheelBound);
+    win.removeEventListener("blur", this.onBlurBound);
     this.boundTarget = null;
   }
 
@@ -177,7 +177,7 @@ export class InputManager {
 
   setTouchAttack(held: boolean): void {
     if (held && !this.touchAttackHeld) {
-      this.virtualJustPressed.add('attack');
+      this.virtualJustPressed.add("attack");
     }
     this.touchAttackHeld = held;
     this.usingTouch = true;
@@ -195,12 +195,16 @@ export class InputManager {
   sample(): InputSnapshot {
     let moveX = 0;
     let moveY = 0;
-    if (this.isActionHeld('moveLeft')) moveX -= 1;
-    if (this.isActionHeld('moveRight')) moveX += 1;
-    if (this.isActionHeld('moveUp')) moveY -= 1;
-    if (this.isActionHeld('moveDown')) moveY += 1;
+    if (this.isActionHeld("moveLeft")) moveX -= 1;
+    if (this.isActionHeld("moveRight")) moveX += 1;
+    if (this.isActionHeld("moveUp")) moveY -= 1;
+    if (this.isActionHeld("moveDown")) moveY += 1;
 
-    if (moveX === 0 && moveY === 0 && (this.touchMoveX !== 0 || this.touchMoveY !== 0)) {
+    if (
+      moveX === 0 &&
+      moveY === 0 &&
+      (this.touchMoveX !== 0 || this.touchMoveY !== 0)
+    ) {
       moveX = this.touchMoveX;
       moveY = this.touchMoveY;
     }
@@ -214,20 +218,21 @@ export class InputManager {
     return {
       moveX,
       moveY,
-      sprint: this.isActionHeld('sprint') || this.touchSprint,
-      attackHeld: this.isActionHeld('attack') || this.pointerDown || this.touchAttackHeld,
+      sprint: this.isActionHeld("sprint") || this.touchSprint,
+      attackHeld:
+        this.isActionHeld("attack") || this.pointerDown || this.touchAttackHeld,
       attackPressed:
-        this.wasActionJustPressed('attack') ||
+        this.wasActionJustPressed("attack") ||
         this.pointerJustPressed ||
-        this.virtualJustPressed.has('attack'),
-      interactPressed: this.wasActionJustPressed('interact'),
-      nextWeaponPressed: this.wasActionJustPressed('nextWeapon'),
-      prevWeaponPressed: this.wasActionJustPressed('prevWeapon'),
-      reloadPressed: this.wasActionJustPressed('reload'),
-      useMedkitPressed: this.wasActionJustPressed('useMedkit'),
-      pausePressed: this.wasActionJustPressed('pause'),
-      toggleDebugPressed: this.wasActionJustPressed('toggleDebug'),
-      toggleMapZoomPressed: this.wasActionJustPressed('toggleMapZoom'),
+        this.virtualJustPressed.has("attack"),
+      interactPressed: this.wasActionJustPressed("interact"),
+      nextWeaponPressed: this.wasActionJustPressed("nextWeapon"),
+      prevWeaponPressed: this.wasActionJustPressed("prevWeapon"),
+      reloadPressed: this.wasActionJustPressed("reload"),
+      useMedkitPressed: this.wasActionJustPressed("useMedkit"),
+      pausePressed: this.wasActionJustPressed("pause"),
+      toggleDebugPressed: this.wasActionJustPressed("toggleDebug"),
+      toggleMapZoomPressed: this.wasActionJustPressed("toggleMapZoom"),
       wheelDeltaY: this.wheelDeltaY,
       pointerScreenX: this.pointerX,
       pointerScreenY: this.pointerY,
@@ -257,7 +262,7 @@ export class InputManager {
 
   private handleKeyDown(e: KeyboardEvent): void {
     if (isTextInput(e.target)) return;
-    if (e.code === 'F3' || e.code === 'Space' || e.code.startsWith('Arrow')) {
+    if (e.code === "F3" || e.code === "Space" || e.code.startsWith("Arrow")) {
       e.preventDefault();
     }
     this.usingTouch = false;
@@ -307,16 +312,28 @@ function clonePartialBindings(src: Partial<KeyBindings>): Partial<KeyBindings> {
 }
 
 function isTextInput(target: EventTarget | null): boolean {
-  if (!target || typeof HTMLElement === 'undefined' || !(target instanceof HTMLElement)) {
+  if (
+    !target ||
+    typeof HTMLElement === "undefined" ||
+    !(target instanceof HTMLElement)
+  ) {
     return false;
   }
   const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+  return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
 }
 
 function isInteractiveUiTarget(target: EventTarget | null): boolean {
-  if (!target || typeof HTMLElement === 'undefined' || !(target instanceof HTMLElement)) {
+  if (
+    !target ||
+    typeof HTMLElement === "undefined" ||
+    !(target instanceof HTMLElement)
+  ) {
     return false;
   }
-  return Boolean(target.closest('#ui-root button, #ui-root input, #ui-root select, #ui-root .ui-interactive'));
+  return Boolean(
+    target.closest(
+      "#ui-root button, #ui-root input, #ui-root select, #ui-root .ui-interactive",
+    ),
+  );
 }

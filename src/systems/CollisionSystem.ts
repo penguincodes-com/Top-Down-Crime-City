@@ -1,5 +1,5 @@
-import type { WorldGrid } from '../world/WorldGrid.ts';
-import { clamp, TILE_SIZE } from '../utils/math.ts';
+import type { WorldGrid } from "../world/WorldGrid.ts";
+import { clamp, TILE_SIZE } from "../utils/math.ts";
 
 export interface MoveResult {
   x: number;

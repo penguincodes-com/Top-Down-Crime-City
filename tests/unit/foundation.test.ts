@@ -1,14 +1,14 @@
-import { describe, expect, it } from 'vitest';
-import { EventBus } from '../../src/core/EventBus.ts';
-import { FixedLoop } from '../../src/core/FixedLoop.ts';
-import type { InputSnapshot } from '../../src/core/InputManager.ts';
-import { createInitialPlayerState } from '../../src/entities/PlayerState.ts';
-import { updatePlayerOnFoot } from '../../src/systems/MovementSystem.ts';
-import { TILE_SIZE } from '../../src/utils/math.ts';
-import { ObjectPool } from '../../src/utils/pool.ts';
-import { SeededRandom } from '../../src/utils/random.ts';
-import { createWorldGrid } from '../../src/world/WorldGrid.ts';
-import balanceData from '../../data/balance.json';
+import { describe, expect, it } from "vitest";
+import { EventBus } from "../../src/core/EventBus.ts";
+import { FixedLoop } from "../../src/core/FixedLoop.ts";
+import type { InputSnapshot } from "../../src/core/InputManager.ts";
+import { createInitialPlayerState } from "../../src/entities/PlayerState.ts";
+import { updatePlayerOnFoot } from "../../src/systems/MovementSystem.ts";
+import { TILE_SIZE } from "../../src/utils/math.ts";
+import { ObjectPool } from "../../src/utils/pool.ts";
+import { SeededRandom } from "../../src/utils/random.ts";
+import { createWorldGrid } from "../../src/world/WorldGrid.ts";
+import balanceData from "../../data/balance.json";
 
 function emptyInput(overrides: Partial<InputSnapshot> = {}): InputSnapshot {
   return {
@@ -34,16 +34,16 @@ function emptyInput(overrides: Partial<InputSnapshot> = {}): InputSnapshot {
   };
 }
 
-describe('Foundation utilities and core', () => {
-  it('produces deterministic sequences from SeededRandom', () => {
-    const a = new SeededRandom('crime-city-1');
-    const b = new SeededRandom('crime-city-1');
+describe("Foundation utilities and core", () => {
+  it("produces deterministic sequences from SeededRandom", () => {
+    const a = new SeededRandom("crime-city-1");
+    const b = new SeededRandom("crime-city-1");
     const seqA = Array.from({ length: 10 }, () => a.next());
     const seqB = Array.from({ length: 10 }, () => b.next());
     expect(seqA).toEqual(seqB);
   });
 
-  it('FixedLoop steps consistently at 60Hz and clamps huge deltas', () => {
+  it("FixedLoop steps consistently at 60Hz and clamps huge deltas", () => {
     const loop = new FixedLoop(60, 0.1);
     let steps = 0;
     loop.tick(1 / 60, () => {
@@ -58,20 +58,20 @@ describe('Foundation utilities and core', () => {
     expect(clampedSteps).toBe(6);
   });
 
-  it('EventBus dispatches and unsubscribes cleanly', () => {
+  it("EventBus dispatches and unsubscribes cleanly", () => {
     const bus = new EventBus();
     let count = 0;
-    const off = bus.on('game:debugToggled', ({ enabled }) => {
+    const off = bus.on("game:debugToggled", ({ enabled }) => {
       if (enabled) count++;
     });
-    bus.emit('game:debugToggled', { enabled: true });
+    bus.emit("game:debugToggled", { enabled: true });
     expect(count).toBe(1);
     off();
-    bus.emit('game:debugToggled', { enabled: true });
+    bus.emit("game:debugToggled", { enabled: true });
     expect(count).toBe(1);
   });
 
-  it('ObjectPool recycles items without growing active count', () => {
+  it("ObjectPool recycles items without growing active count", () => {
     let created = 0;
     const pool = new ObjectPool(
       () => ({ id: ++created, active: false }),
@@ -93,7 +93,7 @@ describe('Foundation utilities and core', () => {
   });
 });
 
-describe('Player movement and axis-separated collision', () => {
+describe("Player movement and axis-separated collision", () => {
   function makeTestGrid() {
     const w = 16;
     const h = 16;
@@ -106,23 +106,43 @@ describe('Player movement and axis-separated collision', () => {
     return createWorldGrid(w, h, ground, walls);
   }
 
-  it('accelerates smoothly up to walk speed and sprints faster while draining stamina', () => {
+  it("accelerates smoothly up to walk speed and sprints faster while draining stamina", () => {
     const grid = makeTestGrid();
-    const player = createInitialPlayerState(4 * TILE_SIZE + 16, 6 * TILE_SIZE + 16);
+    const player = createInitialPlayerState(
+      4 * TILE_SIZE + 16,
+      6 * TILE_SIZE + 16,
+    );
 
     // Move right for 0.1s (should still be accelerating)
     for (let i = 0; i < 6; i++) {
-      updatePlayerOnFoot(player, emptyInput({ moveX: 1 }), grid, balanceData.player, 1 / 60);
+      updatePlayerOnFoot(
+        player,
+        emptyInput({ moveX: 1 }),
+        grid,
+        balanceData.player,
+        1 / 60,
+      );
     }
     const midSpeed = player.vx;
     expect(midSpeed).toBeGreaterThan(0);
-    expect(midSpeed).toBeLessThan(balanceData.player.walkSpeedTilesPerSec * TILE_SIZE);
+    expect(midSpeed).toBeLessThan(
+      balanceData.player.walkSpeedTilesPerSec * TILE_SIZE,
+    );
 
     // Move right for another 0.4s -> reaches full walk speed
     for (let i = 0; i < 24; i++) {
-      updatePlayerOnFoot(player, emptyInput({ moveX: 1 }), grid, balanceData.player, 1 / 60);
+      updatePlayerOnFoot(
+        player,
+        emptyInput({ moveX: 1 }),
+        grid,
+        balanceData.player,
+        1 / 60,
+      );
     }
-    expect(player.vx).toBeCloseTo(balanceData.player.walkSpeedTilesPerSec * TILE_SIZE, 1);
+    expect(player.vx).toBeCloseTo(
+      balanceData.player.walkSpeedTilesPerSec * TILE_SIZE,
+      1,
+    );
 
     // Sprint down and check stamina drain
     const staminaBefore = player.stamina;
@@ -136,13 +156,19 @@ describe('Player movement and axis-separated collision', () => {
       );
     }
     expect(player.stamina).toBeLessThan(staminaBefore);
-    expect(player.vy).toBeCloseTo(balanceData.player.sprintSpeedTilesPerSec * TILE_SIZE, 1);
+    expect(player.vy).toBeCloseTo(
+      balanceData.player.sprintSpeedTilesPerSec * TILE_SIZE,
+      1,
+    );
   });
 
-  it('slides smoothly along Y when pushing diagonally into a vertical wall', () => {
+  it("slides smoothly along Y when pushing diagonally into a vertical wall", () => {
     const grid = makeTestGrid();
     // Place player just left of wall at tx = 8 (x = 256)
-    const player = createInitialPlayerState(8 * TILE_SIZE - 14, 5 * TILE_SIZE + 16);
+    const player = createInitialPlayerState(
+      8 * TILE_SIZE - 14,
+      5 * TILE_SIZE + 16,
+    );
     const startY = player.y;
 
     const diag = Math.SQRT1_2;

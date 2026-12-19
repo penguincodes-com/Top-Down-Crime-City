@@ -18,7 +18,10 @@ export class FixedLoop {
    * Advances the accumulator by deltaSec and invokes stepFn for each fixed step.
    * Returns the number of simulation steps executed and the interpolation alpha [0, 1).
    */
-  tick(deltaSec: number, stepFn: (dt: number) => void): { steps: number; alpha: number } {
+  tick(
+    deltaSec: number,
+    stepFn: (dt: number) => void,
+  ): { steps: number; alpha: number } {
     const clamped = Math.min(Math.max(deltaSec, 0), this.maxFrameDeltaSec);
     this.accumulator += clamped;
     let steps = 0;

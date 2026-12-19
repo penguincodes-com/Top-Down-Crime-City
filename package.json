@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build && node scripts/run-e2e.mjs",
     "lint": "eslint src tests",
     "format": "prettier --write \"src/**/*.{ts,css,html}\" \"tests/**/*.ts\" \"data/**/*.json\"",
     "format:check": "prettier --check \"src/**/*.{ts,css,html}\" \"tests/**/*.ts\"",

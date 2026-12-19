@@ -5,7 +5,7 @@ export class SeededRandom {
   private state: number;
 
   constructor(seed: number | string = 1337) {
-    this.state = typeof seed === 'string' ? hashString(seed) : seed >>> 0;
+    this.state = typeof seed === "string" ? hashString(seed) : seed >>> 0;
     if (this.state === 0) this.state = 0x6d2b79f5;
   }
 
@@ -27,7 +27,7 @@ export class SeededRandom {
 
   pick<T>(items: readonly T[]): T {
     if (items.length === 0) {
-      throw new Error('Cannot pick from empty array');
+      throw new Error("Cannot pick from empty array");
     }
     const index = Math.floor(this.next() * items.length);
     return items[index] as T;

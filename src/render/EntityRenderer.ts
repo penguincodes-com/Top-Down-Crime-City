@@ -1,5 +1,5 @@
-import Phaser from 'phaser';
-import type { PlayerState } from '../entities/types.ts';
+import Phaser from "phaser";
+import type { PlayerState } from "../entities/types.ts";
 
 export class EntityRenderer {
   private readonly scene: Phaser.Scene;
@@ -13,7 +13,12 @@ export class EntityRenderer {
     if (this.playerSprite) {
       this.playerSprite.destroy();
     }
-    this.playerSprite = this.scene.add.sprite(player.x, player.y, 'atlas', 'player_down_idle_0');
+    this.playerSprite = this.scene.add.sprite(
+      player.x,
+      player.y,
+      "atlas",
+      "player_down_idle_0",
+    );
     this.playerSprite.setDepth(10);
   }
 
@@ -22,12 +27,12 @@ export class EntityRenderer {
     this.playerSprite.setPosition(player.x, player.y);
     this.playerSprite.setVisible(player.vehicleId === null);
 
-    let pose = 'idle_0';
-    if (player.anim === 'attack') {
-      pose = 'attack_0';
-    } else if (player.anim === 'walk' || player.anim === 'run') {
+    let pose = "idle_0";
+    if (player.anim === "attack") {
+      pose = "attack_0";
+    } else if (player.anim === "walk" || player.anim === "run") {
       const cycle = Math.floor(player.animTimer) % 4;
-      pose = cycle === 0 ? 'walk_0' : cycle === 2 ? 'walk_1' : 'idle_0';
+      pose = cycle === 0 ? "walk_0" : cycle === 2 ? "walk_1" : "idle_0";
     }
     const frameName = `player_${player.facing}_${pose}`;
     if (this.playerSprite.frame.name !== frameName) {
