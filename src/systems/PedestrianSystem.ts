@@ -167,7 +167,9 @@ export class PedestrianSystem {
         const light = findNearbyLight(trafficLights, wp.tx, wp.ty);
         if (light) {
           const carSignal =
-            Math.abs(moveDx) >= Math.abs(moveDy) ? light.nsColor : light.ewColor;
+            Math.abs(moveDx) >= Math.abs(moveDy)
+              ? light.nsColor
+              : light.ewColor;
           if (carSignal === "green" || carSignal === "yellow") {
             ped.state = "wait_crosswalk";
             ped.stateTimer = 0.6;

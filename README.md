@@ -4,6 +4,11 @@ A playable top-down 2D crime sandbox game built with TypeScript (strict mode), P
 
 ## Changelog
 
+### Milestone 3: Vehicles and Combat
+- Added `data/vehicles.json` (compact, sedan, sports, van, motorcycle, police cruiser, SWAT van, helicopter) and `data/weapons.json` (melee, pistol, SMG, shotgun, throwable).
+- Implemented `VehicleSystem`: enter/exit with `E` within 1.5 tiles, safe vs high-speed exit damage (> 5 km/h), arcade throttle/steering/speed-turn/drift/braking physics, vehicle/wall/pedestrian collisions, 0 HP smoke & disabled engine, car-theft civilian chase/flee reactions, and 3-slot `GarageStorage`.
+- Implemented `CombatSystem`: melee arc hitbox + cooldown, pooled ranged projectiles with spread/travel-time/mag/reload, throwable explosions, muzzle flash and smoke particle FX, and medkit healing (`H`).
+
 ### Milestone 2: World and Civilians
 - Generated 208×208 (13×13 chunks of 16×16 tiles) 4-district city Tiled map (`maps/city.json`) with Downtown, Residential, Industrial, and Harbor (water, piers, cranes, bridges).
 - Added `ChunkStreamer` and pooled chunk tilemap rendering (`WorldRenderer`) so only visible + adjacent chunks are rendered.

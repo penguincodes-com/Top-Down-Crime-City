@@ -27,7 +27,7 @@ export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   attack: ["Space"],
   interact: ["KeyE"],
   nextWeapon: ["KeyQ"],
-  prevWeapon: ["KeyR"],
+  prevWeapon: [],
   reload: ["KeyR"],
   useMedkit: ["KeyH"],
   pause: ["Escape"],
@@ -239,6 +239,15 @@ export class InputManager {
       pointerActive: this.pointerActive,
       usingTouch: this.usingTouch,
     };
+  }
+
+  consumeUiActions(): void {
+    for (const action of ["pause", "toggleDebug", "toggleMapZoom"] as const) {
+      this.virtualJustPressed.delete(action);
+      for (const code of this.bindings[action]) {
+        this.justPressedKeys.delete(code);
+      }
+    }
   }
 
   endFrame(): void {

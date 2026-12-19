@@ -10,11 +10,18 @@ import type { PlayerState } from "../entities/types.ts";
 import { EntityRenderer } from "../render/EntityRenderer.ts";
 import { LightingRenderer } from "../render/LightingRenderer.ts";
 import { WorldRenderer } from "../render/WorldRenderer.ts";
+import { CombatSystem, getWeaponSpec } from "../systems/CombatSystem.ts";
 import { DayNightSystem } from "../systems/DayNightSystem.ts";
 import { updatePlayerOnFoot } from "../systems/MovementSystem.ts";
 import { PedestrianSystem } from "../systems/PedestrianSystem.ts";
 import { TrafficLightSystem } from "../systems/TrafficLightSystem.ts";
 import { TrafficSystem } from "../systems/TrafficSystem.ts";
+import {
+  findVehicleById,
+  pxPerSecToKmh,
+  tryEnterOrExitVehicle,
+  updatePlayerVehicle,
+} from "../systems/VehicleSystem.ts";
 import { DebugOverlay } from "../ui/DebugOverlay.ts";
 import { ChunkStreamer } from "../world/ChunkStreamer.ts";
 import type { CityMetadata } from "../world/CityMeta.ts";
@@ -34,6 +41,8 @@ declare global {
       getInput: () => InputManager;
       toggleDebug: () => boolean;
       setTimeHours: (hours: number) => void;
+      getTraffic: () => TrafficSystem;
+      getCombat: () => CombatSystem;
     };
   }
 }
@@ -53,6 +62,7 @@ export class GameScene extends Phaser.Scene {
   private dayNight!: DayNightSystem;
   private pedestrianSystem!: PedestrianSystem;
   private trafficSystem!: TrafficSystem;
+  private combatSystem!: CombatSystem;
   private player!: PlayerState;
   private debugOverlay: DebugOverlay | null = null;
   private hudStrip: HTMLDivElement | null = null;
@@ -106,6 +116,7 @@ export class GameScene extends Phaser.Scene {
       CITY_META.parkedSpots,
       this.worldGrid,
     );
+    this.combatSystem = new CombatSystem();
 
     const spawnObj = this.worldGrid.spawns.find(
       (s) => s.name === "player_spawn",
@@ -121,6 +132,8 @@ export class GameScene extends Phaser.Scene {
     this.entityRenderer.initPools(
       this.pedestrianSystem.maxActive,
       this.trafficSystem.maxVehicles,
+      this.combatSystem.maxProjectiles,
+      96,
     );
     this.entityRenderer.initPlayer(this.player);
     this.lightingRenderer.init();
@@ -155,6 +168,8 @@ export class GameScene extends Phaser.Scene {
       getInput: () => this.inputManager,
       toggleDebug: () => this.profiler.toggle(),
       setTimeHours: (h: number) => this.dayNight.setTime(h),
+      getTraffic: () => this.trafficSystem,
+      getCombat: () => this.combatSystem,
     };
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -178,6 +193,7 @@ export class GameScene extends Phaser.Scene {
       this.paused = !this.paused;
       this.eventsBus.emit("game:pauseToggled", { paused: this.paused });
     }
+    this.inputManager.consumeUiActions();
 
     const cam = this.cameras.main;
     const chunkDiff = this.chunkStreamer.update(
@@ -191,17 +207,78 @@ export class GameScene extends Phaser.Scene {
     }
 
     const simStart = performance.now();
+    let simSteps = 0;
     if (!this.paused) {
       const camCenterX = cam.scrollX + cam.width * 0.5;
       const camCenterY = cam.scrollY + cam.height * 0.5;
-      this.fixedLoop.tick(deltaMs / 1000, (dt) => {
-        updatePlayerOnFoot(
+
+      let aimWorldX: number | null = null;
+      let aimWorldY: number | null = null;
+      if (snapInput.pointerActive) {
+        const worldPt = cam.getWorldPoint(
+          snapInput.pointerScreenX *
+            (cam.width / Math.max(1, this.scale.displaySize.width)),
+          snapInput.pointerScreenY *
+            (cam.height / Math.max(1, this.scale.displaySize.height)),
+        );
+        aimWorldX = worldPt.x;
+        aimWorldY = worldPt.y;
+      }
+
+      const stepInput = { ...snapInput };
+      const tickRes = this.fixedLoop.tick(deltaMs / 1000, (dt) => {
+        if (stepInput.interactPressed) {
+          tryEnterOrExitVehicle(
+            this.player,
+            this.trafficSystem,
+            this.pedestrianSystem,
+            this.worldGrid,
+            this.eventsBus,
+            balanceData.vehicles,
+          );
+        }
+
+        if (this.player.vehicleId !== null) {
+          updatePlayerVehicle(
+            this.player,
+            this.trafficSystem,
+            this.pedestrianSystem,
+            this.worldGrid,
+            this.eventsBus,
+            stepInput,
+            balanceData.vehicles,
+            dt,
+          );
+        } else {
+          updatePlayerOnFoot(
+            this.player,
+            stepInput,
+            this.worldGrid,
+            balanceData.player,
+            dt,
+          );
+        }
+
+        this.combatSystem.updatePlayerCombat(
           this.player,
-          snapInput,
-          this.worldGrid,
-          balanceData.player,
+          stepInput,
+          aimWorldX,
+          aimWorldY,
+          this.pedestrianSystem,
+          this.eventsBus,
+          [],
           dt,
         );
+        this.combatSystem.updateProjectilesAndEffects(
+          dt,
+          this.worldGrid,
+          this.player,
+          this.pedestrianSystem,
+          this.trafficSystem,
+          [],
+          this.eventsBus,
+        );
+
         this.trafficLights.update(dt);
         this.dayNight.update(dt);
         this.pedestrianSystem.update(
@@ -227,7 +304,19 @@ export class GameScene extends Phaser.Scene {
           cam.height,
           this.player.vehicleId,
         );
+
+        // Consume one-shot edge triggers after the first fixed simulation step
+        stepInput.attackPressed = false;
+        stepInput.interactPressed = false;
+        stepInput.nextWeaponPressed = false;
+        stepInput.prevWeaponPressed = false;
+        stepInput.reloadPressed = false;
+        stepInput.useMedkitPressed = false;
+        stepInput.wheelDeltaY = 0;
       });
+      simSteps = tickRes.steps;
+    } else {
+      this.inputManager.endFrame();
     }
     const simTimeMs = performance.now() - simStart;
 
@@ -249,6 +338,10 @@ export class GameScene extends Phaser.Scene {
     this.entityRenderer.syncPlayer(this.player);
     this.entityRenderer.syncPedestrians(this.pedestrianSystem.pool.active);
     this.entityRenderer.syncVehicles(this.trafficSystem.pool.active);
+    this.entityRenderer.syncProjectilesAndEffects(
+      this.combatSystem.projectiles.active,
+      this.combatSystem.effects,
+    );
     this.lightingRenderer.update(
       dayNightState,
       CITY_META.lamps,
@@ -270,7 +363,7 @@ export class GameScene extends Phaser.Scene {
       pedestrians: this.pedestrianSystem.pool.activeCount,
       vehicles: this.trafficSystem.pool.activeCount,
       police: 0,
-      projectiles: 0,
+      projectiles: this.combatSystem.projectiles.activeCount,
       lights: this.lightingRenderer.getActiveLightCount(),
     });
 
@@ -285,7 +378,9 @@ export class GameScene extends Phaser.Scene {
       dayNightState.formattedTime,
       dayNightState.phase,
     );
-    this.inputManager.endFrame();
+    if (simSteps > 0) {
+      this.inputManager.endFrame();
+    }
   }
 
   private updateMinimalHud(day: number, timeStr: string, phase: string): void {
@@ -294,7 +389,22 @@ export class GameScene extends Phaser.Scene {
       worldToTile(this.player.x),
       worldToTile(this.player.y),
     );
+    const activeWeapon = this.player.weapons[this.player.activeWeaponIndex];
+    const weaponLabel = activeWeapon
+      ? getWeaponSpec(activeWeapon.id).label
+      : "None";
+    const ammoText =
+      activeWeapon && getWeaponSpec(activeWeapon.id).kind !== "melee"
+        ? ` ${activeWeapon.ammoInMag}/${activeWeapon.reserveAmmo}`
+        : "";
+    const veh =
+      this.player.vehicleId !== null
+        ? findVehicleById(this.trafficSystem.pool.active, this.player.vehicleId)
+        : undefined;
+    const vehText = veh
+      ? ` | Car ${Math.round(pxPerSecToKmh(veh.speed))} km/h (HP ${Math.round(veh.hp)})`
+      : "";
     const pauseTag = this.paused ? " | PAUSED" : "";
-    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stam ${Math.round(this.player.stamina)} | ${district.toUpperCase()} | Day ${day} ${timeStr} (${phase}) | F3 Debug${pauseTag}`;
+    this.hudStrip.textContent = `HP ${Math.round(this.player.hp)} | Stam ${Math.round(this.player.stamina)} | ${weaponLabel}${ammoText}${vehText} | ${district.toUpperCase()} | Day ${day} ${timeStr} (${phase})${pauseTag}`;
   }
 }

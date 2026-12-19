@@ -17,3 +17,11 @@
 - [ ] Observe pedestrians walking on sidewalks and waiting at crosswalks when perpendicular traffic lights are green/yellow.
 - [ ] Observe NPC traffic cars staying in right-hand lanes, stopping at yellow/red traffic lights, and keeping a 2-tile gap behind stopped cars ahead.
 - [ ] Advance time to night via `window.__GAME_DEBUG__.setTimeHours(23)` in console (or play through dusk): confirm full-screen night tint and radial street-lamp/headlight lights appear (<= 40 active lights in `F3`).
+
+## Milestone 3: Vehicles and Combat
+- [ ] Walk within 1.5 tiles of a parked or traffic car and press `E`: confirm you enter the car and nearby civilians react (yell/chase or flee).
+- [ ] Drive with `WASD` (accelerate/steer/reverse) and `Space` (handbrake/drift): confirm sports cars drift more than vans and turning rate scales with speed.
+- [ ] Exit with `E` while stopped (< 5 km/h): confirm no damage; exit at high speed (> 5 km/h) and confirm minor bailout damage & brief knockdown.
+- [ ] Crash a car repeatedly until 0 HP: confirm smoke puffs emit and engine will not start.
+- [ ] Hit pedestrians at speed: confirm they get knocked down and recover after ~3 seconds.
+- [ ] Switch between Fists/Bat and 9mm Pistol (`Q` or mouse wheel), aim with mouse or facing, attack/shoot (`Space` or left click), reload (`R`), and heal with medkit (`H`).

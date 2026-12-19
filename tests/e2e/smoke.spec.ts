@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 2 smoke test: city streams chunks, renders entities/night lights, and moves player with zero errors", async ({
+test("Milestone 3 smoke test: city streams, player moves, steals & drives car, and fires weapon with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -81,6 +81,40 @@ test("Milestone 2 smoke test: city streams chunks, renders entities/night lights
   expect(afterState.x).toBeGreaterThan(initialPos.x + 120);
   expect(afterState.y).toBeGreaterThan(initialPos.y + 60);
   expect(afterState.chunks).toBeGreaterThan(4);
+
+  // Switch to pistol (Q) and fire a shot (Space)
+  await page.keyboard.press("KeyQ");
+  await page.waitForTimeout(80);
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(80);
+  const pistolAmmo = await page.evaluate(
+    () => window.__GAME_DEBUG__!.getPlayer().weapons[1]!.ammoInMag,
+  );
+  expect(pistolAmmo).toBe(11);
+
+  // Position near nearest parked car, enter with E, drive, and exit
+  await page.evaluate(() => {
+    const p = window.__GAME_DEBUG__!.getPlayer();
+    const vehicles = [...window.__GAME_DEBUG__!.getTraffic().pool.active];
+    const parked = vehicles.find((v) => v.isParked) ?? vehicles[0];
+    if (parked) {
+      p.x = parked.x;
+      p.y = parked.y + 24;
+    }
+  });
+  await page.keyboard.press("KeyE");
+  await page.waitForTimeout(80);
+  const inCar = await page.evaluate(
+    () => window.__GAME_DEBUG__!.getPlayer().vehicleId !== null,
+  );
+  expect(inCar).toBe(true);
+
+  await page.keyboard.down("KeyW");
+  await page.waitForTimeout(450);
+  await page.keyboard.up("KeyW");
+  await page.keyboard.press("KeyE");
+  await page.waitForTimeout(80);
+
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
