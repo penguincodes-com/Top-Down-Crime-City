@@ -1,0 +1,43 @@
+{
+  "player": {
+    "walkSpeedTilesPerSec": 4.5,
+    "sprintSpeedTilesPerSec": 7.0,
+    "accelTimeSec": 0.2,
+    "staminaDrainPerSec": 26,
+    "staminaRegenPerSec": 18,
+    "staminaExhaustedThreshold": 20,
+    "hpRegenDelaySec": 10,
+    "hpRegenPerSec": 2.5
+  },
+  "world": {
+    "dayLengthRealMinutes": 12,
+    "trafficGreenSec": 8,
+    "trafficYellowSec": 2,
+    "trafficRedSec": 8,
+    "nightVisibilityMultiplier": 0.7,
+    "maxNightLights": 40,
+    "maxRainParticles": 300,
+    "rainVehicleSpeedMultiplier": 0.88
+  },
+  "wanted": {
+    "witnessRadiusTiles": 10,
+    "baseCooldownSec": 20,
+    "extraCooldownPerStarSec": 10,
+    "arrestFinePerStar": 150,
+    "arrestCashKeepRatio": 0.5,
+    "crimeStars": {
+      "attack_civilian": 1,
+      "kill_civilian": 2,
+      "public_shooting": 1,
+      "car_theft": 1,
+      "attack_police": 2,
+      "reckless_driving": 1
+    }
+  },
+  "vehicles": {
+    "enterRadiusTiles": 1.5,
+    "safeExitSpeedKmh": 5,
+    "unsafeExitDamage": 12,
+    "pedKnockdownRecoverySec": 3
+  }
+}
