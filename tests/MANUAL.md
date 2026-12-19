@@ -33,3 +33,11 @@
 - [ ] Drive over a spike strip: verify tires puncture (reduced speed and heavy drift).
 - [ ] Break line of sight with all police and hide out of sight: verify wanted stars decay after 20s + 10s per extra star.
 - [ ] Get knocked down or drop to 0 HP near pursuing officers: verify arrest fine + 50% cash loss, wanted cleared, and respawn at nearest hospital or precinct.
+
+## Milestone 5: Economy and Missions
+- [ ] Press `J` or click `Missions (J)`: verify all 8 missions appear with reputation prerequisites, side-job buttons (Courier Run & Taxi Fare), and failure retry if failed.
+- [ ] Accept **Corner Pickup**, follow the on-screen waypoint arrow/marker, pick up the ledger before the timer hits 0, and return to Downtown Plaza: verify cash & reputation reward.
+- [ ] Visit Ammu-Nation Downtown (`[E]` at shop door): buy SMG/Shotgun/Ammo/Medkit and verify HUD updates.
+- [ ] Visit SubUrban Threads in Residential (`[E]`): buy an outfit and verify player tint & reputation boost.
+- [ ] Drive a stolen vehicle to Industrial Docks Chop Shop (`[E]`): verify vehicle is sold for cash & reputation.
+- [ ] Visit Downtown or Residential Lockup Garage (`[E]`): store up to 3 vehicles and retrieve one onto the garage pad.

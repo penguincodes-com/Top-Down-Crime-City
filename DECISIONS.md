@@ -23,3 +23,7 @@ This log documents default decisions made throughout implementation so progress 
 ## Milestone 4: Wanted System and Police
 13. **Wanted Cooldown Formula:** Out-of-sight decay resets whenever any officer, cruiser, or helicopter sees the player; each star decrements after `20 + 10 * (stars - 1)` consecutive seconds out of police sight.
 14. **Arrest & Hospital Respawn:** Upon arrest (0 HP or knocked down/cornered by police while wanted), `wantedStars * $150` fine is deducted first, remaining cash is halved (50%), wanted level clears, and the player respawns at the nearest hospital or police precinct door.
+
+## Milestone 5: Economy and Missions
+15. **Reputation-Driven Unlocks:** Reputation (`0..100`) gates contacts/missions (`m1`..`m8`) as well as district unlocks (`downtown`/`residential` at 0, `industrial` at 15, `harbor` at 35) and vehicle tiers, without blocking free-roam exploration with artificial barriers.
+16. **Facility Interaction Context Priority:** Pressing `E` near a drive-in facility (`shop_repair`, `garage`, `chop_shop`) while driving activates that facility instead of exiting the vehicle; on foot near a shop door (`shop_weapons`, `shop_clothing`), `E` opens the shop panel. `J` toggles the Contacts & Missions modal.

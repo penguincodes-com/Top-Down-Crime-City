@@ -14,7 +14,8 @@ export type LogicalAction =
   | "useMedkit"
   | "pause"
   | "toggleDebug"
-  | "toggleMapZoom";
+  | "toggleMapZoom"
+  | "openMissions";
 
 export type KeyBindings = Record<LogicalAction, string[]>;
 
@@ -33,6 +34,7 @@ export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   pause: ["Escape"],
   toggleDebug: ["F3"],
   toggleMapZoom: ["KeyM"],
+  openMissions: ["KeyJ"],
 };
 
 export interface InputSnapshot {
@@ -49,6 +51,7 @@ export interface InputSnapshot {
   pausePressed: boolean;
   toggleDebugPressed: boolean;
   toggleMapZoomPressed: boolean;
+  openMissionsPressed: boolean;
   wheelDeltaY: number;
   pointerScreenX: number;
   pointerScreenY: number;
@@ -233,6 +236,7 @@ export class InputManager {
       pausePressed: this.wasActionJustPressed("pause"),
       toggleDebugPressed: this.wasActionJustPressed("toggleDebug"),
       toggleMapZoomPressed: this.wasActionJustPressed("toggleMapZoom"),
+      openMissionsPressed: this.wasActionJustPressed("openMissions"),
       wheelDeltaY: this.wheelDeltaY,
       pointerScreenX: this.pointerX,
       pointerScreenY: this.pointerY,
@@ -242,7 +246,12 @@ export class InputManager {
   }
 
   consumeUiActions(): void {
-    for (const action of ["pause", "toggleDebug", "toggleMapZoom"] as const) {
+    for (const action of [
+      "pause",
+      "toggleDebug",
+      "toggleMapZoom",
+      "openMissions",
+    ] as const) {
       this.virtualJustPressed.delete(action);
       for (const code of this.bindings[action]) {
         this.justPressedKeys.delete(code);

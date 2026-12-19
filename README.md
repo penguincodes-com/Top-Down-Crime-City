@@ -4,6 +4,12 @@ A playable top-down 2D crime sandbox game built with TypeScript (strict mode), P
 
 ## Changelog
 
+### Milestone 5: Economy and Missions
+- Added `data/shops.json` (Ammu-Nation weapons/ammo/medkits, SubUrban Threads outfits, Pay & Spray repair/respray) and `EconomySystem` (cash, 0–100 reputation, district/vehicle unlock progression, Chop Shop vehicle sales, Courier & Taxi side jobs).
+- Added `PickupSystem` (pooled cash, medkit, ammo, and weapon drops).
+- Added `MissionRunner` FSM and `data/missions.json` with 8 missions across 4 districts covering `goToLocation`, `pickUpItem`, `driveVehicleTo`, `deliverItem`, `eliminateTarget`, `escapeWantedLevel`, `survive`, and `takePhoto` (plus timers, fail reasons, and retry).
+- Added `ShopContactPanel`, mission objective HUD, off-screen directional waypoint arrow, and facility context prompts (`[E]` / `[J]`).
+
 ### Milestone 4: Wanted System and Police
 - Implemented data-driven `WantedSystem` (`data/balance.json`): 0–5 stars triggered only when crimes are witnessed within 10 tiles (7 tiles at night) with unobstructed wall line of sight, out-of-sight star decay (`20s + 10s * (stars - 1)`), and arrest/hospital respawn with fines and 50% cash penalty.
 - Implemented `PoliceSystem`: pooled officers (max 20) with `patrol`, `search`, `pursue`, and `return` FSM states, 90° FOV cone + wall raycast LOS, star-tiered police cruisers, intersection roadblocks (3+ stars), overhead tracking helicopter + tire-puncturing spike strips (4+ stars), and heavy-armor SWAT units + SWAT vans (5 stars).

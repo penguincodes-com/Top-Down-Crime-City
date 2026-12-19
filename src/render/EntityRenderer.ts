@@ -11,6 +11,8 @@ import type {
 } from "../entities/ProjectileState.ts";
 import type { PlayerState } from "../entities/types.ts";
 import type { VehicleState } from "../entities/VehicleState.ts";
+import type { MissionTargetEntity } from "../missions/MissionTypes.ts";
+import type { PickupState } from "../systems/PickupSystem.ts";
 import { getVehicleSpec } from "../systems/TrafficSystem.ts";
 
 export class EntityRenderer {
@@ -24,6 +26,9 @@ export class EntityRenderer {
   private readonly fxPool: Phaser.GameObjects.Sprite[] = [];
   private readonly spikePool: Phaser.GameObjects.Sprite[] = [];
   private readonly roadblockPool: Phaser.GameObjects.Rectangle[] = [];
+  private readonly pickupPool: Phaser.GameObjects.Sprite[] = [];
+  private missionMarkerSprite: Phaser.GameObjects.Sprite | null = null;
+  private missionTargetSprite: Phaser.GameObjects.Sprite | null = null;
   private activePedSprites = 0;
   private activePoliceSprites = 0;
   private activeVehSprites = 0;
@@ -81,6 +86,20 @@ export class EntityRenderer {
       .sprite(0, 0, "atlas", "helicopter_rotor")
       .setDepth(31)
       .setVisible(false);
+    for (let i = 0; i < 48; i++) {
+      const s = this.scene.add.sprite(0, 0, "atlas", "pickup_cash");
+      s.setDepth(7).setVisible(false);
+      this.pickupPool.push(s);
+    }
+    this.missionMarkerSprite = this.scene.add
+      .sprite(0, 0, "atlas", "mission_marker")
+      .setDepth(6)
+      .setVisible(false);
+    this.missionTargetSprite = this.scene.add
+      .sprite(0, 0, "atlas", "swat_down_idle_0")
+      .setDepth(9)
+      .setTint(0xff6b52)
+      .setVisible(false);
   }
 
   initPlayer(player: PlayerState): void {
@@ -96,13 +115,18 @@ export class EntityRenderer {
     this.playerSprite.setDepth(10);
   }
 
-  syncPlayer(player: PlayerState): void {
+  syncPlayer(player: PlayerState, outfitTint = 0xffffff): void {
     if (!this.playerSprite) return;
     this.playerSprite.setPosition(player.x, player.y);
     this.playerSprite.setVisible(player.vehicleId === null);
     this.playerSprite.setRotation(
       player.knockedDownTimer > 0 ? Math.PI * 0.5 : 0,
     );
+    if (outfitTint === 0xffffff) {
+      this.playerSprite.clearTint();
+    } else {
+      this.playerSprite.setTint(outfitTint);
+    }
 
     let pose = "idle_0";
     if (player.anim === "attack") {
@@ -280,6 +304,57 @@ export class EntityRenderer {
     this.activeFxSprites = fIdx;
   }
 
+  syncPickupsAndMission(
+    pickups: ReadonlySet<PickupState>,
+    markerX: number | null,
+    markerY: number | null,
+    target: MissionTargetEntity | null,
+    pulseTime: number,
+  ): void {
+    let idx = 0;
+    for (const p of pickups) {
+      if (idx >= this.pickupPool.length) break;
+      const s = this.pickupPool[idx++]!;
+      const frame =
+        p.kind === "cash"
+          ? "pickup_cash"
+          : p.kind === "medkit"
+            ? "pickup_medkit"
+            : p.kind === "ammo"
+              ? "pickup_ammo"
+              : "pickup_weapon";
+      s.setPosition(p.x, p.y + Math.sin(pulseTime * 4 + p.id) * 2).setVisible(
+        true,
+      );
+      if (s.frame.name !== frame) s.setFrame(frame);
+    }
+    for (let i = idx; i < this.pickupPool.length; i++) {
+      this.pickupPool[i]!.setVisible(false);
+    }
+
+    if (this.missionMarkerSprite) {
+      if (markerX !== null && markerY !== null) {
+        const scale = 1 + Math.sin(pulseTime * 5) * 0.15;
+        this.missionMarkerSprite
+          .setPosition(markerX, markerY)
+          .setScale(scale)
+          .setVisible(true);
+      } else {
+        this.missionMarkerSprite.setVisible(false);
+      }
+    }
+
+    if (this.missionTargetSprite) {
+      if (target && target.hp > 0) {
+        this.missionTargetSprite
+          .setPosition(target.x, target.y)
+          .setVisible(true);
+      } else {
+        this.missionTargetSprite.setVisible(false);
+      }
+    }
+  }
+
   getDrawCallEstimate(): number {
     const anySprites =
       (this.playerSprite?.visible ? 1 : 0) +
@@ -310,5 +385,11 @@ export class EntityRenderer {
     this.fxPool.length = 0;
     this.spikePool.length = 0;
     this.roadblockPool.length = 0;
+    for (const p of this.pickupPool) p.destroy();
+    this.pickupPool.length = 0;
+    this.missionMarkerSprite?.destroy();
+    this.missionTargetSprite?.destroy();
+    this.missionMarkerSprite = null;
+    this.missionTargetSprite = null;
   }
 }

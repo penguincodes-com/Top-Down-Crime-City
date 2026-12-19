@@ -1,0 +1,281 @@
+[
+  {
+    "id": "m1_welcome_run",
+    "title": "Corner Pickup",
+    "giver": "Sal",
+    "district": "downtown",
+    "description": "Grab Sal's drop ledger near the central block and bring it back before the timer runs out.",
+    "prerequisites": { "minReputation": 0 },
+    "timeLimit": 90,
+    "failConditions": ["time_expired", "player_arrested", "player_died"],
+    "reward": { "cash": 350, "reputation": 10 },
+    "steps": [
+      {
+        "type": "goToLocation",
+        "tx": 71,
+        "ty": 54,
+        "radiusTiles": 2.5,
+        "label": "Head east to Central Avenue corner"
+      },
+      {
+        "type": "pickUpItem",
+        "tx": 73,
+        "ty": 54,
+        "radiusTiles": 2.0,
+        "itemLabel": "Sal's Ledger",
+        "label": "Pick up Sal's Ledger"
+      },
+      {
+        "type": "deliverItem",
+        "tx": 59,
+        "ty": 53,
+        "radiusTiles": 2.5,
+        "itemLabel": "Sal's Ledger",
+        "label": "Deliver the ledger back to Downtown Plaza"
+      }
+    ]
+  },
+  {
+    "id": "m2_hot_wheels",
+    "title": "Hot Wheels",
+    "giver": "Sal",
+    "district": "downtown",
+    "description": "Boost a ride from the streets and deliver it intact to the Docks Chop Shop.",
+    "prerequisites": { "minReputation": 0 },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 600, "reputation": 12 },
+    "steps": [
+      {
+        "type": "goToLocation",
+        "tx": 55,
+        "ty": 70,
+        "radiusTiles": 3.0,
+        "label": "Locate a vehicle along South Avenue"
+      },
+      {
+        "type": "driveVehicleTo",
+        "tx": 51,
+        "ty": 134,
+        "radiusTiles": 3.5,
+        "label": "Drive any stolen vehicle to the Docks Chop Shop"
+      }
+    ]
+  },
+  {
+    "id": "m3_debt_collector",
+    "title": "Debt Collector",
+    "giver": "Vinnie",
+    "district": "downtown",
+    "description": "Take out a rival enforcer hanging near North Plaza and recover the cash briefcase.",
+    "prerequisites": { "minReputation": 5 },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 800, "reputation": 12 },
+    "steps": [
+      {
+        "type": "goToLocation",
+        "tx": 39,
+        "ty": 38,
+        "radiusTiles": 4.0,
+        "label": "Travel northwest to North Plaza"
+      },
+      {
+        "type": "eliminateTarget",
+        "tx": 39,
+        "ty": 35,
+        "targetName": "Rival Enforcer",
+        "hp": 90,
+        "armed": true,
+        "label": "Eliminate the Rival Enforcer"
+      },
+      {
+        "type": "pickUpItem",
+        "tx": 39,
+        "ty": 35,
+        "radiusTiles": 2.0,
+        "itemLabel": "Cash Briefcase",
+        "label": "Collect the dropped Cash Briefcase"
+      },
+      {
+        "type": "deliverItem",
+        "tx": 59,
+        "ty": 53,
+        "radiusTiles": 2.5,
+        "itemLabel": "Cash Briefcase",
+        "label": "Return the briefcase to Downtown Plaza"
+      }
+    ]
+  },
+  {
+    "id": "m4_suburban_drop",
+    "title": "Express Courier",
+    "giver": "Elena",
+    "district": "residential",
+    "description": "Make a high-speed package drop across the Residential parks under a tight 75-second deadline.",
+    "prerequisites": { "minReputation": 10 },
+    "timeLimit": 75,
+    "failConditions": ["time_expired", "player_arrested", "player_died"],
+    "reward": { "cash": 750, "reputation": 10 },
+    "steps": [
+      {
+        "type": "pickUpItem",
+        "tx": 131,
+        "ty": 54,
+        "radiusTiles": 2.5,
+        "itemLabel": "Courier Parcel",
+        "label": "Pick up the parcel outside SubUrban Threads"
+      },
+      {
+        "type": "deliverItem",
+        "tx": 167,
+        "ty": 70,
+        "radiusTiles": 3.0,
+        "itemLabel": "Courier Parcel",
+        "label": "Deliver the parcel to East Residential"
+      }
+    ]
+  },
+  {
+    "id": "m5_heat_check",
+    "title": "Shake the Heat",
+    "giver": "Vinnie",
+    "district": "downtown",
+    "description": "Grab stolen police plates to trigger an immediate response, then lose all police heat.",
+    "prerequisites": { "minReputation": 15 },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 1100, "reputation": 15 },
+    "steps": [
+      {
+        "type": "pickUpItem",
+        "tx": 76,
+        "ty": 38,
+        "radiusTiles": 2.5,
+        "itemLabel": "Police Plates",
+        "grantStars": 2,
+        "label": "Snatch the Police Plates near the Precinct"
+      },
+      {
+        "type": "escapeWantedLevel",
+        "targetStars": 0,
+        "label": "Escape police line of sight until your wanted level clears"
+      }
+    ]
+  },
+  {
+    "id": "m6_warehouse_raid",
+    "title": "Warehouse Raid",
+    "giver": "Kowalski",
+    "district": "industrial",
+    "description": "Hit the Industrial cargo depot, eliminate the foreman, survive the backup ambush, and disappear.",
+    "prerequisites": { "minReputation": 15 },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 1400, "reputation": 15 },
+    "steps": [
+      {
+        "type": "goToLocation",
+        "tx": 71,
+        "ty": 150,
+        "radiusTiles": 3.5,
+        "label": "Infiltrate the Industrial cargo avenue"
+      },
+      {
+        "type": "eliminateTarget",
+        "tx": 73,
+        "ty": 150,
+        "targetName": "Dock Foreman",
+        "hp": 120,
+        "armed": true,
+        "label": "Eliminate the Dock Foreman"
+      },
+      {
+        "type": "survive",
+        "durationSec": 15,
+        "grantStars": 2,
+        "label": "Survive the police response for 15 seconds"
+      },
+      {
+        "type": "escapeWantedLevel",
+        "targetStars": 0,
+        "label": "Lose the police pursuit"
+      }
+    ]
+  },
+  {
+    "id": "m7_harbor_intel",
+    "title": "Pier Reconnaissance",
+    "giver": "Elena",
+    "district": "harbor",
+    "description": "Sneak onto Harbor Pier 1, snap a reconnaissance photo of the manifest, and deliver it to Elena.",
+    "prerequisites": { "minReputation": 25 },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 1600, "reputation": 15 },
+    "steps": [
+      {
+        "type": "goToLocation",
+        "tx": 151,
+        "ty": 136,
+        "radiusTiles": 3.0,
+        "label": "Head south to Harbor Pier 1"
+      },
+      {
+        "type": "takePhoto",
+        "tx": 151,
+        "ty": 154,
+        "radiusTiles": 2.5,
+        "label": "Move onto the pier end and press [Space] or [E] to photograph manifest"
+      },
+      {
+        "type": "deliverItem",
+        "tx": 131,
+        "ty": 118,
+        "radiusTiles": 3.0,
+        "itemLabel": "Manifest Photo",
+        "label": "Deliver the photo to Harbor Repair contact"
+      }
+    ]
+  },
+  {
+    "id": "m8_heist_finale",
+    "title": "Harbor Gold Heist",
+    "giver": "Sal",
+    "district": "harbor",
+    "description": "Take down the Harbor Vault Guard, grab the gold bullion, race back to Downtown Lockup, and evade a 3-star response.",
+    "prerequisites": {
+      "minReputation": 35,
+      "completedMissions": ["m2_hot_wheels"]
+    },
+    "failConditions": ["player_arrested", "player_died"],
+    "reward": { "cash": 3000, "reputation": 25 },
+    "steps": [
+      {
+        "type": "eliminateTarget",
+        "tx": 175,
+        "ty": 144,
+        "targetName": "Vault Guard",
+        "hp": 150,
+        "armed": true,
+        "label": "Neutralize the Vault Guard on Harbor Pier 2"
+      },
+      {
+        "type": "pickUpItem",
+        "tx": 175,
+        "ty": 144,
+        "radiusTiles": 2.5,
+        "itemLabel": "Gold Bullion",
+        "grantStars": 3,
+        "label": "Seize the Gold Bullion"
+      },
+      {
+        "type": "driveVehicleTo",
+        "tx": 35,
+        "ty": 79,
+        "radiusTiles": 4.0,
+        "label": "Drive the loot to Downtown Lockup Garage"
+      },
+      {
+        "type": "escapeWantedLevel",
+        "targetStars": 0,
+        "label": "Shake the 3-star police chase to secure the score"
+      }
+    ]
+  }
+]

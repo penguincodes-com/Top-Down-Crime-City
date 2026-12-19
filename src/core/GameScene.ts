@@ -10,28 +10,39 @@ import type { PlayerState } from "../entities/types.ts";
 import { EntityRenderer } from "../render/EntityRenderer.ts";
 import { LightingRenderer } from "../render/LightingRenderer.ts";
 import { WorldRenderer } from "../render/WorldRenderer.ts";
+import { MissionRunner } from "../missions/MissionRunner.ts";
 import { CombatSystem, getWeaponSpec } from "../systems/CombatSystem.ts";
 import { DayNightSystem } from "../systems/DayNightSystem.ts";
+import { EconomySystem } from "../systems/EconomySystem.ts";
 import { updatePlayerOnFoot } from "../systems/MovementSystem.ts";
 import { PedestrianSystem } from "../systems/PedestrianSystem.ts";
+import { PickupSystem } from "../systems/PickupSystem.ts";
 import { PoliceSystem } from "../systems/PoliceSystem.ts";
 import { TrafficLightSystem } from "../systems/TrafficLightSystem.ts";
 import { TrafficSystem } from "../systems/TrafficSystem.ts";
 import {
   findVehicleById,
+  GarageStorage,
   pxPerSecToKmh,
   tryEnterOrExitVehicle,
   updatePlayerVehicle,
 } from "../systems/VehicleSystem.ts";
 import { WantedSystem } from "../systems/WantedSystem.ts";
 import { DebugOverlay } from "../ui/DebugOverlay.ts";
+import { ShopContactPanel } from "../ui/ShopContactPanel.ts";
 import { ChunkStreamer } from "../world/ChunkStreamer.ts";
-import type { CityMetadata } from "../world/CityMeta.ts";
+import type { BuildingInfo, CityMetadata } from "../world/CityMeta.ts";
 import {
   createWorldGridFromTiled,
   type WorldGrid,
 } from "../world/WorldGrid.ts";
-import { CHUNK_TILES, TILE_SIZE, worldToTile } from "../utils/math.ts";
+import {
+  CHUNK_TILES,
+  clamp,
+  distance,
+  TILE_SIZE,
+  worldToTile,
+} from "../utils/math.ts";
 
 const CITY_META = cityMetaRaw as CityMetadata;
 
@@ -47,6 +58,10 @@ declare global {
       getCombat: () => CombatSystem;
       getPolice: () => PoliceSystem;
       getWanted: () => WantedSystem;
+      getEconomy: () => EconomySystem;
+      getMissions: () => MissionRunner;
+      getGarage: () => GarageStorage;
+      getPickups: () => PickupSystem;
     };
   }
 }
@@ -69,10 +84,21 @@ export class GameScene extends Phaser.Scene {
   private combatSystem!: CombatSystem;
   private policeSystem!: PoliceSystem;
   private wantedSystem!: WantedSystem;
+  private economySystem!: EconomySystem;
+  private pickupSystem!: PickupSystem;
+  private missionRunner!: MissionRunner;
+  private garageStorage!: GarageStorage;
   private player!: PlayerState;
   private debugOverlay: DebugOverlay | null = null;
+  private modalPanel: ShopContactPanel | null = null;
   private hudStrip: HTMLDivElement | null = null;
+  private missionHudEl: HTMLDivElement | null = null;
+  private contextPromptEl: HTMLDivElement | null = null;
+  private waypointArrowEl: HTMLDivElement | null = null;
+  private toastStackEl: HTMLDivElement | null = null;
+  private actionsBarEl: HTMLDivElement | null = null;
   private paused = false;
+  private elapsedRealSec = 0;
 
   constructor() {
     super({ key: "GameScene" });
@@ -125,11 +151,15 @@ export class GameScene extends Phaser.Scene {
     this.combatSystem = new CombatSystem();
     this.policeSystem = new PoliceSystem();
     this.wantedSystem = new WantedSystem(balanceData.wanted);
+    this.economySystem = new EconomySystem();
+    this.pickupSystem = new PickupSystem();
+    this.missionRunner = new MissionRunner();
+    this.garageStorage = new GarageStorage();
 
     this.eventsBus.on("crime:committed", (evt) => {
       if (!evt.perpetratorIsPlayer) return;
       const vis = this.dayNight.getState().visibilityMultiplier;
-      this.wantedSystem.reportCrime(
+      const escalated = this.wantedSystem.reportCrime(
         evt.type,
         evt.x,
         evt.y,
@@ -140,6 +170,30 @@ export class GameScene extends Phaser.Scene {
         vis,
         this.eventsBus,
       );
+      if (evt.type === "kill_civilian" || evt.type === "car_theft") {
+        this.pickupSystem.spawn("cash", evt.x + 8, evt.y + 8, 35);
+      }
+      if (escalated) {
+        this.economySystem.addReputation(
+          this.player,
+          balanceData.economy.crimeRepGain,
+          this.eventsBus,
+        );
+      }
+    });
+
+    this.eventsBus.on("wanted:changed", ({ stars, previousStars, reason }) => {
+      if (stars === 0 && previousStars > 0 && reason === "evaded") {
+        this.economySystem.addReputation(this.player, 2, this.eventsBus);
+        this.eventsBus.emit("ui:toast", {
+          text: "Escaped Police! +2 Reputation",
+          tone: "success",
+        });
+      }
+    });
+
+    this.eventsBus.on("ui:toast", ({ text }) => {
+      this.pushToast(text);
     });
 
     const spawnObj = this.worldGrid.spawns.find(
@@ -152,6 +206,11 @@ export class GameScene extends Phaser.Scene {
       ? spawnObj.y
       : CITY_META.spawnTile.ty * TILE_SIZE + 16;
     this.player = createInitialPlayerState(spawnX, spawnY);
+
+    // Seed initial street pickups near Downtown Plaza
+    this.pickupSystem.spawn("cash", spawnX + 80, spawnY + 40, 50);
+    this.pickupSystem.spawn("ammo", spawnX - 96, spawnY + 32, 24);
+    this.pickupSystem.spawn("medkit", spawnX + 64, spawnY - 48, 1);
 
     this.entityRenderer.initPools(
       this.pedestrianSystem.maxActive,
@@ -181,10 +240,42 @@ export class GameScene extends Phaser.Scene {
     const uiRoot = document.getElementById("ui-root");
     if (uiRoot) {
       this.debugOverlay = new DebugOverlay(uiRoot);
+      this.modalPanel = new ShopContactPanel(uiRoot);
+
       this.hudStrip = document.createElement("div");
       this.hudStrip.id = "m1-hud";
       this.hudStrip.className = "hud-pill";
       uiRoot.appendChild(this.hudStrip);
+
+      this.missionHudEl = document.createElement("div");
+      this.missionHudEl.id = "mission-hud";
+      this.missionHudEl.className = "mission-hud hidden";
+      uiRoot.appendChild(this.missionHudEl);
+
+      this.contextPromptEl = document.createElement("div");
+      this.contextPromptEl.id = "context-prompt";
+      this.contextPromptEl.className = "context-prompt hidden";
+      uiRoot.appendChild(this.contextPromptEl);
+
+      this.waypointArrowEl = document.createElement("div");
+      this.waypointArrowEl.id = "waypoint-arrow";
+      this.waypointArrowEl.className = "waypoint-arrow hidden";
+      uiRoot.appendChild(this.waypointArrowEl);
+
+      this.toastStackEl = document.createElement("div");
+      this.toastStackEl.id = "toast-stack";
+      this.toastStackEl.className = "toast-stack";
+      uiRoot.appendChild(this.toastStackEl);
+
+      this.actionsBarEl = document.createElement("div");
+      this.actionsBarEl.className = "hud-actions-bar";
+      const btnMissions = document.createElement("button");
+      btnMissions.id = "btn-open-missions";
+      btnMissions.className = "btn-secondary";
+      btnMissions.textContent = "Missions (J)";
+      btnMissions.addEventListener("click", () => this.toggleMissionsModal());
+      this.actionsBarEl.appendChild(btnMissions);
+      uiRoot.appendChild(this.actionsBarEl);
     }
 
     window.__GAME_DEBUG__ = {
@@ -197,12 +288,22 @@ export class GameScene extends Phaser.Scene {
       getCombat: () => this.combatSystem,
       getPolice: () => this.policeSystem,
       getWanted: () => this.wantedSystem,
+      getEconomy: () => this.economySystem,
+      getMissions: () => this.missionRunner,
+      getGarage: () => this.garageStorage,
+      getPickups: () => this.pickupSystem,
     };
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.inputManager.detach();
       this.debugOverlay?.destroy();
+      this.modalPanel?.destroy();
       this.hudStrip?.remove();
+      this.missionHudEl?.remove();
+      this.contextPromptEl?.remove();
+      this.waypointArrowEl?.remove();
+      this.toastStackEl?.remove();
+      this.actionsBarEl?.remove();
       this.lightingRenderer.destroy();
       this.entityRenderer.destroy();
       this.worldRenderer.destroy();
@@ -210,17 +311,28 @@ export class GameScene extends Phaser.Scene {
   }
 
   override update(_time: number, deltaMs: number): void {
+    this.elapsedRealSec += deltaMs / 1000;
     const snapInput = this.inputManager.sample();
 
     if (snapInput.toggleDebugPressed) {
       const enabled = this.profiler.toggle();
       this.eventsBus.emit("game:debugToggled", { enabled });
     }
+    if (snapInput.openMissionsPressed) {
+      this.toggleMissionsModal();
+    }
     if (snapInput.pausePressed) {
-      this.paused = !this.paused;
-      this.eventsBus.emit("game:pauseToggled", { paused: this.paused });
+      if (this.modalPanel?.getIsOpen()) {
+        this.modalPanel.close();
+      } else {
+        this.paused = !this.paused;
+        this.eventsBus.emit("game:pauseToggled", { paused: this.paused });
+      }
     }
     this.inputManager.consumeUiActions();
+
+    const modalOpen = Boolean(this.modalPanel?.getIsOpen());
+    const simPaused = this.paused || modalOpen;
 
     const cam = this.cameras.main;
     const chunkDiff = this.chunkStreamer.update(
@@ -235,7 +347,8 @@ export class GameScene extends Phaser.Scene {
 
     const simStart = performance.now();
     let simSteps = 0;
-    if (!this.paused) {
+    const nearbyFacility = this.findNearbyFacility();
+    if (!simPaused) {
       const camCenterX = cam.scrollX + cam.width * 0.5;
       const camCenterY = cam.scrollY + cam.height * 0.5;
 
@@ -255,14 +368,17 @@ export class GameScene extends Phaser.Scene {
       const stepInput = { ...snapInput };
       const tickRes = this.fixedLoop.tick(deltaMs / 1000, (dt) => {
         if (stepInput.interactPressed) {
-          tryEnterOrExitVehicle(
-            this.player,
-            this.trafficSystem,
-            this.pedestrianSystem,
-            this.worldGrid,
-            this.eventsBus,
-            balanceData.vehicles,
-          );
+          const handledFacility = this.handleFacilityInteract(nearbyFacility);
+          if (!handledFacility) {
+            tryEnterOrExitVehicle(
+              this.player,
+              this.trafficSystem,
+              this.pedestrianSystem,
+              this.worldGrid,
+              this.eventsBus,
+              balanceData.vehicles,
+            );
+          }
         }
 
         if (this.player.vehicleId !== null) {
@@ -288,7 +404,10 @@ export class GameScene extends Phaser.Scene {
           );
         }
 
-        const policeTargets = this.policeSystem.getCombatTargets();
+        const extraTargets = [
+          ...this.policeSystem.getCombatTargets(),
+          ...this.missionRunner.getCombatTargets(),
+        ];
         this.combatSystem.updatePlayerCombat(
           this.player,
           stepInput,
@@ -296,7 +415,7 @@ export class GameScene extends Phaser.Scene {
           aimWorldY,
           this.pedestrianSystem,
           this.eventsBus,
-          policeTargets,
+          extraTargets,
           dt,
         );
         this.combatSystem.updateProjectilesAndEffects(
@@ -305,9 +424,27 @@ export class GameScene extends Phaser.Scene {
           this.player,
           this.pedestrianSystem,
           this.trafficSystem,
-          policeTargets,
+          extraTargets,
           this.eventsBus,
         );
+
+        this.pickupSystem.update(
+          dt,
+          this.player,
+          this.economySystem,
+          this.combatSystem,
+          this.eventsBus,
+        );
+        this.missionRunner.update(
+          dt,
+          this.player,
+          stepInput,
+          this.worldGrid,
+          this.combatSystem,
+          this.economySystem,
+          this.eventsBus,
+        );
+        this.economySystem.updateSideJob(dt, this.player, this.eventsBus);
 
         this.trafficLights.update(dt);
         this.dayNight.update(dt);
@@ -358,6 +495,10 @@ export class GameScene extends Phaser.Scene {
         );
 
         if (policeRes.shouldArrestPlayer || this.player.hp <= 0) {
+          this.missionRunner.notifyArrestedOrDied(
+            policeRes.shouldArrestPlayer,
+            this.eventsBus,
+          );
           this.wantedSystem.arrestOrHospitalizePlayer(
             this.player,
             CITY_META.buildings,
@@ -397,7 +538,15 @@ export class GameScene extends Phaser.Scene {
       cam.width,
       cam.height,
     );
-    this.entityRenderer.syncPlayer(this.player);
+    const objective = this.missionRunner.getObjectiveView();
+    const sideJob = this.economySystem.getActiveSideJob();
+    const markerX = objective?.targetX ?? sideJob?.targetX ?? null;
+    const markerY = objective?.targetY ?? sideJob?.targetY ?? null;
+
+    this.entityRenderer.syncPlayer(
+      this.player,
+      this.economySystem.getOutfitTint(),
+    );
     this.entityRenderer.syncPedestrians(this.pedestrianSystem.pool.active);
     this.entityRenderer.syncPolice(
       this.policeSystem.officers.active,
@@ -411,6 +560,13 @@ export class GameScene extends Phaser.Scene {
     this.entityRenderer.syncProjectilesAndEffects(
       this.combatSystem.projectiles.active,
       this.combatSystem.effects,
+    );
+    this.entityRenderer.syncPickupsAndMission(
+      this.pickupSystem.pool.active,
+      markerX,
+      markerY,
+      this.missionRunner.getActiveTarget(),
+      this.elapsedRealSec,
     );
     this.lightingRenderer.update(
       dayNightState,
@@ -448,9 +604,188 @@ export class GameScene extends Phaser.Scene {
       dayNightState.formattedTime,
       dayNightState.phase,
     );
+    this.updateMissionAndPrompts(nearbyFacility, markerX, markerY, cam);
     if (simSteps > 0) {
       this.inputManager.endFrame();
     }
+  }
+
+  private toggleMissionsModal(): void {
+    if (!this.modalPanel) return;
+    if (this.modalPanel.getIsOpen()) {
+      this.modalPanel.close();
+    } else {
+      this.modalPanel.openMissions(
+        this.player,
+        this.missionRunner,
+        this.economySystem,
+        this.worldGrid,
+        this.eventsBus,
+      );
+    }
+  }
+
+  private findNearbyFacility(): BuildingInfo | null {
+    const maxDist = 2.6 * TILE_SIZE;
+    let best: BuildingInfo | null = null;
+    let bestDist = Infinity;
+    for (const b of CITY_META.buildings) {
+      if (
+        b.role !== "shop_weapons" &&
+        b.role !== "shop_clothing" &&
+        b.role !== "shop_repair" &&
+        b.role !== "garage" &&
+        b.role !== "chop_shop"
+      ) {
+        continue;
+      }
+      const dx = b.doorTile.tx * TILE_SIZE + 16;
+      const dy = (b.doorTile.ty + 1) * TILE_SIZE + 16;
+      const d = distance(this.player.x, this.player.y, dx, dy);
+      if (d <= maxDist && d < bestDist) {
+        bestDist = d;
+        best = b;
+      }
+    }
+    return best;
+  }
+
+  private handleFacilityInteract(facility: BuildingInfo | null): boolean {
+    if (!facility) return false;
+    const inCar = this.player.vehicleId !== null;
+    if (
+      inCar &&
+      facility.role !== "shop_repair" &&
+      facility.role !== "garage" &&
+      facility.role !== "chop_shop"
+    ) {
+      return false;
+    }
+
+    if (facility.role === "chop_shop") {
+      if (!inCar) return false;
+      const res = this.economySystem.sellVehicleAtChopShop(
+        this.player,
+        this.trafficSystem,
+        this.eventsBus,
+      );
+      this.eventsBus.emit("ui:toast", {
+        text: res.message,
+        tone: res.ok ? "success" : "warn",
+      });
+      return true;
+    }
+
+    if (facility.role === "garage") {
+      this.modalPanel?.openGarage(
+        facility.doorTile.tx * TILE_SIZE + 16,
+        (facility.doorTile.ty + 1) * TILE_SIZE + 16,
+        this.player,
+        this.garageStorage,
+        this.trafficSystem,
+        this.eventsBus,
+      );
+      return true;
+    }
+
+    this.modalPanel?.openShop(
+      facility.role,
+      this.player,
+      this.combatSystem,
+      this.economySystem,
+      this.trafficSystem,
+      this.eventsBus,
+    );
+    return true;
+  }
+
+  private updateMissionAndPrompts(
+    facility: BuildingInfo | null,
+    markerX: number | null,
+    markerY: number | null,
+    cam: Phaser.Cameras.Scene2D.Camera,
+  ): void {
+    const obj = this.missionRunner.getObjectiveView();
+    const side = this.economySystem.getActiveSideJob();
+
+    if (this.missionHudEl) {
+      if (obj) {
+        const timerStr =
+          obj.timeRemainingSec !== null
+            ? ` · ${Math.ceil(obj.timeRemainingSec)}s`
+            : "";
+        this.missionHudEl.innerHTML = `<strong>${obj.title}</strong> (${obj.stepIndex + 1}/${obj.totalSteps}${timerStr})<br>${obj.description}`;
+        this.missionHudEl.classList.remove("hidden");
+      } else if (side) {
+        this.missionHudEl.innerHTML = `<strong>${side.label}</strong> (${Math.ceil(side.timeRemainingSec)}s)<br>Reach destination ($${side.rewardCash})`;
+        this.missionHudEl.classList.remove("hidden");
+      } else {
+        this.missionHudEl.classList.add("hidden");
+      }
+    }
+
+    if (this.contextPromptEl) {
+      if (facility) {
+        const label =
+          facility.role === "chop_shop"
+            ? this.player.vehicleId !== null
+              ? "[E] Sell Vehicle at Chop Shop"
+              : "Bring a stolen vehicle here to sell"
+            : facility.role === "garage"
+              ? `[E] Open ${facility.label} (${this.garageStorage.getStored().length}/3)`
+              : `[E] Enter ${facility.label}`;
+        this.contextPromptEl.textContent = label;
+        this.contextPromptEl.classList.remove("hidden");
+      } else {
+        this.contextPromptEl.classList.add("hidden");
+      }
+    }
+
+    if (this.waypointArrowEl) {
+      if (markerX !== null && markerY !== null) {
+        const sx = markerX - cam.scrollX;
+        const sy = markerY - cam.scrollY;
+        const offScreen =
+          sx < 24 || sx > cam.width - 24 || sy < 24 || sy > cam.height - 24;
+        if (offScreen) {
+          const cx = cam.width * 0.5;
+          const cy = cam.height * 0.5;
+          const ang = Math.atan2(sy - cy, sx - cx);
+          const margin = 36;
+          const ex = clamp(
+            cx + Math.cos(ang) * (cx - margin),
+            margin,
+            cam.width - margin,
+          );
+          const ey = clamp(
+            cy + Math.sin(ang) * (cy - margin),
+            margin,
+            cam.height - margin,
+          );
+          this.waypointArrowEl.style.left = `${(ex / cam.width) * 100}%`;
+          this.waypointArrowEl.style.top = `${(ey / cam.height) * 100}%`;
+          this.waypointArrowEl.style.transform = `translate(-50%, -50%) rotate(${(ang * 180) / Math.PI}deg)`;
+          this.waypointArrowEl.textContent = "➤";
+          this.waypointArrowEl.classList.remove("hidden");
+        } else {
+          this.waypointArrowEl.classList.add("hidden");
+        }
+      } else {
+        this.waypointArrowEl.classList.add("hidden");
+      }
+    }
+  }
+
+  private pushToast(text: string): void {
+    if (!this.toastStackEl) return;
+    const item = document.createElement("div");
+    item.className = "toast-item";
+    item.textContent = text;
+    this.toastStackEl.appendChild(item);
+    while (this.toastStackEl.children.length > 4) {
+      this.toastStackEl.firstElementChild?.remove();
+    }
+    setTimeout(() => item.remove(), 3200);
   }
 
   private updateMinimalHud(day: number, timeStr: string, phase: string): void {

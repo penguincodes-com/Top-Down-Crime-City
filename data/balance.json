@@ -39,5 +39,27 @@
     "safeExitSpeedKmh": 5,
     "unsafeExitDamage": 12,
     "pedKnockdownRecoverySec": 3
+  },
+  "economy": {
+    "chopShopMultiplier": 1.0,
+    "chopShopRepGain": 3,
+    "crimeRepGain": 1,
+    "repairCost": 120,
+    "resprayCost": 350,
+    "deliveryReward": 280,
+    "taxiReward": 240,
+    "districtUnlockRep": {
+      "downtown": 0,
+      "residential": 0,
+      "industrial": 15,
+      "harbor": 35
+    },
+    "vehicleUnlockRep": {
+      "compact": 0,
+      "sedan": 0,
+      "van": 10,
+      "motorcycle": 20,
+      "sports": 30
+    }
   }
 }

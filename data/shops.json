@@ -1,0 +1,124 @@
+{
+  "shop_weapons": {
+    "id": "shop_weapons",
+    "title": "Ammu-Nation Downtown",
+    "items": [
+      {
+        "id": "buy_pistol",
+        "kind": "weapon",
+        "targetId": "pistol",
+        "label": "9mm Pistol",
+        "price": 300,
+        "description": "Reliable semi-auto sidearm + 24 rounds"
+      },
+      {
+        "id": "buy_smg",
+        "kind": "weapon",
+        "targetId": "smg",
+        "label": "Micro SMG",
+        "price": 900,
+        "description": "Rapid automatic fire + 60 rounds"
+      },
+      {
+        "id": "buy_shotgun",
+        "kind": "weapon",
+        "targetId": "shotgun",
+        "label": "Pump Shotgun",
+        "price": 1250,
+        "description": "5-pellet close-range spread + 18 shells"
+      },
+      {
+        "id": "buy_throwable",
+        "kind": "weapon",
+        "targetId": "throwable",
+        "label": "Frag Grenades (x2)",
+        "price": 450,
+        "description": "Timed explosive charges"
+      },
+      {
+        "id": "buy_ammo",
+        "kind": "ammo",
+        "targetId": "active",
+        "label": "Ammo Crate",
+        "price": 60,
+        "description": "Refills reserve ammo for current weapon"
+      },
+      {
+        "id": "buy_medkit",
+        "kind": "medkit",
+        "targetId": "medkit",
+        "label": "Field Medkit",
+        "price": 100,
+        "description": "Carry an extra +50 HP medkit (H)"
+      }
+    ]
+  },
+  "shop_clothing": {
+    "id": "shop_clothing",
+    "title": "SubUrban Threads",
+    "items": [
+      {
+        "id": "outfit_crimson",
+        "kind": "cosmetic",
+        "targetId": "crimson",
+        "label": "Crimson Street Jacket",
+        "price": 150,
+        "repBonus": 2,
+        "tint": "0xffffff",
+        "description": "Classic street look (+2 Rep)"
+      },
+      {
+        "id": "outfit_cobalt",
+        "kind": "cosmetic",
+        "targetId": "cobalt",
+        "label": "Cobalt Executive Suit",
+        "price": 400,
+        "repBonus": 5,
+        "tint": "0x8cc4ff",
+        "description": "Sharp Downtown tailoring (+5 Rep)"
+      },
+      {
+        "id": "outfit_midnight",
+        "kind": "cosmetic",
+        "targetId": "midnight",
+        "label": "Midnight Ops Gear",
+        "price": 650,
+        "repBonus": 8,
+        "tint": "0x9aa4b8",
+        "description": "Tactical nightwear (+8 Rep)"
+      },
+      {
+        "id": "outfit_gold",
+        "kind": "cosmetic",
+        "targetId": "gold",
+        "label": "Gold Trim Tracksuit",
+        "price": 900,
+        "repBonus": 10,
+        "tint": "0xffe49c",
+        "description": "High-roller statement (+10 Rep)"
+      }
+    ]
+  },
+  "shop_repair": {
+    "id": "shop_repair",
+    "title": "Pay & Spray Garage",
+    "items": [
+      {
+        "id": "repair_car",
+        "kind": "repair",
+        "targetId": "current",
+        "label": "Full Body & Engine Repair",
+        "price": 120,
+        "description": "Restores current vehicle to 100 HP and fixes tires"
+      },
+      {
+        "id": "respray_car",
+        "kind": "respray",
+        "targetId": "clear_heat",
+        "label": "Stealth Respray",
+        "price": 350,
+        "description": "Repairs car and drops up to 2 wanted stars"
+      }
+    ]
+  }
+}

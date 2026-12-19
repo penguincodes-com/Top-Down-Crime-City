@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 4 smoke test: city streams, player moves, triggers wanted level, steals & drives car with zero errors", async ({
+test("Milestone 5 smoke test: city streams, player moves, accepts mission, triggers wanted level, steals & drives car with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -41,6 +41,13 @@ test("Milestone 4 smoke test: city streams, player moves, triggers wanted level,
   // Toggle F3 debug overlay
   await page.keyboard.press("F3");
   await expect(page.locator("#debug-overlay")).toBeVisible();
+
+  // Open Missions panel (J), accept first mission, verify mission HUD displays objective
+  await page.keyboard.press("KeyJ");
+  await expect(page.locator("#panel-modal")).toBeVisible();
+  await page.locator('[data-start="m1_welcome_run"]').click();
+  await expect(page.locator("#mission-hud")).toBeVisible();
+  await expect(page.locator("#mission-hud")).toContainText("Corner Pickup");
 
   // Switch time to night briefly and verify radial lights activate without errors
   await page.evaluate(() => {
