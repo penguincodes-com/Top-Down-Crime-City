@@ -31,3 +31,7 @@ This log documents default decisions made throughout implementation so progress 
 ## Milestone 6: UI, Audio, and Save
 17. **Save Versioning & Migration:** Saves persist under `topdown_crime_city_save_v1` at `schemaVersion: 2`, with an explicit `v1 -> v2` migrator in `SaveSchema.ts` and separate settings storage under `topdown_crime_city_settings_v1` so volume, accessibility, and key bindings persist independently of active saves.
 18. **Browser Autoplay-Compliant Audio:** Web Audio and district ambient synth loops stay silent until the first user `pointerdown` or `keydown` unlocks the audio context, using preloaded WAV files + `AudioAdapter` decoupling so systems remain unit-testable in Node.
+
+## Milestone 7: Polish and Mobile
+19. **Rain Particle Cap & Atlas Batching:** Weather rain streaks reuse the `rain_drop` frame inside `atlas.png` via a 300-sprite pool (`WeatherRenderer`), ensuring rain renders in the same texture batch without per-frame emitter allocations.
+20. **Touch/Keyboard Auto-Switching:** `TouchControls` activates automatically on coarse-pointer / touch devices or `touchstart` events, hides automatically whenever a keyboard `keydown` occurs, and suppresses itself whenever menus or shop modals are open.

@@ -9,6 +9,7 @@ import { createInitialPlayerState } from "../entities/PlayerState.ts";
 import type { PlayerState } from "../entities/types.ts";
 import { EntityRenderer } from "../render/EntityRenderer.ts";
 import { LightingRenderer } from "../render/LightingRenderer.ts";
+import { WeatherRenderer } from "../render/WeatherRenderer.ts";
 import { WorldRenderer } from "../render/WorldRenderer.ts";
 import { MissionRunner } from "../missions/MissionRunner.ts";
 import { PhaserAudioAdapter } from "../render/PhaserAudioAdapter.ts";
@@ -36,8 +37,10 @@ import { GameHud } from "../ui/GameHud.ts";
 import { MenuController } from "../ui/MenuController.ts";
 import { Minimap } from "../ui/Minimap.ts";
 import { ShopContactPanel } from "../ui/ShopContactPanel.ts";
+import { TouchControls } from "../ui/TouchControls.ts";
 import { ChunkStreamer } from "../world/ChunkStreamer.ts";
 import type { BuildingInfo, CityMetadata } from "../world/CityMeta.ts";
+import { WeatherSystem, type WeatherType } from "../world/WeatherSystem.ts";
 import {
   createWorldGridFromTiled,
   type WorldGrid,
@@ -60,6 +63,8 @@ declare global {
       getInput: () => InputManager;
       toggleDebug: () => boolean;
       setTimeHours: (hours: number) => void;
+      setWeather: (weather: WeatherType) => void;
+      getWeather: () => WeatherSystem;
       getTraffic: () => TrafficSystem;
       getCombat: () => CombatSystem;
       getPolice: () => PoliceSystem;
@@ -84,10 +89,12 @@ export class GameScene extends Phaser.Scene {
   private worldRenderer!: WorldRenderer;
   private entityRenderer!: EntityRenderer;
   private lightingRenderer!: LightingRenderer;
+  private weatherRenderer!: WeatherRenderer;
   private worldGrid!: WorldGrid;
   private chunkStreamer!: ChunkStreamer;
   private trafficLights!: TrafficLightSystem;
   private dayNight!: DayNightSystem;
+  private weatherSystem!: WeatherSystem;
   private pedestrianSystem!: PedestrianSystem;
   private trafficSystem!: TrafficSystem;
   private combatSystem!: CombatSystem;
@@ -106,6 +113,7 @@ export class GameScene extends Phaser.Scene {
   private gameHud: GameHud | null = null;
   private minimap: Minimap | null = null;
   private menuController: MenuController | null = null;
+  private touchControls: TouchControls | null = null;
   private contextPromptEl: HTMLDivElement | null = null;
   private waypointArrowEl: HTMLDivElement | null = null;
   private toastStackEl: HTMLDivElement | null = null;
@@ -152,6 +160,10 @@ export class GameScene extends Phaser.Scene {
       this,
       balanceData.world.maxNightLights,
     );
+    this.weatherRenderer = new WeatherRenderer(
+      this,
+      balanceData.world.maxRainParticles,
+    );
 
     const rawMap = this.worldRenderer.parseTiledMap(this, "city_map");
     this.worldGrid = createWorldGridFromTiled(rawMap);
@@ -172,6 +184,9 @@ export class GameScene extends Phaser.Scene {
     this.dayNight = new DayNightSystem(
       balanceData.world.dayLengthRealMinutes,
       balanceData.world.nightVisibilityMultiplier,
+    );
+    this.weatherSystem = new WeatherSystem(
+      balanceData.world.rainVehicleSpeedMultiplier,
     );
     this.pedestrianSystem = new PedestrianSystem();
     this.trafficSystem = new TrafficSystem();
@@ -284,6 +299,7 @@ export class GameScene extends Phaser.Scene {
     );
     this.entityRenderer.initPlayer(this.player);
     this.lightingRenderer.init();
+    this.weatherRenderer.init();
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.worldGrid.widthPx, this.worldGrid.heightPx);
@@ -314,6 +330,7 @@ export class GameScene extends Phaser.Scene {
       );
       this.minimap = new Minimap(uiRoot);
       this.minimap.initBaseMap(this.worldGrid);
+      this.touchControls = new TouchControls(uiRoot, this.inputManager);
 
       this.contextPromptEl = document.createElement("div");
       this.contextPromptEl.id = "context-prompt";
@@ -370,6 +387,8 @@ export class GameScene extends Phaser.Scene {
       getInput: () => this.inputManager,
       toggleDebug: () => this.profiler.toggle(),
       setTimeHours: (h: number) => this.dayNight.setTime(h),
+      setWeather: (w: WeatherType) => this.weatherSystem.setWeather(w),
+      getWeather: () => this.weatherSystem,
       getTraffic: () => this.trafficSystem,
       getCombat: () => this.combatSystem,
       getPolice: () => this.policeSystem,
@@ -391,10 +410,12 @@ export class GameScene extends Phaser.Scene {
       this.modalPanel?.destroy();
       this.gameHud?.destroy();
       this.minimap?.destroy();
+      this.touchControls?.destroy();
       this.menuController?.destroy();
       this.contextPromptEl?.remove();
       this.waypointArrowEl?.remove();
       this.toastStackEl?.remove();
+      this.weatherRenderer.destroy();
       this.lightingRenderer.destroy();
       this.entityRenderer.destroy();
       this.worldRenderer.destroy();
@@ -481,6 +502,7 @@ export class GameScene extends Phaser.Scene {
           }
         }
 
+        const weatherState = this.weatherSystem.getState();
         if (this.player.vehicleId !== null) {
           updatePlayerVehicle(
             this.player,
@@ -491,7 +513,7 @@ export class GameScene extends Phaser.Scene {
             stepInput,
             balanceData.vehicles,
             dt,
-            1,
+            weatherState.vehicleSpeedMultiplier,
             this.policeSystem.roadblocks,
           );
         } else {
@@ -548,6 +570,7 @@ export class GameScene extends Phaser.Scene {
 
         this.trafficLights.update(dt);
         this.dayNight.update(dt);
+        this.weatherSystem.update(dt);
         const vis = this.dayNight.getState().visibilityMultiplier;
         this.pedestrianSystem.update(
           dt,
@@ -692,11 +715,18 @@ export class GameScene extends Phaser.Scene {
       cam.width,
       cam.height,
     );
+    this.weatherRenderer.update(
+      deltaMs / 1000,
+      this.weatherSystem.getState(),
+      cam.width,
+      cam.height,
+    );
 
     const drawCalls =
       this.worldRenderer.getDrawCallEstimate() +
       this.entityRenderer.getDrawCallEstimate() +
-      this.lightingRenderer.getDrawCallEstimate();
+      this.lightingRenderer.getDrawCallEstimate() +
+      (this.weatherRenderer.getActiveCount() > 0 ? 1 : 0);
     this.profiler.recordFrame(deltaMs, simTimeMs);
     this.profiler.setCounts({
       drawCalls,
@@ -717,6 +747,7 @@ export class GameScene extends Phaser.Scene {
     const showHud = !menuBlocking;
     this.gameHud?.setVisible(showHud);
     this.minimap?.setVisible(showHud);
+    this.touchControls?.setSuppressed(!showHud || modalOpen);
     if (showHud) {
       const district = this.worldGrid.getDistrictAtTile(
         worldToTile(this.player.x),

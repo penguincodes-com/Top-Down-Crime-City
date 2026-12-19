@@ -7,6 +7,7 @@ import { TrafficLightSystem } from "../../src/systems/TrafficLightSystem.ts";
 import { TrafficSystem } from "../../src/systems/TrafficSystem.ts";
 import { TILE_SIZE, tileToWorldCenter } from "../../src/utils/math.ts";
 import { ChunkStreamer } from "../../src/world/ChunkStreamer.ts";
+import { WeatherSystem } from "../../src/world/WeatherSystem.ts";
 import { createWorldGrid } from "../../src/world/WorldGrid.ts";
 
 function makeOpenGrid(w = 48, h = 48) {
@@ -196,5 +197,18 @@ describe("ChunkStreamer, TrafficLights, DayNight, Pedestrians, and Traffic", () 
     }
     // Follower should have slowed/stopped before getting within 2 tiles of lead car
     expect(follower.speed).toBeLessThan(10);
+  });
+
+  it("WeatherSystem transitions into rain and applies vehicle speed multiplier", () => {
+    const weather = new WeatherSystem(0.88);
+    expect(weather.getState().type).toBe("clear");
+    expect(weather.getState().vehicleSpeedMultiplier).toBe(1.0);
+
+    weather.setWeather("rain");
+    for (let i = 0; i < 60; i++) weather.update(0.1);
+    const st = weather.getState();
+    expect(st.type).toBe("rain");
+    expect(st.intensity).toBeCloseTo(1.0, 2);
+    expect(st.vehicleSpeedMultiplier).toBeCloseTo(0.88, 2);
   });
 });

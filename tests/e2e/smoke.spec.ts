@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Milestone 6 smoke test: Main menu, full HUD & minimap, gameplay, save & reload continue with zero errors", async ({
+test("Milestone 7 smoke test: Main menu, full HUD & minimap, gameplay, save & reload continue with zero errors", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];

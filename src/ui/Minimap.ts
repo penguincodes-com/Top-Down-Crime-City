@@ -33,6 +33,52 @@ export class Minimap {
     this.container.appendChild(this.canvas);
     this.container.appendChild(this.zoomBadge);
     parent.appendChild(this.container);
+
+    // Pinch zoom on touch devices & wheel zoom on minimap
+    let lastPinchDist = 0;
+    this.container.addEventListener(
+      "wheel",
+      (e) => {
+        e.stopPropagation();
+        this.adjustZoom(e.deltaY);
+      },
+      { passive: true },
+    );
+    this.container.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 2) {
+          const t0 = e.touches[0]!;
+          const t1 = e.touches[1]!;
+          lastPinchDist = Math.hypot(
+            t1.clientX - t0.clientX,
+            t1.clientY - t0.clientY,
+          );
+        }
+      },
+      { passive: true },
+    );
+    this.container.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 2) {
+          const t0 = e.touches[0]!;
+          const t1 = e.touches[1]!;
+          const cur = Math.hypot(
+            t1.clientX - t0.clientX,
+            t1.clientY - t0.clientY,
+          );
+          if (lastPinchDist > 0) {
+            const delta = cur - lastPinchDist;
+            if (Math.abs(delta) > 4) {
+              this.adjustZoom(delta > 0 ? -1 : 1);
+              lastPinchDist = cur;
+            }
+          }
+        }
+      },
+      { passive: true },
+    );
   }
 
   initBaseMap(grid: WorldGrid): void {

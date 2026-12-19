@@ -528,3 +528,128 @@ button:disabled {
 .debug-overlay {
   top: 96px;
 }
+
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.touch-joystick {
+  position: absolute;
+  bottom: 185px;
+  left: 20px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.touch-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(244, 185, 66, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.touch-actions {
+  position: absolute;
+  bottom: 92px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.touch-btn {
+  border-radius: 50%;
+  background: rgba(20, 26, 38, 0.82);
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  color: #fff;
+  font-weight: 800;
+}
+
+.touch-btn-sm {
+  width: 58px;
+  height: 42px;
+  border-radius: 20px;
+  font-size: 0.72em;
+}
+
+.touch-btn-lg {
+  width: 72px;
+  height: 72px;
+  background: rgba(217, 75, 62, 0.85);
+  border-color: rgba(255, 210, 160, 0.7);
+  font-size: 0.9em;
+}
+
+/* Mobile & small portrait viewport responsiveness (e.g. 360x780) */
+@media (max-width: 720px) {
+  #ui-root {
+    font-size: calc(12px * var(--ui-scale));
+  }
+
+  .hud-top-left {
+    top: 8px;
+    left: 8px;
+    min-width: 145px;
+    padding: 6px 8px;
+  }
+
+  .hud-top-right {
+    top: 8px;
+    right: 8px;
+    min-width: 140px;
+    padding: 6px 8px;
+  }
+
+  .hud-top-center {
+    top: 94px;
+    width: 92vw;
+  }
+
+  .hud-mission-box {
+    max-width: 92vw;
+    font-size: 0.82em;
+  }
+
+  .hud-minimap-wrap {
+    bottom: 8px;
+    left: 8px;
+    width: 124px;
+    height: 124px;
+  }
+
+  #hud-minimap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hud-bottom-right {
+    bottom: 8px;
+    right: 8px;
+    min-width: 135px;
+    padding: 6px 8px;
+  }
+
+  .touch-joystick {
+    bottom: 142px;
+    left: 14px;
+    width: 96px;
+    height: 96px;
+  }
+
+  .touch-actions {
+    bottom: 86px;
+    right: 12px;
+  }
+}

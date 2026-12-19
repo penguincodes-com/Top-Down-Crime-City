@@ -49,3 +49,11 @@
 - [ ] Verify audio starts only after first click/key: hear surface-varied footsteps, gunshots, car engine pitch shifting with speed, nearby police sirens, and mission stingers.
 - [ ] Press `Escape` -> `Save Game`, reload browser tab, and click `Continue`: verify position, cash, weapons, garage, reputation, and time of day restore cleanly.
 - [ ] Corrupt `localStorage.topdown_crime_city_save_v1` manually in DevTools and click `Continue`: verify toast warning displays and game starts fresh without crashing.
+
+## Milestone 7: Polish and Mobile
+- [ ] Open Chrome DevTools Device Toolbar at `360 × 780` (portrait) and `1280 × 720` (landscape): confirm HUD bars, minimap, and weapon display stay inside viewport without overlap.
+- [ ] Verify virtual left joystick (plus double-tap sprint) and right-side FIRE / WPN / CAR buttons appear on touch emulation and hide immediately when pressing any keyboard key.
+- [ ] Pinch-zoom on the 160×160 minimap on touch or scroll wheel over it to adjust zoom cleanly.
+- [ ] Trigger rain (`window.__GAME_DEBUG__.setWeather('rain')`): verify diagonal rain particles (<= 300) render and vehicle top speed drops slightly.
+- [ ] Press `F3` during heavy police chase + rain + night lighting: verify frame time remains < 16 ms, draw calls < 150, and memory stays well under 300 MB.
+- [ ] Cross-browser check in latest Chrome, Firefox, and Safari with zero console errors.
